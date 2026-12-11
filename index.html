@@ -17,7 +17,7 @@ a{cursor:pointer}
 .app{display:flex;height:calc(100% - 26px)}
 /* sidebar */
 .side{width:236px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0}
-.logo{height:58px;display:flex;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:19px;letter-spacing:2px}
+.logo{height:48px;flex:none;display:flex;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:19px;letter-spacing:2px}
 .logo .f{font-size:30px;background:linear-gradient(135deg,#7c3aed,#ec4899 55%,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;font-family:Arial Black,Arial}
 .logo .t{color:#cfd4dc}
 .acct{margin:0 10px 10px;background:#f2f4f7;border-radius:8px;padding:7px 10px;display:flex;align-items:center;gap:8px;cursor:pointer}
@@ -28,12 +28,15 @@ a{cursor:pointer}
 .sbox .in{flex:1;display:flex;align-items:center;gap:6px;background:#f9fafb;border-radius:6px;padding:6px 8px;color:var(--mut)}
 .sbox kbd{background:#e4e7ec;border-radius:4px;font-size:11px;padding:1px 4px;margin-inline-start:auto;font-family:inherit}
 .sbox .bolt{width:30px;border-radius:6px;background:#f9fafb;display:grid;place-items:center;color:#22c55e}
-.nav{flex:1;overflow:auto;padding:4px 8px}
-.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#344054;text-decoration:none;margin-bottom:2px;font-size:14.5px}
+.nav{flex:1;min-height:0;overflow:auto;padding:2px 8px;display:flex;flex-direction:column;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{display:flex;align-items:center;gap:10px;padding:0 10px;flex:1 1 36px;min-height:24px;max-height:38px;border-radius:8px;color:#344054;text-decoration:none;font-size:14.5px}
+.side-foot.nav{flex:none;overflow:visible}
+.side-foot.nav a{flex:0 0 36px}
 .nav a:hover{background:#f2f4f7}
 .nav a.on{background:#f2f4f7;font-weight:600;color:#101828}
 .nav .beta{margin-inline-start:auto;background:#fde68a;color:#92400e;font-size:10px;border-radius:4px;padding:1px 5px;border:1px solid #f59e0b}
-.nav hr{border:0;border-top:1px solid var(--line);margin:10px 8px}
+.nav hr{border:0;border-top:1px solid var(--line);margin:6px 8px;flex:none;width:calc(100% - 16px)}
 .side-foot{border-top:1px solid var(--line);padding:6px 8px}
 /* main */
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
