@@ -369,7 +369,7 @@ textarea.inp{resize:vertical;min-height:100px}
 
 <script>
 /* ================= הגדרות מיתוג ================= */
-const BRAND = {short:'F', rest:'LOWMAX', account:'Flowmax', location:'רמת גן, israel'};
+const BRAND = {short:'F', rest:'LOWMAX', account:'Flowmax', location:'רמת גן, ישראל'};
 const TODAY = new Date(2026, 11, 11);
 
 /* ================= אייקונים ================= */
@@ -474,9 +474,9 @@ document.addEventListener('mousedown',e=>{if(!e.target.closest('.dd'))closeDD()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDD();}});
 
 /* ================= נתוני דמה ================= */
-const FIRST=['דנה','יוסי','מיכל','אבי','נועה','רון','שירה','עומר','תמר','איתי','ליאת','גיל','מאיה','אלון','הדס','Daniel','Sarah','Michael','Emma','Noa','Adam','Lior'];
-const LAST=['לוי','כהן','מזרחי','פרץ','ביטון','אברהם','פרידמן','שפירא','Green','Miller','Katz','Ben-David'];
-const TAGS=['whatsapp','ליד חדש','פייסבוק','לקוח','webinar','אינסטגרם'];
+const FIRST=['דנה','יוסי','מיכל','אבי','נועה','רון','שירה','עומר','תמר','איתי','ליאת','גיל','מאיה','אלון','הדס','דניאל','שרה','מיכאל','אמה','נוי','אדם','ליאור'];
+const LAST=['לוי','כהן','מזרחי','פרץ','ביטון','אברהם','פרידמן','שפירא','גרין','מילר','כץ','בן דוד'];
+const TAGS=['וואטסאפ','ליד חדש','פייסבוק','לקוח','וובינר','אינסטגרם'];
 const BIZ=['','','סטודיו עיצוב','קליניקה','משרד עו"ד','חנות אונליין','','מאפייה','סוכנות שיווק'];
 function phone(){return '05'+Math.floor(rnd()*9)+'-'+String(100+Math.floor(rnd()*899))+'-'+String(1000+Math.floor(rnd()*8999))}
 const contacts=[];
@@ -486,23 +486,23 @@ for(let i=0;i<64;i++){
   const tags=[]; const tc=Math.floor(rnd()*3); for(let k=0;k<tc;k++){const t=pick(TAGS); if(!tags.includes(t))tags.push(t)}
   contacts.push({id:i+1,name:n,phone:phone(),email:rnd()>.35?(latin?n.split(' ')[0].toLowerCase():'user'+(100+i))+'@example.com':'',biz:pick(BIZ),created:d,last:pick(['לפני 3 שבועות','לפני שבועיים','לפני 5 ימים','לפני 4 שבועות']),tags});
 }
-const fmtDate=d=>d.toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+const fmtDate=d=>d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false});
 
 const convos=[
- {name:'053-355-0085',ch:'sms',unread:8,date:'Dec 8',star:false,msgs:[
-   {d:'in',t:'היי, ראיתי את המודעה שלכם ואשמח לשמוע פרטים',tm:'09:38 PM'},
-   {d:'out',t:'היי, כאן אורן הבוט של FLOWMAX. אני כאן לעזור לעסק שלך להתייעל ולתאם דמו אישי. איך אפשר לקרוא לך?',tm:'09:40 PM',ai:1},
-   {d:'in',t:'קוראים לי רועי',tm:'09:41 PM'},
-   {d:'out',t:'נעים מאוד רועי! באיזה תחום העסק שלך ומה הכי מעיק עליך היום בניהול הלידים?',tm:'09:41 PM',ai:1}]},
- {name:'Ortal :)',ch:'whatsapp',unread:1,date:'Dec 8',star:true,msgs:[{d:'in',t:'אשמח לעזרה בייעול תהליכים בעסק',tm:'08:12 PM'}]},
- {name:'נעמה – רואת חשבון',ch:'sms',unread:1,date:'Dec 8',star:false,msgs:[{d:'out',t:'היי נעמה, רציתי לוודא שקיבלת את ההצעה ששלחנו',tm:'10:02 AM'},{d:'in',t:'?',tm:'10:30 AM'}]},
- {name:'דוד צבר בניין',ch:'whatsapp',unread:4,date:'Dec 8',star:false,msgs:[{d:'in',t:'ובטח לחזור לעניינים חיכיתי לך',tm:'07:15 PM'}]},
- {name:'054-620-3173',ch:'sms',unread:1,date:'Dec 8',star:false,msgs:[{d:'out',t:'היי, אני אורן הבוט של FLOWMAX. איך אפשר לעזור?',tm:'06:44 PM',ai:1}]},
- {name:'Yael Messenger',ch:'messenger',unread:1,date:'Dec 7',star:false,msgs:[{d:'in',t:'היי, ראיתי את הפוסט שלכם בפייסבוק. אפשר פרטים?',tm:'05:40 PM'}]},
- {name:'@noa.tiktok',ch:'tiktok',unread:1,date:'Dec 7',star:false,msgs:[{d:'in',t:'וואו איזה סרטון! כמה עולה השירות? 🔥',tm:'04:02 PM'}]},
- {name:'Ben Shanie',ch:'instagram',unread:2,date:'Dec 7',star:false,msgs:[{d:'in',t:'https://www.instagram.com/reel/…',tm:'03:20 PM'},{d:'in',t:'ראיתם את זה? 😄',tm:'03:21 PM'}]},
- {name:'מיכל אברהם',ch:'sms',unread:0,date:'Dec 5',star:true,msgs:[{d:'out',t:'תזכורת: הפגישה שלנו מחר ב-10:00',tm:'05:00 PM'},{d:'in',t:'מעולה, נתראה!',tm:'05:12 PM'}]},
- {name:'Adam Katz',ch:'email',unread:0,date:'Dec 3',star:false,msgs:[{d:'in',t:'Hi, can you send me the pricing PDF?',tm:'11:00 AM'},{d:'out',t:'Sure! Sent it to your inbox.',tm:'11:20 AM'}]},
+ {name:'053-355-0085',ch:'sms',unread:8,date:'8 בדצמ׳',star:false,msgs:[
+   {d:'in',t:'היי, ראיתי את המודעה שלכם ואשמח לשמוע פרטים',tm:'21:38'},
+   {d:'out',t:'היי, כאן אורן הבוט של FLOWMAX. אני כאן לעזור לעסק שלך להתייעל ולתאם דמו אישי. איך אפשר לקרוא לך?',tm:'21:40',ai:1},
+   {d:'in',t:'קוראים לי רועי',tm:'21:41'},
+   {d:'out',t:'נעים מאוד רועי! באיזה תחום העסק שלך ומה הכי מעיק עליך היום בניהול הלידים?',tm:'21:41',ai:1}]},
+ {name:'אורטל :)',ch:'whatsapp',unread:1,date:'8 בדצמ׳',star:true,msgs:[{d:'in',t:'אשמח לעזרה בייעול תהליכים בעסק',tm:'20:12'}]},
+ {name:'נעמה – רואת חשבון',ch:'sms',unread:1,date:'8 בדצמ׳',star:false,msgs:[{d:'out',t:'היי נעמה, רציתי לוודא שקיבלת את ההצעה ששלחנו',tm:'10:02'},{d:'in',t:'?',tm:'10:30'}]},
+ {name:'דוד צבר בניין',ch:'whatsapp',unread:4,date:'8 בדצמ׳',star:false,msgs:[{d:'in',t:'ובטח לחזור לעניינים חיכיתי לך',tm:'19:15'}]},
+ {name:'054-620-3173',ch:'sms',unread:1,date:'8 בדצמ׳',star:false,msgs:[{d:'out',t:'היי, אני אורן הבוט של FLOWMAX. איך אפשר לעזור?',tm:'18:44',ai:1}]},
+ {name:'יעל שטרן',ch:'messenger',unread:1,date:'7 בדצמ׳',star:false,msgs:[{d:'in',t:'היי, ראיתי את הפוסט שלכם בפייסבוק. אפשר פרטים?',tm:'17:40'}]},
+ {name:'נועה (טיקטוק)',ch:'tiktok',unread:1,date:'7 בדצמ׳',star:false,msgs:[{d:'in',t:'וואו איזה סרטון! כמה עולה השירות? 🔥',tm:'16:02'}]},
+ {name:'בן שני',ch:'instagram',unread:2,date:'7 בדצמ׳',star:false,msgs:[{d:'in',t:'https://www.instagram.com/reel/…',tm:'15:20'},{d:'in',t:'ראיתם את זה? 😄',tm:'15:21'}]},
+ {name:'מיכל אברהם',ch:'sms',unread:0,date:'5 בדצמ׳',star:true,msgs:[{d:'out',t:'תזכורת: הפגישה שלנו מחר ב-10:00',tm:'17:00'},{d:'in',t:'מעולה, נתראה!',tm:'17:12'}]},
+ {name:'אדם כץ',ch:'email',unread:0,date:'3 בדצמ׳',star:false,msgs:[{d:'in',t:'היי, אפשר לקבל את המחירון ב-PDF?',tm:'11:00'},{d:'out',t:'בטח! שלחתי לך למייל.',tm:'11:20'}]},
 ];
 const snippets=[{name:'ברוכים הבאים',body:'היי {{contact.first_name}}, תודה שפנית! איך אפשר לעזור?'},{name:'תזכורת פגישה',body:'היי {{contact.first_name}}, מזכירים שהפגישה שלנו מחר. מחכים לך!'},{name:'מחירון',body:'מצרף את המחירון המעודכן שלנו. נשמח לענות על כל שאלה.'}];
 
@@ -516,43 +516,43 @@ for(let i=0;i<34;i++){const c=contacts[i];opps.push({id:i+1,name:c.name,title:c.
 
 const events=[];
 (function(){for(let d=1;d<=31;d++){const dt=new Date(2026,11,d);const wd=dt.getDay();if(wd===6)continue;
-  events.push({date:dt,title:'Busy',type:'busy'}); if(wd!==5&&rnd()>.5)events.push({date:dt,title:'Busy',type:'busy'});
+  events.push({date:dt,title:'תפוס',type:'busy'}); if(wd!==5&&rnd()>.5)events.push({date:dt,title:'תפוס',type:'busy'});
   if(d<=16&&rnd()>.35){const c=pick(contacts);events.push({date:dt,title:c.name+' – שיחת ייעוץ',type:'appt',time:pick(['09:00','10:30','13:00','16:30'])})}
   if(rnd()>.85)events.push({date:dt,title:'זמן חסום',type:'blk'})}})();
 
 const posts=[
- ['טיפים לעיצוב המטבח #מטבחים #השראה #עיצוב','composer','18 Oct 2026','10:32 AM','ig','Published'],
- ['This video is unavailable.','native','12 Oct 2026','10:25 AM','yt','Published'],
- ['שלב 1 – איך לנהל הזדמנויות בלוח המכירות','native','09 Oct 2026','07:19 AM','yt','Published'],
- ['גרירה ושחרור בלוח ההזדמנויות (Opportunities)','native','09 Oct 2026','06:49 AM','yt','Published'],
- ['איך עובדת תיבת השיחות (Conversations)','native','09 Oct 2026','02:48 AM','yt','Published'],
- ['תבניות הודעה (Templates / Snippets) בקליק','native','09 Oct 2026','03:02 AM','yt','Published'],
- ['איך לחבר תגיות (Tags) לאוטומציות','native','09 Oct 2026','01:30 AM','fb','Published'],
+ ['טיפים לעיצוב המטבח #מטבחים #השראה #עיצוב','composer','18/10/2026','10:32','ig','פורסם'],
+ ['הסרטון אינו זמין.','native','12/10/2026','10:25','yt','פורסם'],
+ ['שלב 1 – איך לנהל הזדמנויות בלוח המכירות','native','09/10/2026','07:19','yt','פורסם'],
+ ['גרירה ושחרור בלוח ההזדמנויות (Opportunities)','native','09/10/2026','06:49','yt','פורסם'],
+ ['איך עובדת תיבת השיחות (Conversations)','native','09/10/2026','02:48','yt','פורסם'],
+ ['תבניות הודעה (Templates / Snippets) בקליק','native','09/10/2026','03:02','yt','פורסם'],
+ ['איך לחבר תגיות (Tags) לאוטומציות','native','09/10/2026','01:30','fb','פורסם'],
 ];
 const emailTemplates=[
- ['New SaaS Client email (Location)','Dec 11, 2026 07:12 am',''],['ברירת מחדל - Abandoned Cart','Sep 04, 2026 06:15 am',''],
- ['ברירת מחדל - Auto payment information','Aug 20, 2026 09:41 pm','אור ארגמן'],['ברירת מחדל - Invoice payment failed','Aug 20, 2026 09:38 pm','אור ארגמן'],
- ['ברירת מחדל - Estimate Received','Aug 20, 2026 09:07 pm','אור ארגמן'],['ברירת מחדל - Invoice received','Aug 20, 2026 08:56 pm','אור ארגמן'],
- ['מותאם לעברית- Invoice received-copy','Aug 20, 2026 08:50 pm','אור ארגמן']];
-const funnels=[['AI Generated משפך','Apr 26, 2026 08:50 AM',1],['AI Generated (1) משפך','Apr 26, 2026 08:51 AM',1],['AI Generated (2) משפך','Jun 03, 2026 12:41 PM',1],['Innovative Onboarding לוח זמנים','Aug 13, 2026 07:15 PM',2],['שיווק Software','Jul 29, 2026 10:59 AM',6],['מכירות SaaS','Dec 06, 2026 04:05 PM',2]];
+ ['אימייל ללקוח SaaS חדש','11/12/2026 07:12',''],['ברירת מחדל - עגלה נטושה','04/09/2026 06:15',''],
+ ['ברירת מחדל - פרטי תשלום אוטומטי','20/08/2026 21:41','אור ארגמן'],['ברירת מחדל - תשלום חשבונית נכשל','20/08/2026 21:38','אור ארגמן'],
+ ['ברירת מחדל - התקבלה הצעת מחיר','20/08/2026 21:07','אור ארגמן'],['ברירת מחדל - התקבלה חשבונית','20/08/2026 20:56','אור ארגמן'],
+ ['מותאם לעברית - התקבלה חשבונית (עותק)','20/08/2026 20:50','אור ארגמן']];
+const funnels=[['משפך AI','26/04/2026 08:50',1],['משפך AI (1)','26/04/2026 08:51',1],['משפך AI (2)','03/06/2026 12:41',1],['לוח זמנים לקליטת לקוחות','13/08/2026 19:15',2],['שיווק תוכנה','29/07/2026 10:59',6],['מכירות SaaS','06/12/2026 16:05',2]];
 
 const TRIG={
- 'Recent triggers':[['Customer replied','chat','#079455'],['Trigger link clicked','cursor','#079455'],['Contact tag','tag','#155eef'],['TikTok - comment(s) on a video','smile','#101828'],['AI studio form submitted','note','#079455']],
- 'Contact':[['Birthday reminder','cake','#155eef'],['Contact changed','user','#155eef'],['Contact created','userplus','#155eef'],['Note added','note','#155eef']],
- 'Appointments':[['Appointment status','cal','#155eef'],['Customer booked appointment','cal','#155eef']],
- 'Opportunities':[['Pipeline stage changed','opps','#7c5cfc'],['Opportunity created','opps','#7c5cfc']],
- 'Payments':[['Invoice paid','pay','#079455']]};
+ 'טריגרים אחרונים':[['לקוח השיב','chat','#079455'],['לחיצה על קישור מעקב','cursor','#079455'],['תגית איש קשר','tag','#155eef'],['TikTok - תגובה לסרטון','smile','#101828'],['טופס AI Studio נשלח','note','#079455']],
+ 'איש קשר':[['תזכורת יום הולדת','cake','#155eef'],['איש קשר עודכן','user','#155eef'],['איש קשר נוצר','userplus','#155eef'],['נוספה הערה','note','#155eef']],
+ 'פגישות':[['סטטוס פגישה','cal','#155eef'],['לקוח קבע פגישה','cal','#155eef']],
+ 'הזדמנויות':[['שלב בפייפליין השתנה','opps','#7c5cfc'],['הזדמנות נוצרה','opps','#7c5cfc']],
+ 'תשלומים':[['חשבונית שולמה','pay','#079455']]};
 const ACTS={
  'תקשורת':[['שליחת SMS','chat','#155eef'],['שליחת אימייל','mail','#079455'],['שליחת וואטסאפ','chat','#16a34a'],['התראה פנימית','bell','#f79009']],
  'אנשי קשר':[['הוספת תגית','tag','#155eef'],['הסרת תגית','tag','#d92d20'],['שיוך לאיש צוות','usercheck','#155eef'],['יצירת הזדמנות','opps','#7c5cfc']],
- 'לוגיקה וזמן':[['המתן','clock','#6d28d9'],['תנאי If/Else','split','#6d28d9'],['הסר מאוטומציה קיימת','xbox','#6d28d9']],
+ 'לוגיקה וזמן':[['המתן','clock','#6d28d9'],['תנאי אם/אחרת','split','#6d28d9'],['הסר מאוטומציה קיימת','xbox','#6d28d9']],
  'מתקדם':[['Webhook','webhook','#101828']]};
 const workflows=[
- {id:1,name:'פגישה מרכזית + אישור פגישה + תזכורות',pub:true,enrolled:214,upd:'Dec 09, 2026',
-  trig:[['ליד קבע פגישה ביומן','cal','#155eef'],['Appointment Status','cal','#155eef']],
-  acts:[['שיוך לאיש צוות','usercheck','#155eef','(Default Path)'],['הסר מאוטומציה קיימת','xbox','#6d28d9'],['המתן','clock','#6d28d9'],['אימייל אישור פגישה','mail','#079455'],['SMS תזכורת','chat','#155eef']]},
- {id:2,name:'ליד חדש מפייסבוק – מענה מיידי',pub:true,enrolled:932,upd:'Nov 28, 2026',trig:[['Facebook lead form','note','#155eef']],acts:[['שליחת וואטסאפ','chat','#16a34a'],['יצירת הזדמנות','opps','#7c5cfc'],['המתן','clock','#6d28d9'],['שליחת SMS','chat','#155eef']]},
- {id:3,name:'עגלה נטושה',pub:false,enrolled:0,upd:'Oct 02, 2026',trig:[['Abandoned checkout','pay','#079455']],acts:[['המתן','clock','#6d28d9'],['שליחת אימייל','mail','#079455']]},
+ {id:1,name:'פגישה מרכזית + אישור פגישה + תזכורות',pub:true,enrolled:214,upd:'09/12/2026',
+  trig:[['ליד קבע פגישה ביומן','cal','#155eef'],['סטטוס פגישה','cal','#155eef']],
+  acts:[['שיוך לאיש צוות','usercheck','#155eef','(מסלול ברירת מחדל)'],['הסר מאוטומציה קיימת','xbox','#6d28d9'],['המתן','clock','#6d28d9'],['אימייל אישור פגישה','mail','#079455'],['תזכורת SMS','chat','#155eef']]},
+ {id:2,name:'ליד חדש מפייסבוק – מענה מיידי',pub:true,enrolled:932,upd:'28/11/2026',trig:[['טופס לידים בפייסבוק','note','#155eef']],acts:[['שליחת וואטסאפ','chat','#16a34a'],['יצירת הזדמנות','opps','#7c5cfc'],['המתן','clock','#6d28d9'],['שליחת SMS','chat','#155eef']]},
+ {id:3,name:'עגלה נטושה',pub:false,enrolled:0,upd:'02/10/2026',trig:[['עגלה נטושה','pay','#079455']],acts:[['המתן','clock','#6d28d9'],['שליחת אימייל','mail','#079455']]},
 ];
 
 /* ================= מצב ================= */
@@ -562,9 +562,9 @@ const S={route:'dashboard',sub:{conv:'board',contacts:'smart',opps:'opps',mkt:'s
 
 /* ================= סרגל צד ================= */
 const NAV=[
- ['ask','Ask AI','spark'],['home','מסך התחלה','home'],['dashboard','לוח בקרה','grid'],['conversations','לוח שיחות','chat'],['calendars','לוחות שנה','cal'],
+ ['ask','שאל את ה-AI','spark'],['home','מסך התחלה','home'],['dashboard','לוח בקרה','grid'],['conversations','לוח שיחות','chat'],['calendars','לוחות שנה','cal'],
  ['contacts','אנשי קשר','contacts'],['opportunities','הזדמנויות','opps'],['payments','תשלומים','pay'],'-',
- ['aistudio','AI Studio','studio','Beta'],['creator','Creator Studio','brush','Beta'],['agents','סוכני בינה מלאכותית','spark'],['marketing','שיווק','send'],
+ ['aistudio','AI Studio','studio','בטא'],['creator','Creator Studio','brush','בטא'],['agents','סוכני בינה מלאכותית','spark'],['marketing','שיווק','send'],
  ['automation','אוטומציה','play'],['sites','אתרים','globe'],['communities','קהילות','award'],['media','אחסון מדיה','image'],['reviews','ביקורות ומוניטין','star'],['reports','דוחות ובינה עסקית','trend']];
 function renderSide(){
  $('#side').innerHTML=`<div class="logo"><span class="f">${BRAND.short}</span><span class="t">${BRAND.rest}</span></div>
@@ -599,8 +599,8 @@ function vDashboard(){
  return head('')+`<div class="page">
  <div class="dash-tools"><div class="grp"><button onclick="toast('נוצר דשבורד חדש (דמה)')">${ic('plus',16)} <span style="color:var(--blue)">חדש</span></button><button>דשבורד ראשי ${ic('down',16)}</button></div><span class="sp"></span>
  <button class="btn icon" onclick="renderSoon('הנתונים רועננו')">${ic('refresh',17)}</button><button class="btn icon">${ic('note',17)}</button>
- <button class="btn" onclick="showDD(this,['Last 7 days','Last 30 days','Last year'].map(l=>({label:l,fn:()=>{F.period=1;toast('טווח: '+l)}})))">${ic('cal',16)} Last year ${ic('down',15)}</button>
- <button class="btn" onclick="aiSummary()">סיכום לוח בקרה AI ${ic('spark',16)}</button><button class="btn" onclick="toast('מצב עריכה – גררו ווידג׳טים (דמה)')">${ic('edit',16)} עריכת dashboard</button><button class="btn icon">${ic('send',16)}</button><button class="btn icon">${ic('dots',16)}</button></div>
+ <button class="btn" onclick="showDD(this,['7 הימים האחרונים','30 הימים האחרונים','השנה האחרונה'].map(l=>({label:l,fn:()=>{F.period=1;toast('טווח: '+l)}})))">${ic('cal',16)} השנה האחרונה ${ic('down',15)}</button>
+ <button class="btn" onclick="aiSummary()">סיכום לוח בקרה AI ${ic('spark',16)}</button><button class="btn" onclick="toast('מצב עריכה – גררו ווידג׳טים (דמה)')">${ic('edit',16)} עריכת לוח הבקרה</button><button class="btn icon">${ic('send',16)}</button><button class="btn icon">${ic('dots',16)}</button></div>
  <div class="dgrid">
   <div class="card">${cardH('יחס המרה')}<div class="card-b center"><select class="sel" style="display:block;margin-bottom:8px"><option>כל הפייפליינים</option></select>
    ${donut([{v:won/opps.length,c:'#7c5cfc'}],160,14,conv+'%',28)}<div class="mut" style="margin-top:8px">הכנסות משוחררות</div><div class="big">${money(wonVal/1000,1).replace('.0','')}K</div></div></div>
@@ -612,12 +612,12 @@ function vDashboard(){
    <div class="center mut" style="margin-top:14px">סך כל ההכנסות</div><div class="center big">${money(total/1000,2)}K</div></div></div>
   <div class="card">${cardH('סטטוס הזדמנות',`<span style="color:var(--blue);margin-inline-end:16px">${ic('spark',18)}</span>`)}<div class="card-b"><select class="sel"><option>כל הפייפליינים</option></select>
    <div class="row" style="justify-content:space-around;margin-top:12px">${donut([{v:open/opps.length,c:'#7c5cfc'},{v:won/opps.length,c:'#b4a6fd'}],150,16,opps.length,26)}
-   <div class="legend"><div><i style="background:#7c5cfc"></i>פתוח - ${open}</div><div><i style="background:#b4a6fd"></i>Won - ${won}</div><div><i style="background:#6d28d9"></i>אבוד - 0</div></div></div></div></div>
+   <div class="legend"><div><i style="background:#7c5cfc"></i>פתוח - ${open}</div><div><i style="background:#b4a6fd"></i>נסגרו - ${won}</div><div><i style="background:#6d28d9"></i>אבוד - 0</div></div></div></div></div>
  </div>
  <div class="dgrid2">
   <div class="card">${cardH('משפך')}<div class="card-b"><select class="sel" style="margin-bottom:10px"><option>פייפליין ראשי- לידים</option></select>
    ${STAGES.map((s,i)=>{const c=cnt(s.id);const prev=i?cnt(STAGES[i-1].id):c;return `<div class="fun-row"><div style="flex:1"><div class="bar" style="width:${Math.max(c/max*100,8)}%">${c} · ${s.name}</div></div><div class="pct">${prev?Math.round(c/prev*100):0}%</div></div>`}).join('')}</div></div>
-  <div class="card">${cardH('Stages distribution')}<div class="card-b"><select class="sel"><option>פייפליין ראשי- לידים</option></select>
+  <div class="card">${cardH('התפלגות שלבים')}<div class="card-b"><select class="sel"><option>פייפליין ראשי- לידים</option></select>
    <div class="row" style="justify-content:space-around;margin-top:10px">${donut(STAGES.map((s,i)=>({v:cnt(s.id)/opps.length,c:['#7c5cfc','#9e8cfd','#5b3fd6','#c3b8fe','#3e2a9c','#12b76a'][i]})),140,16,opps.length,24)}
    <div class="legend">${STAGES.map((s,i)=>`<div><i style="background:${['#7c5cfc','#9e8cfd','#5b3fd6','#c3b8fe','#3e2a9c','#12b76a'][i]}"></i>${s.name} – ${cnt(s.id)}</div>`).join('')}</div></div></div></div>
  </div></div>`}
@@ -664,7 +664,7 @@ function markUnread(){convos[S.active].unread=1;render();toast('סומן כלא 
 function delConv(){if(convos.length<2)return;convos.splice(S.active,1);S.active=0;render();toast('השיחה נמחקה')}
 function chMenu(b){showDD(b,['sms','whatsapp','instagram','messenger','tiktok','note'].map(k=>({label:k==='sms'?'הודעת SMS':CHI[k][2],icon:CHI[k][0],color:CHI[k][1],fn:()=>{S.channel=k;render();setTimeout(()=>{scrollMsgs();$('#msgIn')&&$('#msgIn').focus()},0)}})))}
 function snipMenu(b){showDD(b,snippets.map(s=>({label:s.name,icon:'note',fn:()=>{$('#msgIn').value=s.body.replace('{{contact.first_name}}',convos[S.active].name.split(' ')[0]);$('#msgIn').focus()}})))}
-function nowTm(){return new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}
+function nowTm(){return new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false})}
 function sendMsg(){const inp=$('#msgIn');const t=inp.value.trim();if(!t)return;const c=convos[S.active];
  c.msgs.push({d:'out',t,tm:nowTm(),note:S.channel==='note',ch:S.channel==='note'?null:S.channel});
  if(S.channel!=='note'){S.typing=true;const ci=S.active;setTimeout(()=>{convos[ci]&&convos[ci].msgs.push({d:'in',t:pick(['תודה! 🙏','מעולה, מתי אפשר לדבר?','אשמח לפרטים נוספים','👍']),tm:nowTm()});S.typing=false;if(S.route==='conversations'){render();scrollMsgs()}},1800)}
@@ -674,12 +674,12 @@ function vSnippets(){return `<div class="page"><div class="row" style="margin-bo
 function snippetModal(){openModal(mHead('צור קטע טקסט','צרו טקסטים לשימוש חוזר עם קיצורי דרך. שמרו את הניסוחים הקבועים שלכם וזרזו את העבודה.')+`<div class="m-b"><div class="row" style="align-items:flex-start;gap:26px">
  <div style="flex:1"><div class="field"><label>שם <span class="req">*</span></label><input class="inp" id="snN" autofocus placeholder="הזן שם לקטע"></div>
  <div class="field"><label>גוף הקטע <span class="req">*</span></label><div style="border:1px solid #d0d5dd;border-radius:8px"><div style="padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:12px">${ic('smile',18)}<span style="cursor:pointer" title="הוספת שדה" onclick="const t=$('#snB');t.value+='{{contact.first_name}}';snPrev()">${ic('tag',18)}</span></div>
- <textarea class="inp" id="snB" style="border:0;box-shadow:none" placeholder="הקלד הודעה" oninput="snPrev()"></textarea><div class="row mut" style="font-size:12px;padding:6px 10px;border-top:1px solid var(--line)"><span id="snC">0 תווים | 0 מילים | 0 segs</span><span class="sp"></span><span>עלות משוערת: $0</span></div></div></div>
+ <textarea class="inp" id="snB" style="border:0;box-shadow:none" placeholder="הקלד הודעה" oninput="snPrev()"></textarea><div class="row mut" style="font-size:12px;padding:6px 10px;border-top:1px solid var(--line)"><span id="snC">0 תווים | 0 מילים | 0 מקטעים</span><span class="sp"></span><span>עלות משוערת: $0</span></div></div></div>
  <button class="btn" style="color:var(--blue);border-color:#84adff">${ic('upload',16)} הוספת קובץ מצורף</button>
  <div class="field" style="margin-top:14px"><label>בדיקת קטע</label><div class="row"><input class="inp" placeholder="מספר טלפון"><button class="btn" style="color:var(--blue)" onclick="toast('הודעת בדיקה נשלחה (דמה)')">${ic('send',15)} שלח</button></div></div></div>
  <div class="phone"><div class="sb"><b>9:41</b><span>🔋 75%</span></div><div id="snP"></div></div></div></div>
  <div class="m-f"><button class="btn" onclick="closeModal()">ביטול</button><button class="btn pri" onclick="saveSnippet()">שמור</button></div>`,960)}
-function snPrev(){const v=$('#snB').value;$('#snP').innerHTML=v?`<div class="bb">${esc(v.replace(/\{\{contact.first_name\}\}/g,'דנה'))}</div>`:'';const w=v.trim()?v.trim().split(/\s+/).length:0;$('#snC').textContent=`${v.length} תווים | ${w} מילים | ${Math.ceil(v.length/70)} segs`}
+function snPrev(){const v=$('#snB').value;$('#snP').innerHTML=v?`<div class="bb">${esc(v.replace(/\{\{contact.first_name\}\}/g,'דנה'))}</div>`:'';const w=v.trim()?v.trim().split(/\s+/).length:0;$('#snC').textContent=`${v.length} תווים | ${w} מילים | ${Math.ceil(v.length/70)} מקטעים`}
 function saveSnippet(){const n=$('#snN').value.trim(),b=$('#snB').value.trim();if(!n||!b){toast('נא למלא שם ותוכן');return}snippets.push({name:n,body:b});closeModal();render();toast('הקטע נשמר')}
 
 /* ================= לוחות שנה ================= */
@@ -694,7 +694,7 @@ function vCalendars(){
  return head('לוחות שנה',[['cal','תצוגת לוח שנה'],['list','תצוגת רשימת פגישות'],['set','⚙ הגדרות לוח שנה']],'cal')+
  (S.sub.cal==='list'?apptList():S.sub.cal==='set'?soon():`<div class="cal-wrap"><div class="cal-main">
  <div class="row" style="margin-bottom:14px"><button class="btn" onclick="S.calMonth=new Date(2026,11,1);render()">היום</button>
- <div class="btn" style="gap:40px"><span style="cursor:pointer" onclick="S.calMonth=new Date(${y},${mo-1},1);render()">${ic('left',16)}</span><b style="font-weight:500">${m.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><span style="cursor:pointer" onclick="S.calMonth=new Date(${y},${mo+1},1);render()">${ic('right',16)}</span></div>
+ <div class="btn" style="gap:40px"><span style="cursor:pointer" onclick="S.calMonth=new Date(${y},${mo-1},1);render()">${ic('left',16)}</span><b style="font-weight:500">${m.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}</b><span style="cursor:pointer" onclick="S.calMonth=new Date(${y},${mo+1},1);render()">${ic('right',16)}</span></div>
  <button class="btn">תצוגת חודש ${ic('down',15)}</button><span class="sp"></span>
  <button class="btn" style="color:var(--blue);border-color:#84adff">${ic('filter',16)} נהל תצוגה</button><button class="btn icon">${ic('dots',16)}</button><button class="btn pri" id="calNewBtn" onclick="bookModal()">${ic('plus',16)} חדש</button></div>
  <div class="cal-grid" style="grid-template-rows:auto repeat(${rows/7},minmax(84px,auto))">${HEB_DAYS.map(d=>`<div class="dh">${d}</div>`).join('')}
@@ -709,12 +709,12 @@ function vCalendars(){
 function apptList(){const ap=events.filter(e=>e.type==='appt');return `<div class="page"><div class="card" style="overflow:hidden"><table class="tbl"><tr><th>כותרת</th><th>תאריך</th><th>שעה</th><th>לוח שנה</th><th>סטטוס</th></tr>${ap.map(e=>`<tr><td>${esc(e.title)}</td><td>${e.date.toLocaleDateString('he-IL')}</td><td>${e.time||''}</td><td>שיחת ייעוץ</td><td><span class="status">${ic('check',13)} אושר</span></td></tr>`).join('')}</table></div></div>`}
 function evInfo(i){const e=events[i];openModal(mHead(esc(e.title),e.date.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})+(e.time?' · '+e.time:''))+`<div class="m-b">${e.type==='appt'?'פגישה מאושרת עם איש קשר. אפשר לשלוח תזכורת או לבטל.':'משבצת זמן חסומה ביומן.'}</div><div class="m-f"><button class="btn" onclick="events.splice(${i},1);closeModal();render();toast('נמחק מהיומן')">${ic('trash',15)} מחיקה</button>${e.type==='appt'?`<button class="btn pri" id="remBtn" onclick="sendReminder()">שליחת תזכורת</button>`:''}</div>`,460)}
 function bookModal(iso){const d=iso?new Date(iso):TODAY;const ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
- openModal(mHead('קביעת פגישה')+`<div style="padding:0 22px;border-bottom:1px solid var(--line);display:flex;gap:26px"><a class="ptab on" style="padding:10px 0" id="bt1" onclick="bkTab(1)">פגישה</a><a class="ptab" style="padding:10px 0" id="bt2" onclick="bkTab(2)">Blocked time</a></div>
+ openModal(mHead('קביעת פגישה')+`<div style="padding:0 22px;border-bottom:1px solid var(--line);display:flex;gap:26px"><a class="ptab on" style="padding:10px 0" id="bt1" onclick="bkTab(1)">פגישה</a><a class="ptab" style="padding:10px 0" id="bt2" onclick="bkTab(2)">זמן חסום</a></div>
  <div class="m-b"><div class="row" style="align-items:flex-start;gap:24px"><div style="flex:1.1">
  <div class="field"><label>יומן</label><select class="inp" id="bkCal"><option>שיחת ייעוץ - לקוח ביקש לתאם שיחה</option><option>דמו מוצר</option><option>פגישת היכרות</option></select></div>
  <div class="field"><label>כותרת הפגישה</label><input class="inp" id="bkT" placeholder="{{contact.name}} ביקש שיחה חוזרת"></div>
  <div class="field"><label>איש צוות</label><select class="inp"><option>רפעת חג'אג'</option><option>אור ארגמן</option><option>דנה מנהלת</option></select></div>
- <div style="background:#f9fafb;border-radius:10px;padding:14px"><div class="field"><label>אזור זמן להצגת משבצות</label><select class="inp"><option>GMT+02:00 אסיה/ירושלים (IST)</option></select></div>
+ <div style="background:#f9fafb;border-radius:10px;padding:14px"><div class="field"><label>אזור זמן להצגת משבצות</label><select class="inp"><option>GMT+02:00 ירושלים</option></select></div>
  <div class="seg" style="margin-bottom:12px"><a class="on">ברירת מחדל</a><a>מותאם אישית</a></div>
  <div class="row"><div class="field" style="flex:1"><label>תאריך</label><input type="date" class="inp" id="bkD" value="${ds}"></div><div class="field" style="flex:1"><label>משבצת זמן</label><select class="inp" id="bkS">${['09:00','09:30','10:30','12:00','13:00','15:30','16:30','18:00'].map(t=>`<option>${t}</option>`).join('')}</select></div></div></div></div>
  <div style="flex:1"><div style="background:#f9fafb;border-radius:10px;padding:14px"><div class="field" style="margin:0"><label>${ic('user',14)} בחר איש קשר <span class="req">*</span></label><select class="inp" id="bkC"><option value="">חיפוש לפי שם, אימייל או טלפון</option>${contacts.slice(0,30).map(c=>`<option value="${c.id}">${esc(c.name)} · ${c.phone}</option>`).join('')}</select></div></div>
@@ -738,10 +738,10 @@ function vContacts(){
  <div class="page"><div class="card" style="padding:16px">
  <div class="row" style="margin-bottom:14px"><button class="btn">${ic('filter',15)} מסננים</button><button class="btn">${ic('updown',15)} מיון</button><span class="chip">${list.length.toLocaleString()} אנשי קשר</span><span class="sp"></span>
  <span class="row mut">${ic('columns',16)} 7/35 עמודות</span><div class="sbox" style="margin:0;width:300px"><div class="in" style="border:1px solid var(--line);background:#fff">${ic('search',15)}<input id="cq" value="${esc(S.cQuery)}" oninput="S.cQuery=this.value;S.cPage=1;render();const e=$('#cq');e.focus();e.setSelectionRange(e.value.length,e.value.length)" placeholder="חיפוש אנשי קשר" style="border:0;outline:none;flex:1;background:none"></div></div></div>
- <div style="overflow:auto;border:1px solid var(--line);border-radius:8px"><table class="tbl"><tr><th><input type="checkbox"></th><th>שם איש קשר</th><th>טלפון</th><th>אימייל</th><th>שם עסק</th><th>נוצר (IST)</th><th>פעילות אחרונה</th><th>תגים</th></tr>
+ <div style="overflow:auto;border:1px solid var(--line);border-radius:8px"><table class="tbl"><tr><th><input type="checkbox"></th><th>שם איש קשר</th><th>טלפון</th><th>אימייל</th><th>שם עסק</th><th>נוצר</th><th>פעילות אחרונה</th><th>תגים</th></tr>
  ${rows.map(c=>`<tr class="click" data-cid="${c.id}" onclick="contactDrawer(${c.id})"><td onclick="event.stopPropagation()"><input type="checkbox"></td><td><span class="row">${avatar(c.name)} ${esc(c.name)}</span></td><td>${c.phone?`<span class="row">${ic('phone',14)} ${c.phone}</span>`:''}</td><td>${c.email?`<span class="row">${ic('mail',14)} ${c.email}</span>`:''}</td><td>${esc(c.biz)}</td><td>${fmtDate(c.created)}</td><td><span class="row">${ic('chat',14)} ${c.last}</span></td><td>${c.tags.slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${c.tags.length>2?`<span class="tag">+${c.tags.length-2}</span>`:''}</td></tr>`).join('')}</table></div>
  <div class="pager"><span>עמוד ${S.cPage} מתוך ${pages}</span><span class="sp"></span><select class="inp" style="width:80px" onchange="S.cPer=+this.value;S.cPage=1;render()">${[10,20,50].map(n=>`<option ${n===S.cPer?'selected':''}>${n}</option>`).join('')}</select>
- <button ${S.cPage===1?'disabled':''} onclick="S.cPage=1;render()">First</button><button ${S.cPage===1?'disabled':''} onclick="S.cPage--;render()">Prev</button><button class="on">${S.cPage}</button><button ${S.cPage===pages?'disabled':''} onclick="S.cPage++;render()">הבא</button><button ${S.cPage===pages?'disabled':''} onclick="S.cPage=${pages};render()">Last</button></div></div></div>`}
+ <button ${S.cPage===1?'disabled':''} onclick="S.cPage=1;render()">ראשון</button><button ${S.cPage===1?'disabled':''} onclick="S.cPage--;render()">הקודם</button><button class="on">${S.cPage}</button><button ${S.cPage===pages?'disabled':''} onclick="S.cPage++;render()">הבא</button><button ${S.cPage===pages?'disabled':''} onclick="S.cPage=${pages};render()">אחרון</button></div></div></div>`}
 function addContact(){openModal(mHead('הוספת איש קשר')+`<div class="m-b"><div class="row"><div class="field" style="flex:1"><label>שם פרטי <span class="req">*</span></label><input class="inp" id="acF" autofocus></div><div class="field" style="flex:1"><label>שם משפחה</label><input class="inp" id="acL"></div></div>
  <div class="field"><label>טלפון</label><input class="inp" id="acP" placeholder="050-000-0000"></div><div class="field"><label>אימייל</label><input class="inp" id="acE" placeholder="name@example.com"></div>
  <div class="field"><label>תגיות</label><div>${TAGS.map(t=>`<label style="margin-inline-end:12px"><input type="checkbox" class="acT" value="${t}"> ${t}</label>`).join('')}</div></div></div>
@@ -754,7 +754,7 @@ function contactDrawer(id){const c=contacts.find(x=>x.id===id);$('#overlay').inn
  <div class="m-b"><div class="row" style="margin-bottom:18px"><button class="btn" id="msgBtn" onclick="msgContact(${c.id})">${ic('chat',15)} הודעה</button><button class="btn" onclick="$('#overlay').innerHTML='';bookModal()">${ic('cal',15)} פגישה</button><button class="btn" onclick="$('#overlay').innerHTML='';dialer('${c.phone}','${esc(c.name)}')">${ic('phone',15)} שיחה</button></div>
  ${[['טלפון',c.phone],['אימייל',c.email||'—'],['שם עסק',c.biz||'—'],['נוצר',fmtDate(c.created)],['פעילות אחרונה',c.last]].map(([k,v])=>`<div class="field"><label>${k}</label><div class="inp" style="background:#f9fafb">${esc(v)}</div></div>`).join('')}</div>
  <div class="m-f"><button class="btn" style="color:var(--red)" onclick="contacts.splice(contacts.indexOf(contacts.find(x=>x.id===${c.id})),1);$('#overlay').innerHTML='';render();toast('איש הקשר נמחק')">${ic('trash',15)} מחיקה</button></div></div></div>`}
-function msgContact(id){const c=contacts.find(x=>x.id===id);let i=convos.findIndex(x=>x.name===c.name);if(i<0){convos.unshift({name:c.name,ch:'sms',unread:0,date:'Dec 11',star:false,msgs:[]});i=0}$('#overlay').innerHTML='';S.active=i;S.cFilter='all';S.sub.conv='board';go('conversations');setTimeout(()=>$('#msgIn')?.focus(),50)}
+function msgContact(id){const c=contacts.find(x=>x.id===id);let i=convos.findIndex(x=>x.name===c.name);if(i<0){convos.unshift({name:c.name,ch:'sms',unread:0,date:'11 בדצמ׳',star:false,msgs:[]});i=0}$('#overlay').innerHTML='';S.active=i;S.cFilter='all';S.sub.conv='board';go('conversations');setTimeout(()=>$('#msgIn')?.focus(),50)}
 
 /* ================= הזדמנויות ================= */
 function vOpps(){
@@ -762,13 +762,13 @@ function vOpps(){
  if(S.sub.opps!=='opps')return head('הזדמנויות',tabs,'opps')+soon();
  const q=(S.oQ||'').toLowerCase();const vis=opps.filter(o=>!q||o.title.toLowerCase().includes(q));
  return head('הזדמנויות',tabs,'opps')+`<div class="page" style="overflow:hidden;display:flex;flex-direction:column">
- <div class="row" style="margin-bottom:14px"><select class="sel" style="min-width:280px"><option>פייפליין ליד ראשי- מוכן בשביל</option></select><span class="chip">${vis.length} opportunities</span><span class="sp"></span>
+ <div class="row" style="margin-bottom:14px"><select class="sel" style="min-width:280px"><option>פייפליין ליד ראשי- מוכן בשביל</option></select><span class="chip">${vis.length} הזדמנויות</span><span class="sp"></span>
  <div class="grp"><button style="${S.oppView==='board'?'color:var(--blue);background:#eff4ff':''}" onclick="S.oppView='board';render()">${ic('grid',17)}</button><button style="${S.oppView==='list'?'color:var(--blue);background:#eff4ff':''}" onclick="S.oppView='list';render()">${ic('list',17)}</button></div>
  <button class="btn" onclick="toast('ייבוא – דמה')">${ic('download',16)} ייבוא</button><button class="btn pri" id="addOppBtn" onclick="addOpp()">${ic('plus',16)} הוסף הזדמנות</button></div>
  <div class="row" style="margin-bottom:14px"><button class="btn" style="border-radius:999px;color:var(--blue);border-color:#84adff">${ic('filter',15)} מסננים מתקדמים (1)</button><button class="btn" style="border-radius:999px;color:var(--blue);border-color:#84adff">${ic('updown',15)} מיון (1)</button><span class="sp"></span>
  <div class="sbox" style="margin:0;width:300px"><div class="in" style="border:1px solid var(--line);background:#fff">${ic('search',15)}<input id="oq" value="${esc(S.oQ||'')}" oninput="S.oQ=this.value;render();const e=$('#oq');e.focus();e.setSelectionRange(e.value.length,e.value.length)" placeholder="חפש הזדמנויות" style="border:0;outline:none;flex:1;background:none"></div></div></div>
  ${S.oppView==='list'?`<div class="card" style="overflow:auto"><table class="tbl"><tr><th>שם</th><th>שלב</th><th>מקור</th><th>ערך</th><th>בעלים</th></tr>${vis.map(o=>`<tr><td><b>${esc(o.title)}</b></td><td><span class="tag" style="background:${STAGES.find(s=>s.id===o.stage).bg}">${STAGES.find(s=>s.id===o.stage).name}</span></td><td>${o.src}</td><td>${money(o.value)}</td><td>${avatar(o.owner,26)}</td></tr>`).join('')}</table></div>`:
- `<div class="kan">${STAGES.map(s=>{const L=vis.filter(o=>o.stage===s.id);return `<div class="col"><div class="col-h" style="background:${s.bg}"><b>${s.name}</b><small>${L.length} opportunities &nbsp; <b style="display:inline;color:#101828">${money(L.reduce((a,o)=>a+o.value,0))}</b></small></div>
+ `<div class="kan">${STAGES.map(s=>{const L=vis.filter(o=>o.stage===s.id);return `<div class="col"><div class="col-h" style="background:${s.bg}"><b>${s.name}</b><small>${L.length} הזדמנויות &nbsp; <b style="display:inline;color:#101828">${money(L.reduce((a,o)=>a+o.value,0))}</b></small></div>
  <div class="col-b" data-stage="${s.id}" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="dropOpp(event,'${s.id}')">${L.map(o=>`<div class="ocard" draggable="true" ondragstart="event.dataTransfer.setData('text',${o.id});this.classList.add('drag')" ondragend="this.classList.remove('drag')" onclick="oppInfo(${o.id})">
  <div class="t"><span>${esc(o.title)}</span>${avatar(o.owner,26)}</div><div class="kv"><span>מקור:</span><span>${o.src}</span></div><div class="kv"><span>ערך:</span><span>${money(o.value)}</span></div>
  <div class="ics"><i>${ic('phone',16)}</i><i>${ic('chat',16)}${o.c[0]?`<sup>${o.c[0]}</sup>`:''}</i><i>${ic('tag',16)}<sup>${o.c[1]+1}</sup></i><i>${ic('note',16)}${o.c[2]?`<sup>${o.c[2]}</sup>`:''}</i><i>${ic('task',16)}</i><i>${ic('cal',16)}</i></div></div>`).join('')||'<div class="mut center" style="padding:30px 0;font-size:13px">גררו לכאן הזדמנות</div>'}</div></div>`}).join('')}</div>`}</div>`}
@@ -788,49 +788,49 @@ function vMarketing(){
  if(k==='social')body=vSocial(); else if(k==='email')body=vEmail(); else if(k==='snip')body=vSnippets(); else body=soon();
  return head('שיווק',tabs,'mkt')+body}
 const NET={ig:['#e1306c','IG'],yt:['#ff0000','YT'],fb:['#1877f2','FB'],li:['#0a66c2','in']};
-function vSocial(){return `<div style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:52px;gap:4px"><b style="font-size:17px;margin-inline-end:14px">מתכנן חברתי</b>${['מתכנן','תוכן','תגובות','נתונים','Intelligence','הגדרה'].map((t,i)=>`<a class="ptab ${i===0?'on':''}" style="height:100%">${t}</a>`).join('')}<span class="sp"></span><button class="btn icon">${ic('chat',16)}</button><button class="btn icon">${ic('gear',16)}</button><button class="btn">${ic('plus',15)} Socials</button><button class="btn pri" onclick="newPost()">${ic('plus',15)} פוסט חדש</button></div>
- <div class="page"><div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px"><button class="btn" style="border-radius:999px">${ic('filter',15)} Filter views הכול</button><button class="btn" style="border-radius:999px">${ic('filter',15)} מסננים</button><span class="sp"></span>
+function vSocial(){return `<div style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:52px;gap:4px"><b style="font-size:17px;margin-inline-end:14px">מתכנן חברתי</b>${['מתכנן','תוכן','תגובות','נתונים','תובנות','הגדרה'].map((t,i)=>`<a class="ptab ${i===0?'on':''}" style="height:100%">${t}</a>`).join('')}<span class="sp"></span><button class="btn icon">${ic('chat',16)}</button><button class="btn icon">${ic('gear',16)}</button><button class="btn">${ic('plus',15)} חשבונות</button><button class="btn pri" onclick="newPost()">${ic('plus',15)} פוסט חדש</button></div>
+ <div class="page"><div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px"><button class="btn" style="border-radius:999px">${ic('filter',15)} תצוגה: הכול</button><button class="btn" style="border-radius:999px">${ic('filter',15)} מסננים</button><span class="sp"></span>
  <div class="btn">${ic('cal',15)} 11 / 07 / 2026 &nbsp;|&nbsp; ${ic('cal',15)} 11 / 01 / 2027</div><div class="grp"><button style="color:var(--blue);background:#eff4ff">${ic('list',17)}</button><button>${ic('cal',17)}</button></div></div>
  <div style="border:1px solid var(--line);border-radius:8px;overflow:auto"><table class="tbl"><tr><th><input type="checkbox"></th><th>כיתוב</th><th>מדיה</th><th>סטטוס</th><th>סוג</th><th>תאריך</th><th>רשת חברתית</th><th></th></tr>
  ${posts.map((p,i)=>`<tr><td><input type="checkbox"></td><td style="max-width:360px;overflow:hidden;text-overflow:ellipsis">${esc(p[0])}</td><td><span style="display:inline-block;width:36px;height:36px;border-radius:6px;background:linear-gradient(135deg,#d0d5dd,#98a2b3)"></span></td>
- <td><span class="status ${p[5]==='Scheduled'?'sch':''}">${ic(p[5]==='Scheduled'?'clock':'play',13)} ${p[5]}</span></td><td><span class="tag">${p[1]==='composer'?'פוסט composer':'Native post'}</span></td><td>${p[2]}<br><small class="mut">${p[3]}</small></td>
+ <td><span class="status ${p[5]==='מתוזמן'?'sch':''}">${ic(p[5]==='מתוזמן'?'clock':'play',13)} ${p[5]}</span></td><td><span class="tag">${p[1]==='composer'?'פוסט מהמערכת':'פוסט מקורי'}</span></td><td>${p[2]}<br><small class="mut">${p[3]}</small></td>
  <td><span class="av" style="background:${NET[p[4]][0]};color:#fff;width:26px;height:26px;font-size:10px">${NET[p[4]][1]}</span></td><td><span style="cursor:pointer" onclick="posts.splice(${i},1);render();toast('הפוסט נמחק')">${ic('trash',16)}</span></td></tr>`).join('')}</table></div></div></div>`}
 function newPost(){openModal(mHead('פוסט חדש','כתבו פוסט ותזמנו אותו לכמה רשתות בבת אחת')+`<div class="m-b"><div class="field"><label>רשתות</label><div class="row">${Object.entries(NET).map(([k,v])=>`<label class="row" style="border:1px solid var(--line);border-radius:8px;padding:6px 10px"><input type="checkbox" class="pN" value="${k}" ${k==='fb'?'checked':''}><span class="av" style="background:${v[0]};color:#fff;width:22px;height:22px;font-size:9px">${v[1]}</span></label>`).join('')}</div></div>
  <div class="field"><label>תוכן הפוסט</label><textarea class="inp" id="pT" autofocus placeholder="מה תרצו לשתף?"></textarea></div><div class="row"><button class="btn" onclick="$('#pT').value+=' ✨ '+pick(['טיפ השבוע: אוטומציה חוסכת 10 שעות בשבוע!','הצטרפו לוובינר החינמי שלנו','לקוחות מספרים עלינו 💬'])">${ic('spark',15)} כתיבה עם AI</button><span class="sp"></span><input type="datetime-local" class="inp" id="pD" style="width:auto" value="2026-12-14T10:00"></div></div>
- <div class="m-f"><button class="btn" onclick="closeModal()">ביטול</button><button class="btn" onclick="savePost('Published')">פרסום עכשיו</button><button class="btn pri" onclick="savePost('Scheduled')">תזמון</button></div>`,600)}
+ <div class="m-f"><button class="btn" onclick="closeModal()">ביטול</button><button class="btn" onclick="savePost('פורסם')">פרסום עכשיו</button><button class="btn pri" onclick="savePost('מתוזמן')">תזמון</button></div>`,600)}
 function savePost(st){const t=$('#pT').value.trim();if(!t){toast('נא לכתוב תוכן');return}const nets=[...document.querySelectorAll('.pN:checked')].map(x=>x.value);if(!nets.length){toast('בחרו רשת');return}
- const d=st==='Scheduled'?new Date($('#pD').value):new Date();nets.forEach(n=>posts.unshift([t,'composer',d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),n,st]));closeModal();render();toast(st==='Scheduled'?'הפוסט תוזמן':'הפוסט פורסם')}
-function vEmail(){const k=S.sub.email;return `<div style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:58px;gap:4px"><b style="font-size:18px;margin-inline-end:18px">אימייל marketing</b>${[['stats','נתונים'],['camp','קמפיינים'],['tpl','תבניות']].map(([id,l])=>`<a class="ptab ${k===id?'on':''}" style="height:100%;font-size:16px" onclick="sub('email','${id}')">${l}</a>`).join('')}<span class="sp"></span><button class="btn icon">${ic('gear',17)}</button></div>
+ const d=st==='מתוזמן'?new Date($('#pD').value):new Date();nets.forEach(n=>posts.unshift([t,'composer',d.toLocaleDateString('he-IL'),d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false}),n,st]));closeModal();render();toast(st==='מתוזמן'?'הפוסט תוזמן':'הפוסט פורסם')}
+function vEmail(){const k=S.sub.email;return `<div style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:58px;gap:4px"><b style="font-size:18px;margin-inline-end:18px">שיווק באימייל</b>${[['stats','נתונים'],['camp','קמפיינים'],['tpl','תבניות']].map(([id,l])=>`<a class="ptab ${k===id?'on':''}" style="height:100%;font-size:16px" onclick="sub('email','${id}')">${l}</a>`).join('')}<span class="sp"></span><button class="btn icon">${ic('gear',17)}</button></div>
  <div class="page">${k==='stats'?emailStats():k==='camp'?emailCamps():emailTpls()}</div>`}
-function emailStats(){const rows=[['Delivered',[10600,1000,14900],100],['Opened',[4200,350,6200],41],['Clicked',[1000,100,1300],9],['Ordered',[150,0,130],1]];const cols=['#4f46e5','#8b5cf6','#38bdf8','#14b8a6'];
- return `<div class="card" style="padding:16px"><div class="row" style="background:#f5f8ff;border-radius:8px;padding:12px;margin-bottom:14px"><span style="color:var(--blue)">${ic('mega',18)} אתם צופים בנתוני דוגמה. צרו קמפיין משלכם כדי לראות נתונים אמיתיים.</span><span class="sp"></span><button class="btn">נקה sample data</button><button class="btn ai">${ic('spark',15)} צור עם AI</button><button class="btn pri" onclick="sub('email','camp')">${ic('plus',15)} צור קמפיין</button></div>
- <div class="row" style="margin-bottom:14px"><button class="btn sm" style="border-radius:999px">All campaigns ${ic('down',14)}</button><button class="btn sm" style="border-radius:999px">Last 7 days ${ic('down',14)}</button></div>
+function emailStats(){const rows=[['נמסרו',[10600,1000,14900],100],['נפתחו',[4200,350,6200],41],['הקליקו',[1000,100,1300],9],['הזמינו',[150,0,130],1]];const cols=['#4f46e5','#8b5cf6','#38bdf8','#14b8a6'];
+ return `<div class="card" style="padding:16px"><div class="row" style="background:#f5f8ff;border-radius:8px;padding:12px;margin-bottom:14px"><span style="color:var(--blue)">${ic('mega',18)} אתם צופים בנתוני דוגמה. צרו קמפיין משלכם כדי לראות נתונים אמיתיים.</span><span class="sp"></span><button class="btn">ניקוי נתוני דוגמה</button><button class="btn ai">${ic('spark',15)} צור עם AI</button><button class="btn pri" onclick="sub('email','camp')">${ic('plus',15)} צור קמפיין</button></div>
+ <div class="row" style="margin-bottom:14px"><button class="btn sm" style="border-radius:999px">כל הקמפיינים ${ic('down',14)}</button><button class="btn sm" style="border-radius:999px">7 הימים האחרונים ${ic('down',14)}</button></div>
  <div class="card"><div class="card-h"><div><h3>סיכום מעורבות</h3><small>סיכום איך הנמענים מגיבים לדוא"ל שלך, כמו פתיחת הדוא"ל, לחיצה על קישורים והזמנות.</small></div></div><div class="card-b">
  ${rows.map(([l,v,p])=>`<div class="sbar-row"><span class="lb">${l}</span><div class="tr">${v.map((x,i)=>`<div style="width:${x/30000*100}%;background:${cols[i]}"></div>`).join('')}</div><span class="pc">${p}%</span></div>`).join('')}
  <div class="row" style="margin:10px 0 0 112px;justify-content:space-between;padding-inline-end:84px" >${[0,5000,10000,15000,20000,25000,30000].map(x=>`<span class="mut">${x.toLocaleString()}</span>`).join('')}</div>
- <div class="row" style="justify-content:center;gap:22px;margin-top:14px">${['Email campaign','Workflow campaign','Bulk action campaign','Email sequences'].map((l,i)=>`<span class="row"><i style="width:11px;height:11px;border-radius:50%;background:${cols[i]};display:inline-block"></i>${l}</span>`).join('')}</div></div></div></div>`}
+ <div class="row" style="justify-content:center;gap:22px;margin-top:14px">${['קמפיין אימייל','קמפיין אוטומציה','קמפיין פעולה מרובה','רצפי אימייל'].map((l,i)=>`<span class="row"><i style="width:11px;height:11px;border-radius:50%;background:${cols[i]};display:inline-block"></i>${l}</span>`).join('')}</div></div></div></div>`}
 function emailCamps(){return `<div class="row" style="margin-bottom:14px"><span class="sp"></span><button class="btn pri" onclick="toast('נוצר קמפיין טיוטה');">${ic('plus',15)} קמפיין חדש</button></div><div class="card" style="overflow:hidden"><table class="tbl"><tr><th>שם הקמפיין</th><th>סטטוס</th><th>נשלח</th><th>פתיחות</th><th>הקלקות</th></tr>
- ${[['ניוזלטר דצמבר','Published',1820,'44%','8%'],['מבצע סוף שנה','Scheduled',0,'—','—'],['הזמנה לוובינר','Published',960,'39%','11%'],['טיוטה - חנוכה','Draft',0,'—','—']].map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="status ${r[1]==='Scheduled'?'sch':r[1]==='Draft'?'draft':''}">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table></div>`}
-function emailTpls(){return `<div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px"><div class="grp"><button style="color:var(--blue);background:#eff4ff">תבניות (${emailTemplates.length+81})</button><button>תיקיות (17)</button></div><span class="sp"></span><button class="btn ai" onclick="toast('AI יוצר תבנית… (דמה)')">${ic('spark',15)} צור with AI</button><button class="btn pri" onclick="tplMenu(this)">${ic('plus',15)} חדש</button></div>
- <div class="row" style="margin-bottom:14px"><button class="btn sm" style="border-radius:999px">${ic('plus',14)} Add filter</button><button class="btn sm" style="border-radius:999px">${ic('updown',14)} מיון</button></div>
+ ${[['ניוזלטר דצמבר','פורסם',1820,'44%','8%'],['מבצע סוף שנה','מתוזמן',0,'—','—'],['הזמנה לוובינר','פורסם',960,'39%','11%'],['טיוטה - חנוכה','טיוטה',0,'—','—']].map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="status ${r[1]==='מתוזמן'?'sch':r[1]==='טיוטה'?'draft':''}">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table></div>`}
+function emailTpls(){return `<div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px"><div class="grp"><button style="color:var(--blue);background:#eff4ff">תבניות (${emailTemplates.length+81})</button><button>תיקיות (17)</button></div><span class="sp"></span><button class="btn ai" onclick="toast('AI יוצר תבנית… (דמה)')">${ic('spark',15)} יצירה עם AI</button><button class="btn pri" onclick="tplMenu(this)">${ic('plus',15)} חדש</button></div>
+ <div class="row" style="margin-bottom:14px"><button class="btn sm" style="border-radius:999px">${ic('plus',14)} הוספת מסנן</button><button class="btn sm" style="border-radius:999px">${ic('updown',14)} מיון</button></div>
  <div style="border:1px solid var(--line);border-radius:8px;overflow:auto"><table class="tbl"><tr><th>כותרת</th><th>סוג</th><th>עודכן לאחרונה</th><th>נוצר ע"י</th><th></th></tr>
- ${emailTemplates.map((t,i)=>`<tr><td><span class="row">${ic('brush',16)} <b style="font-weight:500">${esc(t[0])}</b></span></td><td>Design editor</td><td>${t[1]}</td><td>${t[2]?`<span class="row"><span class="av" style="background:#ede9fe;color:#6d28d9">O</span>${t[2]}</span>`:''}</td><td><span style="cursor:pointer" onclick="showDD(this,[{label:'שכפול',icon:'note',fn:()=>{emailTemplates.splice(${i}+1,0,[emailTemplates[${i}][0]+'-copy','Dec 11, 2026 now','אור ארגמן']);render();toast('שוכפל')}},{label:'מחיקה',icon:'trash',fn:()=>{emailTemplates.splice(${i},1);render();toast('נמחק')}}])">${ic('dots',18)}</span></td></tr>`).join('')}</table></div></div>`}
-function tplMenu(b){showDD(b,[{label:'צור template from existing campaign',icon:'download',fn:()=>toast('בחרו קמפיין (דמה)')},{label:'אימייל marketing templates',icon:'inbox',fn:()=>tplLibrary('דוא"ל')},{label:'Blank template',icon:'plus',fn:()=>{emailTemplates.unshift(['תבנית ריקה חדשה','Dec 11, 2026 now','אנחנו']);render();toast('נוצרה תבנית ריקה')}},{label:'ייבוא email with AI',icon:'spark',fn:()=>toast('ייבוא עם AI (דמה)')}])}
-const TPLS=[['Wellness Tip of the Month','#e8f3ef','#1f4d3f','#7fb3a1','Beauty & Fashion'],['Unlocking Growth Through Innovative Marketing','#fb923c','#1c1917','#1c1917','Business'],['Welcome to {{agency.name}}','#ffffff','#1e293b','#22d3ee','Business'],['Holiday Sale – 30% Off','#7f1d1d','#fef2f2','#fbbf24','Promotional'],['Monthly Newsletter','#eef2ff','#312e81','#6366f1','Newsletter'],['Dream Homes for Sale','#f5f5f4','#292524','#0ea5e9','Real Estate'],['Join Our Webinar','#0f172a','#f8fafc','#a855f7','Creative'],['Your Car Service is Due','#e0f2fe','#0c4a6e','#0284c7','Automotive'],['Grow Your Coaching Business','#fdf4ff','#701a75','#d946ef','Coaching'],['Financial Freedom Starts Here','#ecfdf5','#064e3b','#10b981','Financial'],['Legal Updates You Need','#f8fafc','#0f172a','#475569','Legal'],['New Collection Drop','#fff1f2','#881337','#f43f5e','Beauty & Fashion']];
-function tplLibrary(kind){S.tlQ='';S.tlKind=kind;openModal(`<div class="m-h" style="border-bottom:1px solid var(--line)"><h2>Template library — ${kind}</h2><button class="x" onclick="closeModal()">${ic('x',22)}</button></div><div id="tlBody"></div>`,1400);tlRender()}
+ ${emailTemplates.map((t,i)=>`<tr><td><span class="row">${ic('brush',16)} <b style="font-weight:500">${esc(t[0])}</b></span></td><td>עורך עיצוב</td><td>${t[1]}</td><td>${t[2]?`<span class="row"><span class="av" style="background:#ede9fe;color:#6d28d9">O</span>${t[2]}</span>`:''}</td><td><span style="cursor:pointer" onclick="showDD(this,[{label:'שכפול',icon:'note',fn:()=>{emailTemplates.splice(${i}+1,0,[emailTemplates[${i}][0]+'-copy','עכשיו','אור ארגמן']);render();toast('שוכפל')}},{label:'מחיקה',icon:'trash',fn:()=>{emailTemplates.splice(${i},1);render();toast('נמחק')}}])">${ic('dots',18)}</span></td></tr>`).join('')}</table></div></div>`}
+function tplMenu(b){showDD(b,[{label:'יצירת תבנית מקמפיין קיים',icon:'download',fn:()=>toast('בחרו קמפיין (דמה)')},{label:'תבניות שיווק באימייל',icon:'inbox',fn:()=>tplLibrary('דוא"ל')},{label:'תבנית ריקה',icon:'plus',fn:()=>{emailTemplates.unshift(['תבנית ריקה חדשה','עכשיו','אנחנו']);render();toast('נוצרה תבנית ריקה')}},{label:'ייבוא אימייל עם AI',icon:'spark',fn:()=>toast('ייבוא עם AI (דמה)')}])}
+const TPLS=[['טיפ הבריאות של החודש','#e8f3ef','#1f4d3f','#7fb3a1','יופי ואופנה'],['צמיחה דרך שיווק חדשני','#fb923c','#1c1917','#1c1917','עסקים'],['ברוכים הבאים ל-{{agency.name}}','#ffffff','#1e293b','#22d3ee','עסקים'],['מבצע חג – 30% הנחה','#7f1d1d','#fef2f2','#fbbf24','קידום מכירות'],['הניוזלטר החודשי','#eef2ff','#312e81','#6366f1','ניוזלטר'],['בית החלומות למכירה','#f5f5f4','#292524','#0ea5e9','נדל״ן'],['הצטרפו לוובינר שלנו','#0f172a','#f8fafc','#a855f7','קריאייטיב'],['הגיע הזמן לטיפול ברכב','#e0f2fe','#0c4a6e','#0284c7','רכב'],['הגדילו את עסק האימון שלכם','#fdf4ff','#701a75','#d946ef','אימון'],['החופש הכלכלי מתחיל כאן','#ecfdf5','#064e3b','#10b981','פיננסים'],['עדכונים משפטיים שחשוב להכיר','#f8fafc','#0f172a','#475569','משפטי'],['הקולקציה החדשה הגיעה','#fff1f2','#881337','#f43f5e','יופי ואופנה']];
+function tplLibrary(kind){S.tlQ='';S.tlKind=kind;openModal(`<div class="m-h" style="border-bottom:1px solid var(--line)"><h2>ספריית תבניות — ${kind}</h2><button class="x" onclick="closeModal()">${ic('x',22)}</button></div><div id="tlBody"></div>`,1400);tlRender()}
 function tlRender(){const q=(S.tlQ||'').toLowerCase();const L=TPLS.filter(t=>!q||t[0].toLowerCase().includes(q)||t[4].toLowerCase().includes(q));const cats={};TPLS.forEach(t=>cats[t[4]]=(cats[t[4]]||0)+1);
- $('#tlBody').innerHTML=`<div class="tl"><div class="tl-side"><a class="on">${ic('task',16)} All templates</a><a>${ic('user',16)} My templates</a><a>${ic('webhook',16)} Shared with me</a><a>${ic('heart',16)} מועדפים</a><hr style="border:0;border-top:1px solid var(--line)"><b style="display:block;margin:12px 10px">Browse categories</b>
+ $('#tlBody').innerHTML=`<div class="tl"><div class="tl-side"><a class="on">${ic('task',16)} כל התבניות</a><a>${ic('user',16)} התבניות שלי</a><a>${ic('webhook',16)} שותפו איתי</a><a>${ic('heart',16)} מועדפים</a><hr style="border:0;border-top:1px solid var(--line)"><b style="display:block;margin:12px 10px">עיון לפי קטגוריה</b>
  ${Object.entries(cats).map(([c,n])=>`<label class="row" style="padding:6px 10px"><input type="checkbox" ${q===c.toLowerCase()?'checked':''} onchange="S.tlQ=this.checked?'${c}':'';tlRender()"> ${c}<span class="sp"></span><span class="mut">${n*9+5}</span></label>`).join('')}</div>
  <div class="tl-main"><div class="tl-search"><div class="q"><span>${ic('search',18)}</span><input id="tlq" placeholder="חיפוש תבנית" value="${esc(S.tlQ)}" oninput="S.tlQ=this.value;tlRender();const e=$('#tlq');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></div>
- <div><span class="mut" style="margin-inline-end:8px">${ic('trend',14)} Trending right now</span>${['newsletter','real estate','Business','promotional','sale'].map(p=>`<span class="pill ${S.tlQ===p?'on':''}" onclick="S.tlQ='${p}';tlRender()">${p}</span>`).join('')}</div></div>
- <div class="tgrid">${L.length?L.map(t=>`<div class="tcard"><div class="dl">${ic('download',13)} ${(Math.floor(rnd()*30000)+900).toLocaleString()}</div><div class="pv" style="background:${t[1]};color:${t[2]}"><div class="hd">${esc(t[0])}</div><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="img" style="background:linear-gradient(135deg,${t[3]},${t[1]})"></div><div class="cta" style="background:${t[3]}">LEARN MORE</div></div>
- <div class="ft"><a style="color:var(--blue)" onclick="toast('תצוגה מקדימה (דמה)')">${ic('eye',15)} תצוגה מקדימה</a><button class="btn pri sm" onclick="chooseTpl('${esc(t[0]).replace(/'/g,'')}')">Choose</button></div></div>`).join(''):'<div class="mut">לא נמצאו תבניות</div>'}</div></div></div>`}
-function chooseTpl(n){closeModal();if(S.tlKind==='דוא"ל'){emailTemplates.unshift([n,'Dec 11, 2026 now','אנחנו']);}else{funnels.unshift([n+' משפך','Dec 11, 2026 now',3]);}render();toast('התבנית נוספה')}
+ <div><span class="mut" style="margin-inline-end:8px">${ic('trend',14)} פופולרי עכשיו</span>${['ניוזלטר','נדל״ן','עסקים','קידום מכירות','מבצע'].map(p=>`<span class="pill ${S.tlQ===p?'on':''}" onclick="S.tlQ='${p}';tlRender()">${p}</span>`).join('')}</div></div>
+ <div class="tgrid">${L.length?L.map(t=>`<div class="tcard"><div class="dl">${ic('download',13)} ${(Math.floor(rnd()*30000)+900).toLocaleString()}</div><div class="pv" style="background:${t[1]};color:${t[2]}"><div class="hd">${esc(t[0])}</div><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="img" style="background:linear-gradient(135deg,${t[3]},${t[1]})"></div><div class="cta" style="background:${t[3]}">למידע נוסף</div></div>
+ <div class="ft"><a style="color:var(--blue)" onclick="toast('תצוגה מקדימה (דמה)')">${ic('eye',15)} תצוגה מקדימה</a><button class="btn pri sm" onclick="chooseTpl('${esc(t[0]).replace(/'/g,'')}')">בחירה</button></div></div>`).join(''):'<div class="mut">לא נמצאו תבניות</div>'}</div></div></div>`}
+function chooseTpl(n){closeModal();if(S.tlKind==='דוא"ל'){emailTemplates.unshift([n,'עכשיו','אנחנו']);}else{funnels.unshift([n+' משפך','עכשיו',3]);}render();toast('התבנית נוספה')}
 
 /* ================= אוטומציה ================= */
-function vAutomation(){return head('אוטומציה',[['wf','Workflows'],['ai','Workflow AI'],['global','הגדרות גלובליות']],'auto')+`<div class="page wf-list"><div class="row" style="margin-bottom:14px"><h3 style="margin:0">Workflows</h3><span class="sp"></span><button class="btn">${ic('folder',15)} תיקייה חדשה</button><button class="btn pri" id="newWfBtn" onclick="newWf()">${ic('plus',15)} צור workflow</button></div>
- <div class="card" style="overflow:hidden"><table class="tbl"><tr><th>שם</th><th>סטטוס</th><th>רשומים</th><th>עודכן</th><th></th></tr>${workflows.map(w=>`<tr class="click" data-wid="${w.id}" onclick="openWf(${w.id})"><td>${esc(w.name)}</td><td><span class="status ${w.pub?'':'draft'}">${w.pub?'Published':'Draft'}</span></td><td>${w.enrolled}</td><td>${w.upd}</td><td>${ic('right',16)}</td></tr>`).join('')}</table></div></div>`}
-function newWf(){const w={id:Date.now(),name:'Workflow חדש',pub:false,enrolled:0,upd:'Dec 11, 2026',trig:[],acts:[]};workflows.unshift(w);openWf(w.id);S.panel='trigger';renderWf()}
+function vAutomation(){return head('אוטומציה',[['wf','תהליכי עבודה'],['ai','תהליכים עם AI'],['global','הגדרות גלובליות']],'auto')+`<div class="page wf-list"><div class="row" style="margin-bottom:14px"><h3 style="margin:0">תהליכי עבודה</h3><span class="sp"></span><button class="btn">${ic('folder',15)} תיקייה חדשה</button><button class="btn pri" id="newWfBtn" onclick="newWf()">${ic('plus',15)} יצירת תהליך עבודה</button></div>
+ <div class="card" style="overflow:hidden"><table class="tbl"><tr><th>שם</th><th>סטטוס</th><th>רשומים</th><th>עודכן</th><th></th></tr>${workflows.map(w=>`<tr class="click" data-wid="${w.id}" onclick="openWf(${w.id})"><td>${esc(w.name)}</td><td><span class="status ${w.pub?'':'draft'}">${w.pub?'פורסם':'טיוטה'}</span></td><td>${w.enrolled}</td><td>${w.upd}</td><td>${ic('right',16)}</td></tr>`).join('')}</table></div></div>`}
+function newWf(){const w={id:Date.now(),name:'תהליך עבודה חדש',pub:false,enrolled:0,upd:'11/12/2026',trig:[],acts:[]};workflows.unshift(w);openWf(w.id);S.panel='trigger';renderWf()}
 function openWf(id){S.wf=workflows.find(w=>w.id===id);S.panel=null;S.sel=null;S.zoom=1;S.running=-1;S.trigQ='';renderWf()}
 function closeWf(){S.wf=null;$('#overlay').innerHTML='';render()}
 const NW=90,NH=72,TX=120,AX=470,GAP=250,CY=300;
@@ -844,15 +844,15 @@ function renderWf(){const w=S.wf;if(!w){$('#overlay').innerHTML='';return}
  const sel=(k,i)=>S.sel&&S.sel[0]===k&&S.sel[1]===i?'sel':'';
  const st=i=>S.running<0?'':i<S.running?'ok':i===S.running?'run':'';
  const nodes=w.trig.map((t,i)=>`<div class="node ${sel('t',i)} ${S.running>=0?'ok':''}" style="left:${TX}px;top:${tY(i)}px" onclick="S.sel=['t',${i}];S.panel='node';renderWf()"><div class="nbox" style="color:${t[2]}">${ic(t[1],30)}</div><div class="nlbl">${esc(t[0])}</div></div>`).join('')+
-  `<div class="node add" style="left:${TX}px;top:${tY(w.trig.length)}px" onclick="S.panel='trigger';S.sel=null;renderWf()"><div class="nbox">${ic('plus',26)}</div><div class="nlbl">Add New Trigger</div></div>`+
+  `<div class="node add" style="left:${TX}px;top:${tY(w.trig.length)}px" onclick="S.panel='trigger';S.sel=null;renderWf()"><div class="nbox">${ic('plus',26)}</div><div class="nlbl">הוספת טריגר</div></div>`+
   w.acts.map((a,i)=>`<div class="node ${sel('a',i)} ${st(i)}" style="left:${AX+i*GAP}px;top:${CY}px" onclick="S.sel=['a',${i}];S.panel='node';renderWf()"><div class="nbox" style="color:${a[2]}">${ic(a[1],30)}</div><div class="nlbl">${esc(a[0])}${a[3]?`<small>${a[3]}</small>`:''}</div></div>`).join('')+
   `<div class="plusdot" title="הוספת פעולה" style="left:${plusX}px;top:${CY+NH/2-15}px" onclick="S.panel='action';S.sel=null;renderWf()">${ic('plus',16)}</div>`;
  $('#overlay').innerHTML=`<div class="wf">
- <div class="wf-h"><a class="row" onclick="closeWf()" style="font-weight:500">${ic('back',18)} Workflows list</a><button class="btn icon">${ic('columns',17)}</button>
+ <div class="wf-h"><a class="row" onclick="closeWf()" style="font-weight:500">${ic('back',18)} רשימת תהליכי העבודה</a><button class="btn icon">${ic('columns',17)}</button>
  <div class="nm"><input value="${esc(w.name)}" onchange="S.wf.name=this.value"> ${ic('edit',16)}</div>
- <button class="btn icon" onclick="toast('בוטל (דמה)')">${ic('undo',17)}</button><button class="btn icon">${ic('redo',17)}</button><button class="btn pri" onclick="toast('ה-Workflow נשמר')">Save</button></div>
- <div class="wf-t"><button class="btn" style="width:200px;justify-content:space-between">Advanced builder ${ic('down',15)}</button><div class="tabs"><a class="on">Builder</a><a onclick="toast('הגדרות – בקרוב')">Settings</a><a onclick="toast('${w.enrolled} רשומים')">Enrollment history</a><a>Execution logs</a></div>
- <button class="btn" style="background:#eff4ff;color:var(--blue);border-color:#eff4ff" id="testBtn" onclick="testWf()">Test workflow</button><span>Draft</span><div class="tgl ${w.pub?'on':''}" onclick="F.pub=1;S.wf.pub=!S.wf.pub;renderWf();toast(S.wf.pub?'פורסם – האוטומציה פעילה':'הועבר לטיוטה')"></div><span>Publish</span></div>
+ <button class="btn icon" onclick="toast('בוטל (דמה)')">${ic('undo',17)}</button><button class="btn icon">${ic('redo',17)}</button><button class="btn pri" onclick="toast('תהליך העבודה נשמר')">שמירה</button></div>
+ <div class="wf-t"><button class="btn" style="width:200px;justify-content:space-between">בונה מתקדם ${ic('down',15)}</button><div class="tabs"><a class="on">בונה</a><a onclick="toast('הגדרות – בקרוב')">הגדרות</a><a onclick="toast('${w.enrolled} רשומים')">היסטוריית רישום</a><a>יומני הרצה</a></div>
+ <button class="btn" style="background:#eff4ff;color:var(--blue);border-color:#eff4ff" id="testBtn" onclick="testWf()">בדיקת התהליך</button><span>טיוטה</span><div class="tgl ${w.pub?'on':''}" onclick="F.pub=1;S.wf.pub=!S.wf.pub;renderWf();toast(S.wf.pub?'פורסם – האוטומציה פעילה':'הועבר לטיוטה')"></div><span>פרסום</span></div>
  <div class="wf-body"><div class="wf-tools">${['chat','check','clock','note','link','search','refresh'].map(n=>ic(n,19)).join('')}<span style="color:#7c3aed">${ic('spark',19)}</span></div>
  <div class="canvas" id="cv"><div class="stage" style="transform:scale(${S.zoom})"><svg width="2600" height="760"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#667085"/></marker></defs>${paths}</svg>${nodes}</div>
  <div style="position:sticky;left:0;top:0;height:0"><button class="btn icon" style="position:absolute;left:16px;top:16px">${ic('kbd',18)}</button><button class="btn" style="position:absolute;right:16px;top:16px;display:none">+</button></div></div>
@@ -860,7 +860,7 @@ function renderWf(){const w=S.wf;if(!w){$('#overlay').innerHTML='';return}
  <div class="zoom"><button onclick="S.sel=null;S.panel=null;renderWf()">${ic('cursor',18)}</button><button onclick="S.zoom=1;renderWf()">${ic('fit',18)}</button><button onclick="S.zoom=Math.max(.5,S.zoom-.1);renderWf()">${ic('zout',18)}</button><button onclick="S.zoom=Math.min(1.5,S.zoom+.1);renderWf()">${ic('zin',18)}</button><button onclick="S.panel='action';renderWf()">${ic('webhook',18)}</button></div></div>`;
  const si=$('#trq');if(si&&S.focusTrq){si.focus();si.setSelectionRange(si.value.length,si.value.length)}}
 function wfPanel(){const p=S.panel;if(!p)return '';const w=S.wf;
- if(p==='node'){const [k,i]=S.sel;const n=k==='t'?w.trig[i]:w.acts[i];return `<div class="panel"><div class="panel-h">${k==='t'?'Trigger':'Action'}<button onclick="S.panel=null;S.sel=null;renderWf()">${ic('x',20)}</button></div><div class="lst">
+ if(p==='node'){const [k,i]=S.sel;const n=k==='t'?w.trig[i]:w.acts[i];return `<div class="panel"><div class="panel-h">${k==='t'?'טריגר':'פעולה'}<button onclick="S.panel=null;S.sel=null;renderWf()">${ic('x',20)}</button></div><div class="lst">
   <div class="row" style="margin-bottom:16px"><span class="nbox" style="width:48px;height:42px;color:${n[2]}">${ic(n[1],22)}</span><b>${esc(n[0])}</b></div>
   <div class="field"><label>שם</label><input class="inp" value="${esc(n[0])}" onchange="S.wf.${k==='t'?'trig':'acts'}[${i}][0]=this.value;renderWf()"></div>
   ${n[1]==='clock'?`<div class="field"><label>משך ההמתנה</label><div class="row"><input class="inp" type="number" value="1" style="width:90px"><select class="inp"><option>ימים</option><option>שעות</option><option>דקות</option></select></div></div>`:''}
@@ -868,34 +868,34 @@ function wfPanel(){const p=S.panel;if(!p)return '';const w=S.wf;
   ${k==='t'?`<div class="field"><label>מסננים</label><button class="btn">${ic('plus',15)} הוספת מסנן</button></div>`:''}
   <div class="row" style="margin-top:20px"><button class="btn" style="color:var(--red)" onclick="S.wf.${k==='t'?'trig':'acts'}.splice(${i},1);S.panel=null;S.sel=null;renderWf();toast('נמחק')">${ic('trash',15)} מחיקה</button><span class="sp"></span><button class="btn pri" onclick="S.panel=null;S.sel=null;renderWf();toast('נשמר')">שמירת פעולה</button></div></div></div>`}
  const cat=p==='trigger'?TRIG:ACTS;const q=(S.trigQ||'').toLowerCase();
- return `<div class="panel"><div class="panel-h">${p==='trigger'?'Add trigger':'הוספת פעולה'}<button onclick="S.panel=null;renderWf()">${ic('x',20)}</button></div>
- <div style="padding:0 14px 10px"><div class="row"><button class="btn icon">${ic('grid',17)}</button><div class="sbox" style="margin:0;flex:1"><div class="in" style="border:1.5px solid #84adff;background:#fff">${ic('search',15)}<input id="trq" value="${esc(S.trigQ)}" oninput="S.trigQ=this.value;S.focusTrq=1;renderWf()" placeholder="${p==='trigger'?'Search triggers':'חיפוש פעולות'}" style="border:0;outline:none;flex:1;background:none"></div></div></div>
- ${p==='trigger'?`<div class="row" style="margin-top:10px;border-bottom:1px solid var(--line)"><a class="ptab on" style="flex:1;justify-content:center;padding:10px">${ic('gear',15)}&nbsp;Triggers</a><a class="ptab" style="flex:1;justify-content:center;padding:10px">${ic('grid',15)}&nbsp;Apps</a></div>`:''}</div>
+ return `<div class="panel"><div class="panel-h">${p==='trigger'?'הוספת טריגר':'הוספת פעולה'}<button onclick="S.panel=null;renderWf()">${ic('x',20)}</button></div>
+ <div style="padding:0 14px 10px"><div class="row"><button class="btn icon">${ic('grid',17)}</button><div class="sbox" style="margin:0;flex:1"><div class="in" style="border:1.5px solid #84adff;background:#fff">${ic('search',15)}<input id="trq" value="${esc(S.trigQ)}" oninput="S.trigQ=this.value;S.focusTrq=1;renderWf()" placeholder="${p==='trigger'?'חיפוש טריגרים':'חיפוש פעולות'}" style="border:0;outline:none;flex:1;background:none"></div></div></div>
+ ${p==='trigger'?`<div class="row" style="margin-top:10px;border-bottom:1px solid var(--line)"><a class="ptab on" style="flex:1;justify-content:center;padding:10px">${ic('gear',15)}&nbsp;טריגרים</a><a class="ptab" style="flex:1;justify-content:center;padding:10px">${ic('grid',15)}&nbsp;אפליקציות</a></div>`:''}</div>
  <div class="lst">${Object.entries(cat).map(([g,items])=>{const L=items.filter(x=>!q||x[0].toLowerCase().includes(q));return L.length?`<div class="grpbox"><h4>${g}</h4>${L.map(x=>`<a data-name="${esc(x[0])}" onclick='addNode(${JSON.stringify(p)},${JSON.stringify(x)})'><span class="ib" style="color:${x[2]}">${ic(x[1],17)}</span>${esc(x[0])}<span class="chev">${ic('right',15)}</span></a>`).join('')}</div>`:''}).join('')}</div></div>`}
 function addNode(p,x){if(p==='trigger')S.wf.trig.push([...x]);else S.wf.acts.push([...x]);S.panel=null;S.trigQ='';S.focusTrq=0;renderWf();toast(p==='trigger'?'הטריגר נוסף':'הפעולה נוספה')}
 function testWf(){const w=S.wf;if(!w.trig.length||!w.acts.length){toast('צריך לפחות טריגר אחד ופעולה אחת');return}
- openModal(mHead('Test workflow','בחרו איש קשר להרצת בדיקה')+`<div class="m-b"><select class="inp" id="twc">${contacts.slice(0,20).map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></div><div class="m-f"><button class="btn" onclick="closeModal()">ביטול</button><button class="btn pri" id="runBtn" onclick="runTest()">הרצה</button></div>`,440)}
+ openModal(mHead('בדיקת התהליך','בחרו איש קשר להרצת בדיקה')+`<div class="m-b"><select class="inp" id="twc">${contacts.slice(0,20).map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></div><div class="m-f"><button class="btn" onclick="closeModal()">ביטול</button><button class="btn pri" id="runBtn" onclick="runTest()">הרצה</button></div>`,440)}
 function runTest(){const name=$('#twc').value;closeModal();S.panel=null;S.sel=null;S.running=0;renderWf();
  const step=()=>{if(!S.wf)return;S.running++;renderWf();if(S.running<S.wf.acts.length)setTimeout(step,800);else{toast('הבדיקה הסתיימה בהצלחה עבור '+name);setTimeout(()=>{S.running=-1;S.wf&&renderWf()},2500)}};setTimeout(step,800)}
 
 /* ================= אתרים ================= */
 function vSites(){const tabs=[['funnels','משפכי מכירות'],['sites','אתרים'],['stores','חנויות'],['web','וובינרים'],['an','אנליטיקה'],['blog','בלוגים'],['portal','פורטל לקוחות'],['forms','טפסים'],['surveys','סקרים'],['quiz','חידונים'],['chat','ווידג׳ט צ׳אט'],['qr','קוד QR']];
  if(S.sub.sites!=='funnels')return head('אתרים',tabs,'sites')+soon();
- return head('אתרים',tabs,'sites')+`<div style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:14px 22px"><div><b style="font-size:17px">משפכי מכירות</b><div class="mut" style="font-size:13px;margin-top:3px">צרו ונהלו משפכים כדי לייצר לידים, לקבוע פגישות ולקבל תשלומים.</div></div><span class="sp"></span><button class="btn icon">${ic('folder',17)}</button>&nbsp;<button class="btn ai" onclick="aiFunnel()">${ic('spark',15)} Build with AI</button>&nbsp;<button class="btn pri" onclick="funnelModal()">${ic('plus',15)} New funnel</button></div>
- <div class="page"><div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px">${ic('home',20)}<span class="sp"></span><div class="grp"><button>${ic('clock',17)}</button><button style="color:var(--blue);background:#eff4ff">${ic('list',17)}</button></div><div class="sbox" style="margin:0;width:240px"><div class="in" style="border:1px solid var(--line);background:#fff">${ic('search',15)} חיפוש for funnels</div></div></div>
- <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden"><table class="tbl"><tr><th>שם</th><th>עודכן לאחרונה</th><th>שלבי המשפך</th><th></th></tr>${funnels.map((f,i)=>`<tr class="click" onclick="toast('עורך המשפך – בקרוב בסימולטור')"><td>${esc(f[0])}</td><td>${f[1]}</td><td>${f[2]===1?'1 Step':f[2]+' שלבים'}</td><td onclick="event.stopPropagation()"><span style="cursor:pointer" onclick="showDD(this,[{label:'שכפול',icon:'note',fn:()=>{funnels.splice(${i}+1,0,[funnels[${i}][0]+' (עותק)','Dec 11, 2026 now',funnels[${i}][2]]);render()}},{label:'מחיקה',icon:'trash',fn:()=>{funnels.splice(${i},1);render();toast('נמחק')}}])">${ic('dots',18)}</span></td></tr>`).join('')}</table></div>
- <div class="pager"><span class="sp"></span>שורות לעמוד <select class="inp" style="width:70px"><option>15</option></select> 1 - ${funnels.length} of ${funnels.length} <button disabled>הקודם</button><button class="on">1</button><button disabled>הבא</button></div></div></div>`}
-function funnelModal(){S.fo='tpl';openModal(`<div class="m-h"><h2>צור new funnel</h2><button class="x" onclick="closeModal()">${ic('x',20)}</button></div><div class="m-b"><div class="row" style="gap:16px;align-items:stretch" id="fopts">${fopts()}</div></div><div class="m-f"><button class="btn" onclick="closeModal()">ביטול</button><button class="btn pri" onclick="funnelNext()">המשך</button></div>`,920)}
-function fopts(){const o=S.fo;return `<div class="fopt ${o==='tpl'?'on':''}" onclick="S.fo='tpl';$('#fopts').innerHTML=fopts()"><div class="art" style="background:linear-gradient(135deg,#fdba74,#f9a8d4)">Over 1000+ תבניות</div><b>מתבניות</b><p>התחילו מהר עם משפך מוכן</p></div>
- <div class="fopt ${o==='ai'?'on':''}" onclick="S.fo='ai';$('#fopts').innerHTML=fopts()"><div class="art" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">✨ Generate<br>using AI</div><b>Build with AI</b><p>משפך מוכן בכמה שניות!</p></div>
+ return head('אתרים',tabs,'sites')+`<div style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:14px 22px"><div><b style="font-size:17px">משפכי מכירות</b><div class="mut" style="font-size:13px;margin-top:3px">צרו ונהלו משפכים כדי לייצר לידים, לקבוע פגישות ולקבל תשלומים.</div></div><span class="sp"></span><button class="btn icon">${ic('folder',17)}</button>&nbsp;<button class="btn ai" onclick="aiFunnel()">${ic('spark',15)} בנייה עם AI</button>&nbsp;<button class="btn pri" onclick="funnelModal()">${ic('plus',15)} משפך חדש</button></div>
+ <div class="page"><div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px">${ic('home',20)}<span class="sp"></span><div class="grp"><button>${ic('clock',17)}</button><button style="color:var(--blue);background:#eff4ff">${ic('list',17)}</button></div><div class="sbox" style="margin:0;width:240px"><div class="in" style="border:1px solid var(--line);background:#fff">${ic('search',15)} חיפוש משפכים</div></div></div>
+ <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden"><table class="tbl"><tr><th>שם</th><th>עודכן לאחרונה</th><th>שלבי המשפך</th><th></th></tr>${funnels.map((f,i)=>`<tr class="click" onclick="toast('עורך המשפך – בקרוב בסימולטור')"><td>${esc(f[0])}</td><td>${f[1]}</td><td>${f[2]===1?'שלב 1':f[2]+' שלבים'}</td><td onclick="event.stopPropagation()"><span style="cursor:pointer" onclick="showDD(this,[{label:'שכפול',icon:'note',fn:()=>{funnels.splice(${i}+1,0,[funnels[${i}][0]+' (עותק)','עכשיו',funnels[${i}][2]]);render()}},{label:'מחיקה',icon:'trash',fn:()=>{funnels.splice(${i},1);render();toast('נמחק')}}])">${ic('dots',18)}</span></td></tr>`).join('')}</table></div>
+ <div class="pager"><span class="sp"></span>שורות לעמוד <select class="inp" style="width:70px"><option>15</option></select> 1 - ${funnels.length} מתוך ${funnels.length} <button disabled>הקודם</button><button class="on">1</button><button disabled>הבא</button></div></div></div>`}
+function funnelModal(){S.fo='tpl';openModal(`<div class="m-h"><h2>משפך חדש</h2><button class="x" onclick="closeModal()">${ic('x',20)}</button></div><div class="m-b"><div class="row" style="gap:16px;align-items:stretch" id="fopts">${fopts()}</div></div><div class="m-f"><button class="btn" onclick="closeModal()">ביטול</button><button class="btn pri" onclick="funnelNext()">המשך</button></div>`,920)}
+function fopts(){const o=S.fo;return `<div class="fopt ${o==='tpl'?'on':''}" onclick="S.fo='tpl';$('#fopts').innerHTML=fopts()"><div class="art" style="background:linear-gradient(135deg,#fdba74,#f9a8d4)">מעל 1,000 תבניות</div><b>מתבניות</b><p>התחילו מהר עם משפך מוכן</p></div>
+ <div class="fopt ${o==='ai'?'on':''}" onclick="S.fo='ai';$('#fopts').innerHTML=fopts()"><div class="art" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">✨ יצירה<br>עם AI</div><b>בנייה עם AI</b><p>משפך מוכן בכמה שניות!</p></div>
  <div class="fopt ${o==='blank'?'on':''}" onclick="S.fo='blank';$('#fopts').innerHTML=fopts();setTimeout(()=>$('#fnN').focus())"><div class="art" style="background:#f9fafb;border:1.5px dashed #d0d5dd;color:#344054;flex-direction:column;align-items:stretch;padding:20px"><label style="font-size:13px;text-align:start">שם המשפך <span style="color:red">*</span></label><input id="fnN" class="inp" placeholder="למשל: משפך מכירות" onclick="event.stopPropagation();S.fo='blank'" style="margin-top:6px;font-weight:400"></div><b>מתחיל מאפס</b><p>עיצוב מאפס בעזרת בונה המשפכים</p></div>`}
-function funnelNext(){if(S.fo==='tpl'){closeModal();tplLibrary('משפכי מכירות')}else if(S.fo==='ai'){closeModal();aiFunnel()}else{const n=$('#fnN').value.trim();if(!n){toast('נא להזין שם למשפך');return}funnels.unshift([n,'Dec 11, 2026 now',1]);closeModal();render();toast('המשפך נוצר')}}
+function funnelNext(){if(S.fo==='tpl'){closeModal();tplLibrary('משפכי מכירות')}else if(S.fo==='ai'){closeModal();aiFunnel()}else{const n=$('#fnN').value.trim();if(!n){toast('נא להזין שם למשפך');return}funnels.unshift([n,'עכשיו',1]);closeModal();render();toast('המשפך נוצר')}}
 function aiFunnel(){openModal(`<div class="m-b" style="padding:40px;text-align:center"><div style="font-size:40px">✨</div><h2 style="margin:10px 0">ה-AI בונה את המשפך שלכם…</h2><p class="mut">מנתח את העסק, כותב טקסטים ובוחר עיצוב</p></div>`,440);
- setTimeout(()=>{const n=funnels.filter(f=>f[0].startsWith('AI Generated')).length;funnels.unshift([`AI Generated (${n}) משפך`,'Dec 11, 2026 now',1]);closeModal();S.sub.sites='funnels';if(S.route!=='sites')go('sites');else render();toast('המשפך נוצר עם AI')},1800)}
+ setTimeout(()=>{const n=funnels.filter(f=>f[0].startsWith('משפך AI')).length;funnels.unshift([`משפך AI (${n})`,'עכשיו',1]);closeModal();S.sub.sites='funnels';if(S.route!=='sites')go('sites');else render();toast('המשפך נוצר עם AI')},1800)}
 
 /* ================= מסכים אחרים ================= */
 function soon(){return `<div class="page"><div class="ph-empty"><div class="big2">🚧</div><h2 style="color:#101828">המסך הזה עדיין לא בסימולטור</h2><p>אפשר להוסיף אותו בגרסה הבאה. בינתיים נסו את לוח הבקרה, השיחות, היומן, אנשי הקשר, ההזדמנויות, השיווק, האוטומציות והאתרים.</p></div></div>`}
-function vAsk(){return head('Ask AI')+`<div class="page"><div class="card" style="max-width:760px;margin:20px auto;padding:24px"><h2 style="margin-top:0">${ic('spark',22)} במה אפשר לעזור?</h2><div id="askLog"></div><div class="row"><input class="inp" id="askIn" placeholder="למשל: כמה לידים חדשים יש השבוע?" onkeydown="if(event.key==='Enter')ask()"><button class="btn pri" onclick="ask()">${ic('send',15)}</button></div>
+function vAsk(){return head('שאל את ה-AI')+`<div class="page"><div class="card" style="max-width:760px;margin:20px auto;padding:24px"><h2 style="margin-top:0">${ic('spark',22)} במה אפשר לעזור?</h2><div id="askLog"></div><div class="row"><input class="inp" id="askIn" placeholder="למשל: כמה לידים חדשים יש השבוע?" onkeydown="if(event.key==='Enter')ask()"><button class="btn pri" onclick="ask()">${ic('send',15)}</button></div>
  <div style="margin-top:12px">${['כמה לידים חדשים יש?','מה הפגישה הבאה שלי?','סכם את הפייפליין'].map(q=>`<span class="pill" onclick="$('#askIn').value='${q}';ask()">${q}</span>`).join('')}</div></div></div>`}
 function ask(){const q=$('#askIn').value.trim();if(!q)return;const nw=opps.filter(o=>o.stage==='new').length;const nx=events.filter(e=>e.type==='appt'&&e.date>=TODAY).sort((a,b)=>a.date-b.date)[0];
  const a=q.includes('ליד')?`יש ${nw} לידים חדשים בפייפליין.`:q.includes('פגישה')?(nx?`הפגישה הבאה: ${nx.title}, ${nx.date.toLocaleDateString('he-IL')} ${nx.time||''}`:'אין פגישות קרובות.'):`בפייפליין ${opps.length} הזדמנויות בשווי ${money(opps.reduce((s,o)=>s+o.value,0),0)}.`;
@@ -908,7 +908,7 @@ const TOUR=[['dashboard','לוח הבקרה','כאן רואים את תמונת 
  ['contacts','אנשי קשר','חפשו, דפדפו והוסיפו אנשי קשר. לחיצה על שורה פותחת את כרטיס איש הקשר.'],
  ['opportunities','הזדמנויות','גררו כרטיסים בין השלבים כדי לקדם עסקאות בפייפליין.'],
  ['marketing','שיווק','תזמנו פוסטים לרשתות, צפו בנתוני אימייל ובחרו תבניות מהספרייה.'],
- ['automation','אוטומציה','פתחו Workflow, הוסיפו טריגרים ופעולות, ולחצו "Test workflow" כדי לראות אותו רץ.'],
+ ['automation','אוטומציה','פתחו תהליך עבודה, הוסיפו טריגרים ופעולות, ולחצו "בדיקת התהליך" כדי לראות אותו רץ.'],
  ['sites','אתרים','צרו משפך מכירות חדש: מאפס, מתבנית או עם AI.']];
 function startTour(i=0){if(i>=TOUR.length){closeModal();toast('סיימתם את הסיור! 🎉');return}const t=TOUR[i];go(t[0]);
  openModal(`<div class="m-h"><div><p style="margin:0 0 4px">שלב ${i+1} מתוך ${TOUR.length}</p><h2>${t[1]}</h2></div><button class="x" onclick="closeModal()">${ic('x',20)}</button></div><div class="m-b" style="line-height:1.7">${t[2]}</div><div class="m-f">${i?`<button class="btn" onclick="startTour(${i-1})">הקודם</button>`:''}<button class="btn pri" onclick="startTour(${i+1})">${i===TOUR.length-1?'סיום':'הבא'}</button></div>`,440);
@@ -924,12 +924,12 @@ const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart
 function dCall(){if(D.num.replace(/\D/g,'').length<9){toast('הקלידו מספר טלפון תקין');return}D.status='ringing';D.sec=0;D.mute=false;D.hold=false;renderDialer();
  setTimeout(()=>{if(D.status!=='ringing')return;D.status='live';renderDialer();D.timer=setInterval(()=>{if(!D.hold)D.sec++;const t=$('#dTime');if(t)t.textContent=mmss(D.sec)},1000)},1800)}
 function dEnd(){clearInterval(D.timer);const was=D.status;D.status='idle';const dur=mmss(D.sec);F.call=1;if(M.on)M.f.call=1;
- const nm=D.name||D.num;let c=convos.find(x=>x.name===nm||x.phone===D.num);if(!c){c={name:nm,phone:D.num,ch:'sms',unread:0,date:'Dec 11',star:false,msgs:[]};convos.unshift(c)}
+ const nm=D.name||D.num;let c=convos.find(x=>x.name===nm||x.phone===D.num);if(!c){c={name:nm,phone:D.num,ch:'sms',unread:0,date:'11 בדצמ׳',star:false,msgs:[]};convos.unshift(c)}
  c.msgs.push({d:'out',t:was==='live'?`📞 שיחה יוצאת · ${dur}`:'📞 שיחה יוצאת · לא נענתה',tm:nowTm()});
  D.open=false;renderDialer();if(S.route==='conversations')render();toast(was==='live'?`השיחה הסתיימה (${dur}) ונרשמה בשיחות`:'השיחה בוטלה')}
 function renderDialer(){let el=$('#dialer');if(!el){el=document.createElement('div');el.id='dialer';$('#root').appendChild(el)}
  if(!D.open){el.innerHTML='';return}
- const keys=['1','2','3','4','5','6','7','8','9','*','0','#'];const sub={2:'ABC',3:'DEF',4:'GHI',5:'JKL',6:'MNO',7:'PQRS',8:'TUV',9:'WXYZ',0:'+'};
+ const keys=['1','2','3','4','5','6','7','8','9','*','0','#'];const sub={0:'+'};
  const pad=`<div class="dpad">${keys.map(k=>`<button onclick="dKey('${k}')">${k}<small>${sub[k]||'&nbsp;'}</small></button>`).join('')}</div>`;
  if(D.status==='idle'){el.innerHTML=`<div class="dialer"><div class="d-h"><b>${ic('phone',16)} חייגן</b><span class="sp"></span><button onclick="closeDialer()">${ic('x',18)}</button></div>
   <div class="d-num"><input id="dNum" value="${esc(D.num)}" placeholder="הקלידו מספר" oninput="D.num=this.value.replace(/[^0-9*#+\\-]/g,'');dMatch()" onkeydown="if(event.key==='Enter')dCall()"><button onclick="D.num=D.num.slice(0,-1);$('#dNum').value=D.num;dMatch()" title="מחיקה">⌫</button></div>
@@ -963,30 +963,30 @@ const C0=contacts.length,E0=events.length,P0=posts.length,FU0=funnels.length;
 /* ================= תוכן ההדרכה לכל מסך ================= */
 const GUIDE={
  dashboard:{t:'לוח בקרה',i:'תמונת המצב של העסק במבט אחד: כמה הזדמנויות יש, כמה נסגרו, וכמה כסף יש בפייפליין.',
-  tasks:[['ai','פתחו את "סיכום לוח בקרה AI"','הכפתור עם הניצוצות בסרגל העליון.',()=>F.ai],['period','החליפו טווח תאריכים','לחצו על "Last year" ובחרו טווח אחר.',()=>F.period]],
+  tasks:[['ai','פתחו את "סיכום לוח בקרה AI"','הכפתור עם הניצוצות בסרגל העליון.',()=>F.ai],['period','החליפו טווח תאריכים','לחצו על "השנה האחרונה" ובחרו טווח אחר.',()=>F.period]],
   hs:[['.top-r .ci:first-child','חייגן: התקשרו לכל מספר. השיחה נרשמת בכרטיס איש הקשר.'],['.dgrid .card:nth-child(1) .card-h h3','יחס המרה: איזה אחוז מההזדמנויות נסגרו בהצלחה.'],['.dgrid .card:nth-child(3) .card-h h3','סטטוס הזדמנות: כמה פתוחות, כמה נסגרו (Won) וכמה אבודות.'],['.dgrid2 .card:nth-child(1) .card-h h3','המשפך: כמה לידים יש בכל שלב. האחוז מימין הוא יחס המעבר מהשלב הקודם.'],['[onclick="aiSummary()"]','AI קורא את הנתונים ונותן סיכום והמלצות.']]},
  conversations:{t:'לוח שיחות',i:'כל ההודעות מכל הערוצים (SMS, וואטסאפ, אינסטגרם, מסנג׳ר, טיקטוק ואימייל) בתיבה אחת משותפת לכל הצוות.',
   tasks:[['send','שלחו הודעה ללקוח','בחרו שיחה, כתבו בתיבה למטה ולחצו שליחה.',()=>F.send],['wa','החליפו ערוץ לוואטסאפ','לחצו על האייקון משמאל לתיבת הכתיבה ובחרו "וואטסאפ".',()=>S.channel==='whatsapp'],['note','כתבו הערה פנימית','בחרו "הערה פנימית" בתפריט הערוצים. רק הצוות רואה אותה.',()=>F.note],['snip','הכניסו קטע טקסט מוכן','לחצו על אייקון הדף ליד כפתור השליחה.',()=>F.snip],['social','שלחו הודעה באינסטגרם, מסנג׳ר או טיקטוק','בתפריט הערוצים בחרו Instagram DM, Facebook Messenger או TikTok, ושלחו.',()=>F.social],['call','התקשרו ללקוח מהחייגן','לחצו על אייקון הטלפון בראש השיחה, חייגו ולחצו על הכפתור האדום לניתוק.',()=>F.call],['star','סמנו שיחה בכוכב','לחצו על הכוכב ליד השיחה.',()=>F.star]],
   hs:[['.ctabs','סינון השיחות: לא נקראו, הכול, אחרונים ומסומנים בכוכב.'],['.composer .chbtn','בחירת ערוץ השליחה: SMS, וואטסאפ, Instagram DM, Facebook Messenger, TikTok, או הערה פנימית שרק הצוות רואה.'],['#chatCall','חיוג ללקוח ישירות מהמערכת. השיחה נרשמת אוטומטית בהיסטוריה.'],['.composer .btn.icon','קטעים: טקסטים מוכנים שנכנסים בקליק.'],['.chat-h .acts span:nth-child(3)','סימון כלא נקרא, ומחיקת השיחה.']]},
- calendars:{t:'לוחות שנה',i:'כל הפגישות של הצוות. "Busy" הוא זמן תפוס, והפגישות הסגולות נקבעו עם לקוחות.',
+ calendars:{t:'לוחות שנה',i:'כל הפגישות של הצוות. "תפוס" הוא זמן תפוס, והפגישות הסגולות נקבעו עם לקוחות.',
   tasks:[['appt','קבעו פגישה','לחצו "חדש" או על יום בלוח, בחרו איש קשר ושעה.',()=>events.length>E0],['ev','פתחו פגישה קיימת','לחצו על פגישה סגולה בלוח.',()=>F.evInfo],['cf','סננו להצגת פגישות בלבד','בפאנל "נהל תצוגה" בחרו "פגישות".',()=>S.calFilter!=='all'],['mon','עברו לחודש אחר','השתמשו בחיצים ליד שם החודש.',()=>S.calMonth.getMonth()!==11]],
   hs:[['#calNewBtn','קביעת פגישה חדשה, או חסימת זמן ביומן.'],['.cal-day.today .dn','היום מסומן בכחול. לחיצה על כל יום פותחת קביעת פגישה בתאריך הזה.'],['.cal-side .radio','סינון התצוגה לפי סוג.']]},
  contacts:{t:'אנשי קשר',i:'מאגר הלקוחות והלידים. כל איש קשר מרכז את השיחות, הפגישות וההזדמנויות שלו.',
   tasks:[['c_add','הוסיפו איש קשר','האייקון עם הדמות והפלוס בסרגל העליון.',()=>contacts.length>C0],['c_q','חפשו איש קשר','הקלידו שם או טלפון בתיבת החיפוש.',()=>S.cQuery.length>1],['c_card','פתחו כרטיס איש קשר','לחצו על שורה בטבלה.',()=>F.drawer]],
   hs:[['#addContactBtn','הוספת איש קשר ידנית. אפשר גם לייבא קובץ CSV.'],['#cq','חיפוש לפי שם, טלפון או אימייל.'],['.chip','מספר אנשי הקשר ברשימה הנוכחית.'],['.tbl tr:nth-child(2) td:nth-child(2)','לחיצה על שורה פותחת את כרטיס איש הקשר.']]},
- opportunities:{t:'הזדמנויות',i:'הפייפליין: כל עסקה עוברת בין שלבים משמאל לימין, עד שהיא נסגרת.',
+ הזדמנויות:{t:'הזדמנויות',i:'הפייפליין: כל עסקה עוברת בין שלבים משמאל לימין, עד שהיא נסגרת.',
   tasks:[['drag','גררו הזדמנות לשלב אחר','תפסו כרטיס בעכבר ושחררו בעמודה אחרת.',()=>F.drag],['o_add','הוסיפו הזדמנות','הכפתור הכחול "הוסף הזדמנות".',()=>opps.length>34],['o_list','עברו לתצוגת רשימה','האייקון עם הקווים ליד כפתור "ייבוא".',()=>S.oppView==='list'],['o_edit','ערכו ערך של עסקה','לחצו על כרטיס ושנו את הערך.',()=>F.oppEdit]],
   hs:[['.col-h','כל עמודה היא שלב. רואים כמה הזדמנויות יש בו ומה השווי הכולל.'],['.ocard','גררו כרטיס לעמודה אחרת כדי לקדם את העסקה. לחיצה פותחת את הפרטים.'],['#addOppBtn','הוספת עסקה חדשה לפייפליין.']]},
  marketing:{t:'שיווק',i:'כל כלי השיווק: תזמון פוסטים לרשתות, קמפיינים באימייל ותבניות מוכנות.',
-  tasks:[['post','תזמנו פוסט','במתכנן החברתי לחצו "פוסט חדש".',()=>posts.length>P0],['em','צפו בנתוני האימייל','לשונית דוא"ל ← נתונים.',()=>S.sub.mkt==='email'],['tpl','בחרו תבנית מהספרייה','דוא"ל ← תבניות ← חדש ← "marketing templates" ← Choose.',()=>F.tpl]],
+  tasks:[['post','תזמנו פוסט','במתכנן החברתי לחצו "פוסט חדש".',()=>posts.length>P0],['em','צפו בנתוני האימייל','לשונית דוא"ל ← נתונים.',()=>S.sub.mkt==='email'],['tpl','בחרו תבנית מהספרייה','דוא"ל ← תבניות ← חדש ← "תבניות שיווק באימייל" ← בחירה.',()=>F.tpl]],
   hs:[['.top .ptabs','כל כלי השיווק: רשתות, אימייל, קטעים ועוד.'],['[onclick="newPost()"]','כתיבה ותזמון של פוסט לכמה רשתות בבת אחת.']]},
- automation:{t:'אוטומציה',i:'Workflow הוא רצף אוטומטי: טריגר (מה מפעיל) ואחריו פעולות (מה קורה). כך המערכת עובדת בשבילכם.',
-  tasks:[['wfOpen','פתחו Workflow קיים','לחצו על שורה ברשימה.',()=>F.wfOpen],['addNode','הוסיפו פעולה','בעורך, לחצו על ה-+ הכחול.',()=>F.addNode],['wfTest','הריצו בדיקה','בעורך לחצו "Test workflow".',()=>F.wfTest]],
-  hs:[['#newWfBtn','בניית אוטומציה חדשה מאפס.'],['.wf-list .tbl tr:nth-child(2) td:first-child','פתיחת Workflow בעורך. "Published" אומר שהוא פעיל.']]},
+ automation:{t:'אוטומציה',i:'תהליך עבודה הוא רצף אוטומטי: טריגר (מה מפעיל) ואחריו פעולות (מה קורה). כך המערכת עובדת בשבילכם.',
+  tasks:[['wfOpen','פתחו תהליך עבודה קיים','לחצו על שורה ברשימה.',()=>F.wfOpen],['addNode','הוסיפו פעולה','בעורך, לחצו על ה-+ הכחול.',()=>F.addNode],['wfTest','הריצו בדיקה','בעורך לחצו "בדיקת התהליך".',()=>F.wfTest]],
+  hs:[['#newWfBtn','בניית אוטומציה חדשה מאפס.'],['.wf-list .tbl tr:nth-child(2) td:first-child','פתיחת תהליך עבודה בעורך. "פורסם" אומר שהוא פעיל.']]},
  sites:{t:'אתרים',i:'בניית משפכי מכירה, דפי נחיתה, טפסים וסקרים, בלי לכתוב קוד.',
-  tasks:[['fun','צרו משפך חדש','"New funnel" ← "מתחיל מאפס" ← שם ← המשך.',()=>funnels.length>FU0],['aiFun','בנו משפך עם AI','כפתור "Build with AI".',()=>F.aiFunnel],['tplLib','עיינו בספריית התבניות','"New funnel" ← "מתבניות" ← המשך.',()=>F.tplLib]],
+  tasks:[['fun','צרו משפך חדש','"משפך חדש" ← "מתחיל מאפס" ← שם ← המשך.',()=>funnels.length>FU0],['aiFun','בנו משפך עם AI','כפתור "בנייה עם AI".',()=>F.aiFunnel],['tplLib','עיינו בספריית התבניות','"משפך חדש" ← "מתבניות" ← המשך.',()=>F.tplLib]],
   hs:[['[onclick="funnelModal()"]','משפך חדש: מאפס, מתבנית או עם AI.'],['[onclick="aiFunnel()"]','AI בונה משפך שלם בכמה שניות.']]},
- ask:{t:'Ask AI',i:'שאלו את המערכת שאלות בשפה חופשית על הנתונים שלכם.',tasks:[['ask','שאלו שאלה','בחרו אחת מההצעות או כתבו בעצמכם.',()=>F.ask]],hs:[]}};
+ ask:{t:'שאל את ה-AI',i:'שאלו את המערכת שאלות בשפה חופשית על הנתונים שלכם.',tasks:[['ask','שאלו שאלה','בחרו אחת מההצעות או כתבו בעצמכם.',()=>F.ask]],hs:[]}};
 const ALL_TASKS=Object.values(GUIDE).flatMap(g=>g.tasks);
 
 /* ================= מסלולים מודרכים ================= */
@@ -1016,12 +1016,12 @@ const MISSIONS={
  end:()=>`<p class="mut" style="line-height:1.8">✔ פגישה נקבעה ביומן<br>✔ תזכורת נשלחה ללקוח</p><p style="line-height:1.7">בעבודה האמיתית, הלקוח יכול לקבוע לבד דרך קישור ליומן, והתזכורות נשלחות אוטומטית.</p>`},
  wf:{title:'בניית אוטומציה',icon:'⚡',desc:'טריגר ← SMS ← המתנה ← פרסום ← בדיקה',init:()=>{M.w0=workflows.length;M.wid=null},steps:[
  {t:'פתחו את "אוטומציה"',h:'בתפריט הצד, לחצו על "אוטומציה".',done:()=>S.route==='automation'||workflows.length>M.w0,tg:()=>'[data-nav=automation]'},
- {t:'לחצו "צור workflow"',h:'הכפתור הכחול מימין למעלה.',done:()=>workflows.length>M.w0,tg:()=>'#newWfBtn',after:()=>{M.wid=workflows[0].id}},
- {t:'בחרו טריגר',h:'בפאנל "Add trigger" בחרו למשל "Contact tag": האוטומציה תתחיל כשמוסיפים תגית לאיש קשר.',done:()=>W().trig.length>0,tg:()=>!S.wf?`[data-wid="${M.wid}"]`:S.panel==='trigger'?'.panel .grpbox a':'.node.add'},
+ {t:'לחצו "יצירת תהליך עבודה"',h:'הכפתור הכחול מימין למעלה.',done:()=>workflows.length>M.w0,tg:()=>'#newWfBtn',after:()=>{M.wid=workflows[0].id}},
+ {t:'בחרו טריגר',h:'בפאנל "הוספת טריגר" בחרו למשל "תגית איש קשר": האוטומציה תתחיל כשמוסיפים תגית לאיש קשר.',done:()=>W().trig.length>0,tg:()=>!S.wf?`[data-wid="${M.wid}"]`:S.panel==='trigger'?'.panel .grpbox a':'.node.add'},
  {t:'הוסיפו פעולה: שליחת SMS',h:'לחצו על ה-+ הכחול ובחרו "שליחת SMS".',done:()=>W().acts.some(a=>a[0]==='שליחת SMS'),tg:()=>!S.wf?`[data-wid="${M.wid}"]`:S.panel==='action'?'.panel a[data-name="שליחת SMS"]':'.plusdot'},
  {t:'הוסיפו המתנה',h:'לחצו שוב על + ובחרו "המתן". כך ההודעה הבאה תישלח רק אחרי זמן מה.',done:()=>W().acts.some(a=>a[0]==='המתן'),tg:()=>!S.wf?`[data-wid="${M.wid}"]`:S.panel==='action'?'.panel a[data-name="המתן"]':'.plusdot'},
- {t:'פרסמו את האוטומציה',h:'הפעילו את המתג "Publish" בסרגל העליון.',done:()=>W().pub,tg:()=>!S.wf?`[data-wid="${M.wid}"]`:'.wf-t .tgl'},
- {t:'הריצו בדיקה',h:'לחצו "Test workflow", בחרו איש קשר ולחצו "הרצה". צפו בשלבים מקבלים ✓.',done:()=>!!M.f.wfTest,tg:()=>$('#runBtn')?'#runBtn':!S.wf?`[data-wid="${M.wid}"]`:'#testBtn'}],
+ {t:'פרסמו את האוטומציה',h:'הפעילו את המתג "פרסום" בסרגל העליון.',done:()=>W().pub,tg:()=>!S.wf?`[data-wid="${M.wid}"]`:'.wf-t .tgl'},
+ {t:'הריצו בדיקה',h:'לחצו "בדיקת התהליך", בחרו איש קשר ולחצו "הרצה". צפו בשלבים מקבלים ✓.',done:()=>!!M.f.wfTest,tg:()=>$('#runBtn')?'#runBtn':!S.wf?`[data-wid="${M.wid}"]`:'#testBtn'}],
  end:()=>`<p class="mut" style="line-height:1.8">✔ טריגר הוגדר<br>✔ נוספו פעולות SMS והמתנה<br>✔ האוטומציה פורסמה ונבדקה</p><p style="line-height:1.7">מעכשיו, כל איש קשר שיעמוד בתנאי הטריגר יקבל את ההודעות לבד.</p>`}};
 const M={on:false,key:null,i:0,shown:'',timer:null,f:{}};
 function helpMenu(b){showDD(b,[...Object.entries(MISSIONS).map(([k,m])=>({label:`${m.icon} מסלול מודרך: ${m.title}`,fn:()=>startMission(k)})),{label:'סיור כללי במערכת',icon:'help',fn:()=>startTour()},{label:ST.gOff?'הפעלת המדריך':'כיבוי המדריך',icon:'eye',fn:()=>{ST.gOff=!ST.gOff;saveST();guideRender(true);placeHS()}}])}
