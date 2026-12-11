@@ -58,11 +58,11 @@ a{cursor:pointer}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 .tag{display:inline-block;background:#f2f4f7;border-radius:999px;padding:2px 9px;font-size:12px;margin:1px 2px;color:#344054}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px}
-.card-h{display:flex;align-items:flex-start;padding:16px 18px;border-bottom:1px solid var(--line)}
+.card-h{display:flex;align-items:flex-start;padding:10px 16px;border-bottom:1px solid var(--line)}
 .card-h h3{margin:0;font-size:17px;font-weight:600}
 .card-h small{color:#475467;font-size:12.5px}
 .card-h .ico{margin-inline-start:auto;color:var(--mut);cursor:pointer}
-.card-b{padding:18px}
+.card-b{padding:12px 16px}
 .sel{border:1px solid #d0d5dd;border-radius:6px;padding:7px 10px;background:#fff;min-width:200px}
 .row{display:flex;align-items:center;gap:8px}
 .sp{flex:1}
@@ -106,12 +106,12 @@ textarea.inp{resize:vertical;min-height:100px}
 .grp{display:flex;border:1px solid #d0d5dd;border-radius:8px;background:#fff;overflow:hidden}
 .grp button{border:0;background:none;padding:7px 12px;display:flex;gap:6px;align-items:center}
 .grp button+button{border-inline-start:1px solid #d0d5dd}
-.dgrid{display:grid;grid-template-columns:1fr 1.3fr 1.65fr;gap:18px}
-.dgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:18px}
+.dgrid{display:grid;grid-template-columns:1fr 1.3fr 1.65fr;gap:14px}
+.dgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}
 .center{text-align:center}
 .big{font-size:19px;color:var(--purple);font-weight:600}
 .hb{position:relative;padding:10px 0 0 40px}
-.hb-row{display:flex;align-items:center;height:58px;position:relative;z-index:1}
+.hb-row{display:flex;align-items:center;height:40px;position:relative;z-index:1}
 .hb-l{position:absolute;left:-38px;font-size:11px;color:var(--mut);transform:rotate(-40deg)}
 .hb-bar{height:11px;background:var(--purple);border-radius:6px;min-width:4px;transition:width .6s}
 .hb-grid{position:absolute;inset:10px 0 26px 40px;display:flex;justify-content:space-between}
@@ -119,9 +119,9 @@ textarea.inp{resize:vertical;min-height:100px}
 .hb-ax{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:12px}
 .legend div{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:13px}
 .legend i{width:24px;height:12px;border-radius:3px;display:inline-block}
-.fun-row{display:flex;align-items:center;gap:10px;margin:10px 0}
-.fun-row .bar{height:40px;background:var(--purple);border-radius:4px;color:#fff;display:flex;align-items:center;padding:0 12px;font-size:13px;white-space:nowrap;overflow:hidden;transition:width .6s}
-.fun-row .pct{width:76px;text-align:center;background:#f2f4f7;border-radius:4px;padding:10px 0;font-size:13px}
+.fun-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.fun-row .bar{height:28px;background:var(--purple);border-radius:4px;color:#fff;display:flex;align-items:center;padding:0 12px;font-size:13px;white-space:nowrap;overflow:hidden;transition:width .6s}
+.fun-row .pct{width:76px;text-align:center;background:#f2f4f7;border-radius:4px;padding:5px 0;font-size:13px}
 /* conversations */
 .conv{display:flex;flex:1;min-height:0;gap:0;background:#f2f4f7;padding:12px;gap:10px}
 .rail{width:46px;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px;color:#475467}
@@ -503,7 +503,7 @@ const workflows=[
 
 /* ================= מצב ================= */
 const S={route:'dashboard',sub:{conv:'board',contacts:'smart',opps:'opps',mkt:'social',email:'stats',sites:'funnels',cal:'cal'},
- cFilter:'unread',active:0,channel:'sms',calMonth:new Date(2026,11,1),calFilter:'all',cPage:1,cPer:20,cQuery:'',oppView:'board',
+ cFilter:'unread',active:0,channel:'sms',calMonth:new Date(2026,11,1),calFilter:'all',cPage:1,cPer:10,cQuery:'',oppView:'board',
  wf:null,zoom:1,panel:null,sel:null,running:-1,trigQ:'',typing:false};
 
 /* ================= סרגל צד ================= */
@@ -548,8 +548,8 @@ function vDashboard(){
  <button class="btn" onclick="showDD(this,['Last 7 days','Last 30 days','Last year'].map(l=>({label:l,fn:()=>toast('טווח: '+l)})))">${ic('cal',16)} Last year ${ic('down',15)}</button>
  <button class="btn" onclick="aiSummary()">סיכום לוח בקרה AI ${ic('spark',16)}</button><button class="btn" onclick="toast('מצב עריכה – גררו ווידג׳טים (דמה)')">${ic('edit',16)} עריכת dashboard</button><button class="btn icon">${ic('send',16)}</button><button class="btn icon">${ic('dots',16)}</button></div>
  <div class="dgrid">
-  <div class="card">${cardH('יחס המרה')}<div class="card-b center"><select class="sel" style="display:block;margin-bottom:16px"><option>כל הפייפליינים</option></select>
-   ${donut([{v:won/opps.length,c:'#7c5cfc'}],240,16,conv+'%')}<div class="mut" style="margin-top:8px">הכנסות משוחררות</div><div class="big">${money(wonVal/1000,1).replace('.0','')}K</div></div></div>
+  <div class="card">${cardH('יחס המרה')}<div class="card-b center"><select class="sel" style="display:block;margin-bottom:8px"><option>כל הפייפליינים</option></select>
+   ${donut([{v:won/opps.length,c:'#7c5cfc'}],160,14,conv+'%',28)}<div class="mut" style="margin-top:8px">הכנסות משוחררות</div><div class="big">${money(wonVal/1000,1).replace('.0','')}K</div></div></div>
   <div class="card">${cardH('ערך הזדמנות')}<div class="card-b"><select class="sel" style="margin-bottom:14px"><option>כל הפייפליינים</option></select>
    <div class="hb"><div class="hb-grid">${'<i></i>'.repeat(6)}</div>
    ${(()=>{const openV=opps.filter(o=>o.stage!=='won').reduce((a,o)=>a+o.value,0),ax=Math.ceil(openV/1e5)*1e5||1e5;
@@ -557,14 +557,14 @@ function vDashboard(){
      `<div class="hb-ax">${[0,1,2,3,4,5].map(i=>`<span>₪${Math.round(ax*i/5/1000)}K</span>`).join('')}</div>`})()}</div>
    <div class="center mut" style="margin-top:14px">סך כל ההכנסות</div><div class="center big">${money(total/1000,2)}K</div></div></div>
   <div class="card">${cardH('סטטוס הזדמנות',`<span style="color:var(--blue);margin-inline-end:16px">${ic('spark',18)}</span>`)}<div class="card-b"><select class="sel"><option>כל הפייפליינים</option></select>
-   <div class="row" style="justify-content:space-around;margin-top:30px">${donut([{v:open/opps.length,c:'#7c5cfc'},{v:won/opps.length,c:'#b4a6fd'}],190,18,opps.length,30)}
+   <div class="row" style="justify-content:space-around;margin-top:12px">${donut([{v:open/opps.length,c:'#7c5cfc'},{v:won/opps.length,c:'#b4a6fd'}],150,16,opps.length,26)}
    <div class="legend"><div><i style="background:#7c5cfc"></i>פתוח - ${open}</div><div><i style="background:#b4a6fd"></i>Won - ${won}</div><div><i style="background:#6d28d9"></i>אבוד - 0</div></div></div></div></div>
  </div>
  <div class="dgrid2">
   <div class="card">${cardH('משפך')}<div class="card-b"><select class="sel" style="margin-bottom:10px"><option>פייפליין ראשי- לידים</option></select>
    ${STAGES.map((s,i)=>{const c=cnt(s.id);const prev=i?cnt(STAGES[i-1].id):c;return `<div class="fun-row"><div style="flex:1"><div class="bar" style="width:${Math.max(c/max*100,8)}%">${c} · ${s.name}</div></div><div class="pct">${prev?Math.round(c/prev*100):0}%</div></div>`}).join('')}</div></div>
   <div class="card">${cardH('Stages distribution')}<div class="card-b"><select class="sel"><option>פייפליין ראשי- לידים</option></select>
-   <div class="row" style="justify-content:space-around;margin-top:20px">${donut(STAGES.map((s,i)=>({v:cnt(s.id)/opps.length,c:['#7c5cfc','#9e8cfd','#5b3fd6','#c3b8fe','#3e2a9c','#12b76a'][i]})),180,18,opps.length,28)}
+   <div class="row" style="justify-content:space-around;margin-top:10px">${donut(STAGES.map((s,i)=>({v:cnt(s.id)/opps.length,c:['#7c5cfc','#9e8cfd','#5b3fd6','#c3b8fe','#3e2a9c','#12b76a'][i]})),140,16,opps.length,24)}
    <div class="legend">${STAGES.map((s,i)=>`<div><i style="background:${['#7c5cfc','#9e8cfd','#5b3fd6','#c3b8fe','#3e2a9c','#12b76a'][i]}"></i>${s.name} – ${cnt(s.id)}</div>`).join('')}</div></div></div></div>
  </div></div>`}
 function renderSoon(msg){render();toast(msg)}
@@ -643,9 +643,9 @@ function vCalendars(){
  <div class="btn" style="gap:40px"><span style="cursor:pointer" onclick="S.calMonth=new Date(${y},${mo-1},1);render()">${ic('left',16)}</span><b style="font-weight:500">${m.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><span style="cursor:pointer" onclick="S.calMonth=new Date(${y},${mo+1},1);render()">${ic('right',16)}</span></div>
  <button class="btn">תצוגת חודש ${ic('down',15)}</button><span class="sp"></span>
  <button class="btn" style="color:var(--blue);border-color:#84adff">${ic('filter',16)} נהל תצוגה</button><button class="btn icon">${ic('dots',16)}</button><button class="btn pri" onclick="bookModal()">${ic('plus',16)} חדש</button></div>
- <div class="cal-grid" style="grid-template-rows:auto repeat(${rows/7},minmax(110px,auto))">${HEB_DAYS.map(d=>`<div class="dh">${d}</div>`).join('')}
+ <div class="cal-grid" style="grid-template-rows:auto repeat(${rows/7},minmax(84px,auto))">${HEB_DAYS.map(d=>`<div class="dh">${d}</div>`).join('')}
  ${cells.slice(0,rows).map(d=>{const evs=events.filter(e=>same(e.date,d)&&(f==='all'||(f==='appt'&&e.type==='appt')||(f==='blk'&&e.type!=='appt')));
-  return `<div class="cal-day ${d.getMonth()!==mo?'off':''} ${same(d,TODAY)?'today':''}" onclick="bookModal('${d.toISOString()}')"><div class="dn">${d.getDate()}</div>${evs.slice(0,5).map(e=>`<div class="ev ${e.type}" title="${esc(e.title)}" onclick="event.stopPropagation();evInfo(${events.indexOf(e)})">${e.time?e.time+' ':''}${esc(e.title)}</div>`).join('')}${evs.length>5?`<div class="mut" style="font-size:12px">+${evs.length-5} נוספים</div>`:''}</div>`}).join('')}</div></div>
+  return `<div class="cal-day ${d.getMonth()!==mo?'off':''} ${same(d,TODAY)?'today':''}" onclick="bookModal('${d.toISOString()}')"><div class="dn">${d.getDate()}</div>${evs.slice(0,3).map(e=>`<div class="ev ${e.type}" title="${esc(e.title)}" onclick="event.stopPropagation();evInfo(${events.indexOf(e)})">${e.time?e.time+' ':''}${esc(e.title)}</div>`).join('')}${evs.length>3?`<div class="mut" style="font-size:12px">+${evs.length-3} נוספים</div>`:''}</div>`}).join('')}</div></div>
  <div class="cal-side"><div class="row"><b style="font-size:16px">נהל תצוגה</b></div>
  <div style="background:#f5f8ff;border-radius:10px;padding:14px;margin:16px 0"><div style="margin-bottom:6px">תצוגה לפי סוג</div>
  ${[['all','הכול'],['appt','פגישות'],['blk','משבצות זמן חסום']].map(([id,l])=>`<label class="radio"><input type="radio" name="cf" ${f===id?'checked':''} onchange="S.calFilter='${id}';render()"> ${l}</label>`).join('')}</div>
