@@ -329,6 +329,105 @@ textarea.inp{resize:vertical;min-height:100px}
 .hs-tip{position:absolute;width:250px;background:#101828;color:#fff;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.55;pointer-events:auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .hs-tip a{display:block;margin-top:6px;color:#84adff;font-size:12px}
 .wl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+/* ===== מובייל ===== */
+.hamb,.mback,.nav-bg{display:none}
+.mob .mhide{display:none!important}
+.mob .subbar{padding:0 8px!important;height:46px!important;overflow-x:auto;scrollbar-width:none;flex:none}.mob .subbar::-webkit-scrollbar{display:none}.mob .subbar>b{display:none}.mob .subbar .btn:not(.pri){display:none}.mob .subbar .ptab{font-size:13px;padding:0 8px;flex:none}
+.mob .sim-banner{font-size:10.5px;height:22px}.mob .app{height:calc(100% - 22px)}.mob .wf{top:22px}
+.mob .hamb{display:grid;place-items:center;border:0;background:none;width:34px;height:34px;color:#344054;flex:none;margin-inline-start:-4px}
+.mob .side{position:fixed;top:0;bottom:0;left:0;z-index:120;width:264px;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 30px rgba(0,0,0,.2)}
+.mob.navopen .side{transform:none}
+.mob.navopen .nav-bg{display:block;position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:110}
+.mob .top{height:auto;min-height:50px;flex-wrap:wrap;padding:6px 10px 0;gap:0 8px}
+.mob .top .ttl{font-size:16px;height:40px;display:flex;align-items:center}
+.mob .ptabs{order:3;flex:1 1 100%;height:38px;margin:0 -10px;padding:0 4px;border-top:1px solid var(--line);scrollbar-width:none}
+.mob .ptabs::-webkit-scrollbar{display:none}
+.mob .ptab{font-size:13px;padding:0 10px}
+.mob .top-r{gap:6px;height:40px}
+.mob .top-r .ci{width:30px;height:30px}
+.mob .top-r .ci:nth-child(2),.mob .top-r .ci:nth-child(3),.mob .top-r>.av{display:none}
+.mob .page{padding:10px}
+.mob .page .row,.mob .dash-tools{flex-wrap:wrap}
+.mob .dash-tools{gap:6px;margin:0 0 10px}
+.mob .dash-tools>.btn.icon{display:none}
+.mob .btn{padding:6px 10px;font-size:13px}
+.mob .dgrid,.mob .dgrid2{grid-template-columns:1fr;gap:10px}
+.mob .dgrid2{margin-top:10px}
+.mob .card-h{padding:8px 12px}.mob .card-b{padding:10px 12px}
+.mob .card-h h3{font-size:15px}
+.mob .sel{min-width:0;max-width:100%}
+.mob .chip{padding:4px 10px;font-size:13px}
+.mob .tbl th,.mob .tbl td{padding:8px 9px;font-size:13px}
+.mob .pager{flex-wrap:wrap}
+/* שיחות */
+.mob .conv{padding:0;gap:0}
+.mob .conv .rail,.mob .chat-tabs{display:none}
+.mob .clist{width:100%;border-radius:0}
+.mob .conv .chat{display:none;border-radius:0}
+.mob .conv.mchat .clist{display:none}
+.mob .conv.mchat .chat{display:flex}
+.mob .mback{display:grid;cursor:pointer;color:#344054;margin-inline-start:-4px}
+.mob .chat-h{padding:8px 10px;gap:8px}
+.mob .chat-h .acts{gap:12px}
+.mob .chat-h .ph{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.mob .msgs{padding:8px 12px}
+.mob .msg .bub{max-width:80%;padding:9px 12px}
+.mob .composer{padding:8px;gap:6px}
+.mob .composer input{min-width:0;padding:9px}
+.mob .citem{padding:11px 12px}
+.mob .citem .pv{max-width:none}
+.mob .ctab{font-size:11.5px;padding:6px 4px}
+/* יומן */
+.mob .cal-side{display:none}
+.mob .cal-main{padding:8px}
+.mob .cal-main>.row{gap:6px;margin-bottom:8px!important}
+.mob .cal-main>.row>.btn[style*="gap:40px"]{gap:12px!important}
+.mob .ctbl th:nth-child(n+4),.mob .ctbl td:nth-child(n+4){display:none}
+.mob .cal-grid{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:none!important;grid-auto-rows:minmax(58px,auto)}
+.mob .cal-grid .dh{font-size:11px;padding:6px 1px}
+.mob .cal-day{min-height:58px;padding:2px}
+.mob .cal-day .dn{font-size:12px;padding:0 2px}
+.mob .ev{font-size:9.5px;padding:1px 3px;margin:2px 0;border-inline-start-width:2px}
+.mob .ev.busy{border-width:1px}
+/* הזדמנויות */
+.mob .kan{flex:1;height:auto;min-height:0;gap:10px}
+.mob .col{width:80vw}
+/* חלונות */
+.mob .modal{max-width:96vw;max-height:88vh}
+.mob .m-h{padding:14px 14px 8px}.mob .m-b{padding:8px 14px}.mob .m-f{padding:10px 14px;flex-wrap:wrap}
+.mob .m-b .row{flex-wrap:wrap}
+.mob .m-b .row>div{flex:1 1 100%!important}
+.mob .m-b .row>.field{flex:1 1 120px!important}
+.mob #fopts{flex-direction:column}
+.mob .fopt .art{height:70px}
+.mob .wl{grid-template-columns:1fr}
+.mob .wl button{flex-direction:row;padding:10px;text-align:start}
+.mob .phone{display:none}
+/* ספריית תבניות */
+.mob .tl{height:72vh}.mob .tl-side{display:none}.mob .tl-main{margin:0;border-radius:0;padding:10px}
+.mob .tgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+.mob .tcard .pv{height:170px;padding:10px}.mob .tcard .pv .hd{font-size:13px}
+.mob .tcard .ft{display:flex;position:static;padding:6px}
+/* בונה האוטומציות */
+.mob .wf-h{padding:8px 10px;gap:6px;flex-wrap:wrap}
+.mob .wf-h .btn.icon,.mob .wf-t>.btn:first-child,.mob .wf-t .tabs,.mob .wf-tools{display:none}
+.mob .wf-h .nm{order:3;flex:1 1 100%}.mob .wf-h .nm input{width:calc(100% - 30px)}
+.mob .wf-h>a.row{flex:1}
+.mob .wf-t{height:auto;padding:6px 10px;gap:8px;justify-content:flex-end}
+.mob .wf-body{position:relative}
+.mob .canvas{margin:6px}
+.mob .panel{position:absolute;left:0;right:0;bottom:0;width:auto;max-height:68%;z-index:5;border-radius:14px 14px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.mob .zoom{left:12px;bottom:12px}.mob .zoom button{width:38px;height:38px}
+/* מדריך, משימות, חייגן */
+.mob .guide{left:8px;right:8px;width:auto;bottom:8px;max-height:52%}
+.mob .guide-pill{left:auto;right:8px;bottom:74px;padding:7px 11px;font-size:12.5px;opacity:.95}
+.mob .mission{left:8px;right:8px;width:auto;bottom:8px}
+.mob .mission li:not(.cur){display:none}
+.mob .mission ol{padding:4px 12px 8px}
+.mob .mission-h{padding:9px 12px}
+.mob .dialer{left:8px;right:8px;width:auto;top:56px}
+.mob .hs-tip{max-width:calc(100vw - 20px)}
+.mob .toast{bottom:auto;top:34px;max-width:92vw}
 .wl button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .wl button:hover{border-color:var(--blue);box-shadow:0 0 0 3px #d1e0ff}
 .wl .e{font-size:28px}.wl small{color:#667085;font-size:11.5px;line-height:1.4}
@@ -359,7 +458,7 @@ textarea.inp{resize:vertical;min-height:100px}
 <div id="root">
 <div class="sim-banner">🎓 <b>סימולטור הדרכה</b> — זו אינה המערכת האמיתית. כל הנתונים פיקטיביים.</div>
 <div class="app">
-  <aside class="side" id="side"></aside>
+  <aside class="side" id="side"></aside><div class="nav-bg" onclick="toggleNav(0)"></div>
   <section class="main" id="main"></section>
 </div>
 <div id="overlay"></div>
@@ -463,12 +562,14 @@ function closeModal(){$('#modal').innerHTML=''}
 function mHead(t,sub=''){return `<div class="m-h"><div><h2>${t}</h2>${sub?`<p>${sub}</p>`:''}</div><button class="x" onclick="closeModal()">${ic('x',20)}</button></div>`}
 /* התאמת גודל אוטומטית: הממשק מתוכנן ל-1280px ומוקטן באופן יחסי בתיבות קטנות יותר */
 const BASE_W=1280; let Z=1;
-function fit(){const q=new URLSearchParams(location.search).get('zoom');Z=q?+q:Math.max(.5,Math.min(1,innerWidth/BASE_W));
- const r=$('#root');r.style.transform=Z===1?'':`scale(${Z})`;r.style.width=(innerWidth/Z)+'px';r.style.height=(innerHeight/Z)+'px'}
+const MOB_W=720;const isMob=()=>document.body.classList.contains('mob');
+function fit(){const q=new URLSearchParams(location.search).get('zoom');const VW=document.documentElement.clientWidth||innerWidth,VH=document.documentElement.clientHeight||innerHeight;const mob=!q&&VW<MOB_W;document.body.classList.toggle('mob',mob);if(!mob)document.body.classList.remove('navopen');Z=q?+q:mob?1:Math.max(.5,Math.min(1,VW/BASE_W));
+ if(fit.m!==undefined&&fit.m!==mob){setTimeout(()=>{render();if(S.wf)renderWf()},0)}fit.m=mob;
+ const r=$('#root');r.style.transform=Z===1?'':`scale(${Z})`;r.style.width=(VW/Z)+'px';r.style.height=(VH/Z)+'px'}
 window.addEventListener('resize',fit);
 function closeDD(){document.querySelectorAll('.dd.float').forEach(d=>d.remove())}
 function showDD(btn,items){closeDD();const r=btn.getBoundingClientRect();const d=document.createElement('div');d.className='dd float';d.innerHTML=items.map((it,i)=>`<a data-i="${i}">${it.icon?`<span style="display:flex;color:${it.color||'inherit'}">${ic(it.icon,16)}</span>`:''}${esc(it.label)}</a>`).join('');$('#root').appendChild(d);
-  let left=r.left/Z; if(left+240>innerWidth/Z) left=r.right/Z-240; d.style.left=left+'px'; d.style.top=(r.bottom/Z+4)+'px'; if(r.bottom/Z+4+d.offsetHeight>innerHeight/Z-8) d.style.top=Math.max(8,r.top/Z-d.offsetHeight-4)+'px';
+  let left=r.left/Z; if(left+240>document.documentElement.clientWidth/Z) left=r.right/Z-240; d.style.left=left+'px'; d.style.top=(r.bottom/Z+4)+'px'; if(r.bottom/Z+4+d.offsetHeight>document.documentElement.clientHeight/Z-8) d.style.top=Math.max(8,r.top/Z-d.offsetHeight-4)+'px';
   d.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.stopPropagation();closeDD();items[+a.dataset.i].fn()})}
 document.addEventListener('mousedown',e=>{if(!e.target.closest('.dd'))closeDD()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDD();}});
@@ -581,9 +682,10 @@ function topIcons(){return `<div class="top-r">
  <button class="ci" id="helpBtn" style="background:#2e90fa" onclick="helpMenu(this)">${ic('help',17)}</button>
  <span class="av" style="width:34px;height:34px;background:#e4e7ec;color:#475467">אנ</span></div>`}
 function notifs(b){showDD(b,[{label:'פגישה חדשה נקבעה – דנה לוי',icon:'cal',fn:()=>go('calendars')},{label:'3 הודעות שלא נקראו',icon:'chat',fn:()=>go('conversations')},{label:'הזדמנות עברה לשלב "נסגר"',icon:'opps',fn:()=>go('opportunities')}])}
-function head(title,tabs,key){return `<div class="top">${title?`<div class="ttl">${title}</div>`:''}${tabs?`<div class="ptabs">${tabs.map(([id,l])=>`<a class="ptab ${S.sub[key]===id?'on':''}" onclick="sub('${key}','${id}')">${l}</a>`).join('')}</div>`:''}${topIcons()}</div>`}
+function toggleNav(o){document.body.classList.toggle('navopen',!!o)}
+function head(title,tabs,key){return `<div class="top"><button class="hamb" onclick="toggleNav(1)" title="תפריט">${ic('list',22)}</button>${title?`<div class="ttl">${title}</div>`:''}${tabs?`<div class="ptabs">${tabs.map(([id,l])=>`<a class="ptab ${S.sub[key]===id?'on':''}" onclick="sub('${key}','${id}')">${l}</a>`).join('')}</div>`:''}${topIcons()}</div>`}
 function sub(k,v){S.sub[k]=v;render()}
-function go(r){S.route=r;location.hash='#/'+r;render()}
+function go(r){toggleNav(0);S.route=r;location.hash='#/'+r;render()}
 
 /* ================= לוח בקרה ================= */
 function donut(segs,size,w,center,centerSize=34){const r=(size-w)/2,C=2*Math.PI*r;let off=0;
@@ -637,7 +739,7 @@ function vConversations(){
  if(f==='unread')list=list.filter(c=>c.unread>0); if(f==='star')list=list.filter(c=>c.star);
  const unreadTotal=convos.reduce((a,c)=>a+c.unread,0);
  const c=convos[S.active];
- return head('לוח שיחות',tabs,'conv')+`<div class="conv">
+ return head('לוח שיחות',tabs,'conv')+`<div class="conv ${S.mChat?'mchat':''}">
  <div class="rail"><button class="on">${ic('chat',19)}</button><button>${ic('download',19)}</button><button>${ic('search',19)}</button><button>${ic('user',19)}</button><button class="out">${ic('users',19)}</button><button>${ic('webhook',19)}</button><button>${ic('inbox',19)}</button></div>
  <div class="clist"><div class="clist-h"><b>תיבת דואר צוותית</b><span class="sp"></span><span class="mut" style="display:flex;gap:12px">${ic('filter',18)}${ic('sort',18)}</span></div>
   <div class="ctabs">${[['unread','לא נקראו','inbox',unreadTotal],['all','הכול','inbox'],['recent','אחרונים','clock'],['star','מסומנים בכוכב','star']].map(([id,l,icn,b])=>`<div class="ctab ${f===id?'on':''}" onclick="S.cFilter='${id}';render()">${b?`<span class="bdg">${b}</span>`:''}${ic(icn,18)}<span>${l}</span></div>`).join('')}</div>
@@ -647,7 +749,7 @@ function vConversations(){
    <div style="min-width:0"><div class="nm">${esc(x.name)}</div><div class="pv">${esc(last.t)}</div></div>
    <div class="meta"><span>${x.date}</span>${x.unread?`<span class="ub">${x.unread}</span>`:''}<span onclick="event.stopPropagation();toggleStar(${x.i})" style="color:${x.star?'#f79009':'#98a2b3'}">${ic('star',15)}</span></div></div>`}).join(''):'<div class="ph-empty">אין שיחות כאן 🎉</div>'}</div></div>
  <div class="chat"><div class="chat-tabs"><a class="on">${ic('chat',16)} לוח שיחות</a><a onclick="toast('יומן פעילות – בקרוב')">${ic('clock',16)} פעילות</a></div>
-  <div class="chat-h">${avatar(c.name,36)}<span class="ph">${esc(c.name)}</span><div class="acts"><span title="שיחה" id="chatCall" onclick="dialer(convos[S.active].phone||(/^[0-9+\-]+$/.test(convos[S.active].name)?convos[S.active].name:''),convos[S.active].name)">${ic('phone',20)}</span><span onclick="toggleStar(${S.active})" style="color:${c.star?'#f79009':''}">${ic('star',20)}</span><span onclick="markUnread()" title="סמן כלא נקרא">${ic('mail',20)}</span><span onclick="delConv()" title="מחק">${ic('trash',20)}</span></div></div>
+  <div class="chat-h"><span class="mback" onclick="S.mChat=0;render()">${ic('left',22)}</span>${avatar(c.name,36)}<span class="ph">${esc(c.name)}</span><div class="acts"><span title="שיחה" id="chatCall" onclick="dialer(convos[S.active].phone||(/^[0-9+\-]+$/.test(convos[S.active].name)?convos[S.active].name:''),convos[S.active].name)">${ic('phone',20)}</span><span onclick="toggleStar(${S.active})" style="color:${c.star?'#f79009':''}">${ic('star',20)}</span><span onclick="markUnread()" title="סמן כלא נקרא">${ic('mail',20)}</span><span onclick="delConv()" title="מחק">${ic('trash',20)}</span></div></div>
   <div class="msgs" id="msgs"><div class="day-sep">חדש</div>${c.msgs.map(m=>msgHtml(m,c)).join('')}</div>
   ${S.typing?'<div class="typing">● ● ● הלקוח מקליד…</div>':''}
   <div class="composer"><button class="chbtn" onclick="chMenu(this)" style="color:${CHI[S.channel][1]}">${ic(CHI[S.channel][0],17)}${ic('down',14)}</button>
@@ -657,7 +759,7 @@ function vConversations(){
  </div>`}
 function msgHtml(m,c){const ch=m.note?'הערה פנימית':m.ch?CHI[m.ch][2]:'';return `<div class="msg ${m.d} ${m.note?'note':''}">${m.d==='in'?avatar(c.name,32):`<span class="av" style="width:32px;height:32px;background:#f4ebff;color:#7c3aed">${ic(m.ai?'spark':'user',15)}</span>`}
  <div><div class="bub">${esc(m.t)}</div><div class="tm">${m.tm}${ch?' · '+ch:''}${m.ai?' · AI':''}</div></div></div>`}
-function openConv(i){S.active=i;convos[i].unread=0;S.typing=false;render();scrollMsgs()}
+function openConv(i){S.mChat=1;S.active=i;convos[i].unread=0;S.typing=false;render();scrollMsgs()}
 function scrollMsgs(){const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
 function toggleStar(i){convos[i].star=!convos[i].star;render()}
 function markUnread(){convos[S.active].unread=1;render();toast('סומן כלא נקרא')}
@@ -695,8 +797,8 @@ function vCalendars(){
  (S.sub.cal==='list'?apptList():S.sub.cal==='set'?soon():`<div class="cal-wrap"><div class="cal-main">
  <div class="row" style="margin-bottom:14px"><button class="btn" onclick="S.calMonth=new Date(2026,11,1);render()">היום</button>
  <div class="btn" style="gap:40px"><span style="cursor:pointer" onclick="S.calMonth=new Date(${y},${mo-1},1);render()">${ic('left',16)}</span><b style="font-weight:500">${m.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}</b><span style="cursor:pointer" onclick="S.calMonth=new Date(${y},${mo+1},1);render()">${ic('right',16)}</span></div>
- <button class="btn">תצוגת חודש ${ic('down',15)}</button><span class="sp"></span>
- <button class="btn" style="color:var(--blue);border-color:#84adff">${ic('filter',16)} נהל תצוגה</button><button class="btn icon">${ic('dots',16)}</button><button class="btn pri" id="calNewBtn" onclick="bookModal()">${ic('plus',16)} חדש</button></div>
+ <button class="btn mhide">תצוגת חודש ${ic('down',15)}</button><span class="sp"></span>
+ <button class="btn mhide" style="color:var(--blue);border-color:#84adff">${ic('filter',16)} נהל תצוגה</button><button class="btn icon mhide">${ic('dots',16)}</button><button class="btn pri" id="calNewBtn" onclick="bookModal()">${ic('plus',16)} חדש</button></div>
  <div class="cal-grid" style="grid-template-rows:auto repeat(${rows/7},minmax(84px,auto))">${HEB_DAYS.map(d=>`<div class="dh">${d}</div>`).join('')}
  ${cells.slice(0,rows).map(d=>{const evs=events.filter(e=>same(e.date,d)&&(f==='all'||(f==='appt'&&e.type==='appt')||(f==='blk'&&e.type!=='appt')));
   return `<div class="cal-day ${d.getMonth()!==mo?'off':''} ${same(d,TODAY)?'today':''}" onclick="bookModal('${d.toISOString()}')"><div class="dn">${d.getDate()}</div>${evs.sort((a,b)=>(b.type==='appt')-(a.type==='appt')||events.indexOf(b)-events.indexOf(a)).slice(0,3).map(e=>`<div class="ev ${e.type}" data-ei="${events.indexOf(e)}" title="${esc(e.title)}" onclick="event.stopPropagation();evInfo(${events.indexOf(e)})">${e.time?e.time+' ':''}${esc(e.title)}</div>`).join('')}${evs.length>3?`<div class="mut" style="font-size:12px">+${evs.length-3} נוספים</div>`:''}</div>`}).join('')}</div></div>
@@ -738,7 +840,7 @@ function vContacts(){
  <div class="page"><div class="card" style="padding:16px">
  <div class="row" style="margin-bottom:14px"><button class="btn">${ic('filter',15)} מסננים</button><button class="btn">${ic('updown',15)} מיון</button><span class="chip">${list.length.toLocaleString()} אנשי קשר</span><span class="sp"></span>
  <span class="row mut">${ic('columns',16)} 7/35 עמודות</span><div class="sbox" style="margin:0;width:300px"><div class="in" style="border:1px solid var(--line);background:#fff">${ic('search',15)}<input id="cq" value="${esc(S.cQuery)}" oninput="S.cQuery=this.value;S.cPage=1;render();const e=$('#cq');e.focus();e.setSelectionRange(e.value.length,e.value.length)" placeholder="חיפוש אנשי קשר" style="border:0;outline:none;flex:1;background:none"></div></div></div>
- <div style="overflow:auto;border:1px solid var(--line);border-radius:8px"><table class="tbl"><tr><th><input type="checkbox"></th><th>שם איש קשר</th><th>טלפון</th><th>אימייל</th><th>שם עסק</th><th>נוצר</th><th>פעילות אחרונה</th><th>תגים</th></tr>
+ <div style="overflow:auto;border:1px solid var(--line);border-radius:8px"><table class="tbl ctbl"><tr><th><input type="checkbox"></th><th>שם איש קשר</th><th>טלפון</th><th>אימייל</th><th>שם עסק</th><th>נוצר</th><th>פעילות אחרונה</th><th>תגים</th></tr>
  ${rows.map(c=>`<tr class="click" data-cid="${c.id}" onclick="contactDrawer(${c.id})"><td onclick="event.stopPropagation()"><input type="checkbox"></td><td><span class="row">${avatar(c.name)} ${esc(c.name)}</span></td><td>${c.phone?`<span class="row">${ic('phone',14)} ${c.phone}</span>`:''}</td><td>${c.email?`<span class="row">${ic('mail',14)} ${c.email}</span>`:''}</td><td>${esc(c.biz)}</td><td>${fmtDate(c.created)}</td><td><span class="row">${ic('chat',14)} ${c.last}</span></td><td>${c.tags.slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${c.tags.length>2?`<span class="tag">+${c.tags.length-2}</span>`:''}</td></tr>`).join('')}</table></div>
  <div class="pager"><span>עמוד ${S.cPage} מתוך ${pages}</span><span class="sp"></span><select class="inp" style="width:80px" onchange="S.cPer=+this.value;S.cPage=1;render()">${[10,20,50].map(n=>`<option ${n===S.cPer?'selected':''}>${n}</option>`).join('')}</select>
  <button ${S.cPage===1?'disabled':''} onclick="S.cPage=1;render()">ראשון</button><button ${S.cPage===1?'disabled':''} onclick="S.cPage--;render()">הקודם</button><button class="on">${S.cPage}</button><button ${S.cPage===pages?'disabled':''} onclick="S.cPage++;render()">הבא</button><button ${S.cPage===pages?'disabled':''} onclick="S.cPage=${pages};render()">אחרון</button></div></div></div>`}
@@ -754,7 +856,7 @@ function contactDrawer(id){const c=contacts.find(x=>x.id===id);$('#overlay').inn
  <div class="m-b"><div class="row" style="margin-bottom:18px"><button class="btn" id="msgBtn" onclick="msgContact(${c.id})">${ic('chat',15)} הודעה</button><button class="btn" onclick="$('#overlay').innerHTML='';bookModal()">${ic('cal',15)} פגישה</button><button class="btn" onclick="$('#overlay').innerHTML='';dialer('${c.phone}','${esc(c.name)}')">${ic('phone',15)} שיחה</button></div>
  ${[['טלפון',c.phone],['אימייל',c.email||'—'],['שם עסק',c.biz||'—'],['נוצר',fmtDate(c.created)],['פעילות אחרונה',c.last]].map(([k,v])=>`<div class="field"><label>${k}</label><div class="inp" style="background:#f9fafb">${esc(v)}</div></div>`).join('')}</div>
  <div class="m-f"><button class="btn" style="color:var(--red)" onclick="contacts.splice(contacts.indexOf(contacts.find(x=>x.id===${c.id})),1);$('#overlay').innerHTML='';render();toast('איש הקשר נמחק')">${ic('trash',15)} מחיקה</button></div></div></div>`}
-function msgContact(id){const c=contacts.find(x=>x.id===id);let i=convos.findIndex(x=>x.name===c.name);if(i<0){convos.unshift({name:c.name,ch:'sms',unread:0,date:'11 בדצמ׳',star:false,msgs:[]});i=0}$('#overlay').innerHTML='';S.active=i;S.cFilter='all';S.sub.conv='board';go('conversations');setTimeout(()=>$('#msgIn')?.focus(),50)}
+function msgContact(id){const c=contacts.find(x=>x.id===id);let i=convos.findIndex(x=>x.name===c.name);if(i<0){convos.unshift({name:c.name,ch:'sms',unread:0,date:'11 בדצמ׳',star:false,msgs:[]});i=0}$('#overlay').innerHTML='';S.active=i;S.mChat=1;S.cFilter='all';S.sub.conv='board';go('conversations');setTimeout(()=>$('#msgIn')?.focus(),50)}
 
 /* ================= הזדמנויות ================= */
 function vOpps(){
@@ -788,7 +890,7 @@ function vMarketing(){
  if(k==='social')body=vSocial(); else if(k==='email')body=vEmail(); else if(k==='snip')body=vSnippets(); else body=soon();
  return head('שיווק',tabs,'mkt')+body}
 const NET={ig:['#e1306c','IG'],yt:['#ff0000','YT'],fb:['#1877f2','FB'],li:['#0a66c2','in']};
-function vSocial(){return `<div style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:52px;gap:4px"><b style="font-size:17px;margin-inline-end:14px">מתכנן חברתי</b>${['מתכנן','תוכן','תגובות','נתונים','תובנות','הגדרה'].map((t,i)=>`<a class="ptab ${i===0?'on':''}" style="height:100%">${t}</a>`).join('')}<span class="sp"></span><button class="btn icon">${ic('chat',16)}</button><button class="btn icon">${ic('gear',16)}</button><button class="btn">${ic('plus',15)} חשבונות</button><button class="btn pri" onclick="newPost()">${ic('plus',15)} פוסט חדש</button></div>
+function vSocial(){return `<div class="subbar" style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:52px;gap:4px"><b style="font-size:17px;margin-inline-end:14px">מתכנן חברתי</b>${['מתכנן','תוכן','תגובות','נתונים','תובנות','הגדרה'].map((t,i)=>`<a class="ptab ${i===0?'on':''}" style="height:100%">${t}</a>`).join('')}<span class="sp"></span><button class="btn icon">${ic('chat',16)}</button><button class="btn icon">${ic('gear',16)}</button><button class="btn">${ic('plus',15)} חשבונות</button><button class="btn pri" onclick="newPost()">${ic('plus',15)} פוסט חדש</button></div>
  <div class="page"><div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px"><button class="btn" style="border-radius:999px">${ic('filter',15)} תצוגה: הכול</button><button class="btn" style="border-radius:999px">${ic('filter',15)} מסננים</button><span class="sp"></span>
  <div class="btn">${ic('cal',15)} 11 / 07 / 2026 &nbsp;|&nbsp; ${ic('cal',15)} 11 / 01 / 2027</div><div class="grp"><button style="color:var(--blue);background:#eff4ff">${ic('list',17)}</button><button>${ic('cal',17)}</button></div></div>
  <div style="border:1px solid var(--line);border-radius:8px;overflow:auto"><table class="tbl"><tr><th><input type="checkbox"></th><th>כיתוב</th><th>מדיה</th><th>סטטוס</th><th>סוג</th><th>תאריך</th><th>רשת חברתית</th><th></th></tr>
@@ -800,7 +902,7 @@ function newPost(){openModal(mHead('פוסט חדש','כתבו פוסט ותזמ
  <div class="m-f"><button class="btn" onclick="closeModal()">ביטול</button><button class="btn" onclick="savePost('פורסם')">פרסום עכשיו</button><button class="btn pri" onclick="savePost('מתוזמן')">תזמון</button></div>`,600)}
 function savePost(st){const t=$('#pT').value.trim();if(!t){toast('נא לכתוב תוכן');return}const nets=[...document.querySelectorAll('.pN:checked')].map(x=>x.value);if(!nets.length){toast('בחרו רשת');return}
  const d=st==='מתוזמן'?new Date($('#pD').value):new Date();nets.forEach(n=>posts.unshift([t,'composer',d.toLocaleDateString('he-IL'),d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false}),n,st]));closeModal();render();toast(st==='מתוזמן'?'הפוסט תוזמן':'הפוסט פורסם')}
-function vEmail(){const k=S.sub.email;return `<div style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:58px;gap:4px"><b style="font-size:18px;margin-inline-end:18px">שיווק באימייל</b>${[['stats','נתונים'],['camp','קמפיינים'],['tpl','תבניות']].map(([id,l])=>`<a class="ptab ${k===id?'on':''}" style="height:100%;font-size:16px" onclick="sub('email','${id}')">${l}</a>`).join('')}<span class="sp"></span><button class="btn icon">${ic('gear',17)}</button></div>
+function vEmail(){const k=S.sub.email;return `<div class="subbar" style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:58px;gap:4px"><b style="font-size:18px;margin-inline-end:18px">שיווק באימייל</b>${[['stats','נתונים'],['camp','קמפיינים'],['tpl','תבניות']].map(([id,l])=>`<a class="ptab ${k===id?'on':''}" style="height:100%;font-size:16px" onclick="sub('email','${id}')">${l}</a>`).join('')}<span class="sp"></span><button class="btn icon">${ic('gear',17)}</button></div>
  <div class="page">${k==='stats'?emailStats():k==='camp'?emailCamps():emailTpls()}</div>`}
 function emailStats(){const rows=[['נמסרו',[10600,1000,14900],100],['נפתחו',[4200,350,6200],41],['הקליקו',[1000,100,1300],9],['הזמינו',[150,0,130],1]];const cols=['#4f46e5','#8b5cf6','#38bdf8','#14b8a6'];
  return `<div class="card" style="padding:16px"><div class="row" style="background:#f5f8ff;border-radius:8px;padding:12px;margin-bottom:14px"><span style="color:var(--blue)">${ic('mega',18)} אתם צופים בנתוני דוגמה. צרו קמפיין משלכם כדי לראות נתונים אמיתיים.</span><span class="sp"></span><button class="btn">ניקוי נתוני דוגמה</button><button class="btn ai">${ic('spark',15)} צור עם AI</button><button class="btn pri" onclick="sub('email','camp')">${ic('plus',15)} צור קמפיין</button></div>
@@ -831,7 +933,7 @@ function chooseTpl(n){closeModal();if(S.tlKind==='דוא"ל'){emailTemplates.uns
 function vAutomation(){return head('אוטומציה',[['wf','תהליכי עבודה'],['ai','תהליכים עם AI'],['global','הגדרות גלובליות']],'auto')+`<div class="page wf-list"><div class="row" style="margin-bottom:14px"><h3 style="margin:0">תהליכי עבודה</h3><span class="sp"></span><button class="btn">${ic('folder',15)} תיקייה חדשה</button><button class="btn pri" id="newWfBtn" onclick="newWf()">${ic('plus',15)} יצירת תהליך עבודה</button></div>
  <div class="card" style="overflow:hidden"><table class="tbl"><tr><th>שם</th><th>סטטוס</th><th>רשומים</th><th>עודכן</th><th></th></tr>${workflows.map(w=>`<tr class="click" data-wid="${w.id}" onclick="openWf(${w.id})"><td>${esc(w.name)}</td><td><span class="status ${w.pub?'':'draft'}">${w.pub?'פורסם':'טיוטה'}</span></td><td>${w.enrolled}</td><td>${w.upd}</td><td>${ic('right',16)}</td></tr>`).join('')}</table></div></div>`}
 function newWf(){const w={id:Date.now(),name:'תהליך עבודה חדש',pub:false,enrolled:0,upd:'11/12/2026',trig:[],acts:[]};workflows.unshift(w);openWf(w.id);S.panel='trigger';renderWf()}
-function openWf(id){S.wf=workflows.find(w=>w.id===id);S.panel=null;S.sel=null;S.zoom=1;S.running=-1;S.trigQ='';renderWf()}
+function openWf(id){S.wf=workflows.find(w=>w.id===id);S.panel=null;S.sel=null;S.zoom=isMob()?.6:1;S.running=-1;S.trigQ='';renderWf()}
 function closeWf(){S.wf=null;$('#overlay').innerHTML='';render()}
 const NW=90,NH=72,TX=120,AX=470,GAP=250,CY=300;
 function renderWf(){const w=S.wf;if(!w){$('#overlay').innerHTML='';return}
@@ -1032,11 +1134,13 @@ function missionTick(){if(!M.on)return;const ms=MISSIONS[M.key],steps=ms.steps;
  while(M.i<steps.length&&steps[M.i].done()){const s=steps[M.i];if(s.after)s.after();M.i++}
  if(M.i>=steps.length){const k=M.key;stopMission();if(!ST.missions.includes(k)){ST.missions.push(k);saveST()}setTimeout(()=>missionDone(k),600);return}
  const st=steps[M.i];const hint=typeof st.h==='function'?st.h():st.h;
+ const sel=st.tg();let tgt=sel?$(sel):null;if(tgt&&isMob()&&tgt.closest('#side')&&!document.body.classList.contains('navopen'))tgt=$('.hamb');
+ const viaMenu=tgt&&tgt.classList.contains('hamb');
  let p=$('#mission');if(!p){p=document.createElement('div');p.id='mission';p.className='mission';$('#root').appendChild(p)}
- const key=M.key+M.i+'|'+hint;if(M.shown!==key){M.shown=key;
+ const key=M.key+M.i+'|'+hint+viaMenu;if(M.shown!==key){M.shown=key;
   p.innerHTML=`<div class="mission-h">${ms.icon} <b>משימה: ${ms.title}</b><button onclick="stopMission()">יציאה</button></div><div class="mission-bar"><div style="width:${M.i/steps.length*100}%"></div></div>
-  <ol>${steps.map((s,i)=>`<li class="${i<M.i?'done':i===M.i?'cur':''}"><span class="n">${i<M.i?'✓':i+1}</span><div>${s.t}${i===M.i?`<div class="hint">${esc(hint)}</div>`:''}</div></li>`).join('')}</ol>`}
- const sel=st.tg();const tgt=sel?$(sel):null;
+  <ol>${steps.map((s,i)=>`<li class="${i<M.i?'done':i===M.i?'cur':''}"><span class="n">${i<M.i?'✓':i+1}</span><div>${s.t}${i===M.i?`<div class="hint">${esc(hint)}${viaMenu?'<br>📱 פתחו קודם את התפריט ☰ למעלה.':''}</div>`:''}</div></li>`).join('')}</ol>`}
+
  document.querySelectorAll('.tour-hl').forEach(e=>{if(e!==tgt)e.classList.remove('tour-hl')});
  if(tgt&&!tgt.classList.contains('tour-hl')){tgt.classList.add('tour-hl');tgt.scrollIntoView({block:'nearest'})}}
 function missionDone(k){const m=MISSIONS[k];const next=Object.keys(MISSIONS).find(x=>!ST.missions.includes(x));
@@ -1094,7 +1198,7 @@ window.addEventListener('hashchange',()=>{const r=location.hash.replace('#/','')
 const h0=location.hash.replace('#/','');if(h0)S.route=h0;
 $('#root').addEventListener('scroll',e=>{if(e.target.id==='root'){e.target.scrollTop=0;e.target.scrollLeft=0}});
 const QS=new URLSearchParams(location.search);if(QS.get('guide')==='off')ST.gOff=true;
-fit();render();setInterval(guideTick,600);
+fit();if(isMob()&&!new URLSearchParams(location.search).get('mission'))ST.gOpen=false;render();setInterval(guideTick,600);
 const qm=QS.get('mission');if(qm&&MISSIONS[qm])startMission(qm);else if(!ST.welcomed&&!ST.gOff)welcome();
 </script>
 </body>
