@@ -522,6 +522,24 @@ body:not(.mob) .ptabs{scrollbar-width:thin;gap:0}body:not(.mob) .ptabs .ptab{pad
 /* פאנל המשימה זז כשהוא מסתיר את היעד */
 #mission.mA{left:248px!important;right:auto!important}#mission.mB{left:auto!important;right:14px!important}#mission.mC{top:90px!important;bottom:auto!important}
 .mob #mission.mA,.mob #mission.mB{left:8px!important;right:8px!important;top:54px!important;bottom:auto!important}.mob #mission.mC{left:8px!important;right:8px!important;top:38%!important;bottom:auto!important}
+/* סיור חזותי */
+@keyframes tFade{from{opacity:0}}
+#tourL{position:absolute;inset:0;z-index:400}.t-block{position:absolute;inset:0}
+.t-spot{position:absolute;border-radius:10px;box-shadow:0 0 0 9999px rgba(16,24,40,.62),0 0 0 3px #f79009,0 0 22px 6px rgba(247,144,9,.55);transition:all .35s ease;pointer-events:none;animation:tPulse 1.6s infinite}
+.t-spot.none{left:50%;top:50%;width:0;height:0;box-shadow:0 0 0 9999px rgba(16,24,40,.62)}
+@keyframes tPulse{50%{box-shadow:0 0 0 9999px rgba(16,24,40,.62),0 0 0 5px #fdb022,0 0 30px 10px rgba(247,144,9,.7)}}
+.t-hand{position:absolute;font-size:26px;pointer-events:none;animation:tHand 1s infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}@keyframes tHand{50%{transform:translateY(7px)}}
+.t-card{position:absolute;width:340px;max-width:calc(100% - 24px);background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:14px 16px 12px;animation:tFade .25s;transition:left .3s,top .3s}
+.t-card h3{margin:6px 0 4px;font-size:18px}.t-card p{margin:0 0 10px;color:#344054;line-height:1.6;font-size:14.5px}
+.t-top{display:flex;align-items:center}.t-top button{border:0;background:none;color:#667085;display:grid;padding:2px}.t-ch{font-size:12px;color:#155eef;background:#eff4ff;border-radius:999px;padding:3px 9px;display:inline-flex;gap:4px;align-items:center}
+.t-bar{height:4px;background:#eaecf0;border-radius:4px;overflow:hidden;margin-bottom:10px}.t-bar i{display:block;height:100%;background:linear-gradient(90deg,#f79009,#155eef);transition:width .3s}
+.t-f{display:flex;align-items:center;gap:8px}.t-f a{color:#155eef;font-size:12.5px;margin-inline-end:4px}.t-f .btn:disabled{opacity:.4}
+.t-ms{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.t-ms button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px;font-size:13px;text-align:start}.t-ms button:hover{border-color:var(--blue)}
+.t-ar{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg);margin:-7px}
+.t-card[data-pos=b] .t-ar{top:0}.t-card[data-pos=t] .t-ar{bottom:-14px}.t-card[data-pos=r] .t-ar{left:0}.t-card[data-pos=l] .t-ar{right:-14px}.t-card[data-pos=c] .t-ar{display:none}
+body.touring #guide,body.touring #hs,body.touring #mission,body.touring .dd.float{display:none!important}
+.g-tour{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:9px;padding:9px;margin-top:10px;background:linear-gradient(135deg,#f79009,#f04438);color:#fff;font-weight:600}
+.mob .t-card{width:auto;left:10px!important;right:10px}.mob .t-hand{display:none}
 </style>
 </head>
 <body>
@@ -1085,7 +1103,7 @@ const TOUR=[['dashboard','לוח הבקרה','כאן רואים את תמונת 
  ['sites','אתרים','צרו משפך מכירות חדש: מאפס, מתבנית או עם AI.'],
  ['payments','תשלומים','צרו חשבונית, שלחו אותה ללקוח ועקבו אחרי מה ששולם ומה שמאחר.'],
  ['communities','קהילות','בנו אפליקציות ללקוחות וצרו קורסים באשף של שלושה צעדים.']];
-function startTour(i=0){if(i>=TOUR.length){closeModal();toast('סיימתם את הסיור! 🎉');return}const t=TOUR[i];go(t[0]);
+function oldTour(i=0){if(i>=TOUR.length){closeModal();toast('סיימתם את הסיור! 🎉');return}const t=TOUR[i];go(t[0]);
  openModal(`<div class="m-h"><div><p style="margin:0 0 4px">שלב ${i+1} מתוך ${TOUR.length}</p><h2>${t[1]}</h2></div><button class="x" onclick="closeModal()">${ic('x',20)}</button></div><div class="m-b" style="line-height:1.7">${t[2]}</div><div class="m-f">${i?`<button class="btn" onclick="startTour(${i-1})">הקודם</button>`:''}<button class="btn pri" onclick="startTour(${i+1})">${i===TOUR.length-1?'סיום':'הבא'}</button></div>`,440);
  const m=$('#modal .mbg');m.style.placeItems='end start';m.style.padding='24px';m.style.background='rgba(16,24,40,.15)'}
 
@@ -1362,6 +1380,61 @@ function vWizard(){const c=S.crs,s=c.step;const H=[['פרטים','התחילו �
  :`${[['free','חינם','כל מי שיש לו גישה יכול להירשם'],['once','תשלום חד־פעמי','התלמיד משלם פעם אחת'],['sub','מנוי חודשי','חיוב קבוע בכל חודש']].map(([k,l,d])=>`<div class="fopt ${c.mode===k?'on':''}" data-pm="${k}" style="margin-bottom:10px" onclick="S.crs.mode='${k}';render()"><b>${l}</b><p>${d}</p></div>`).join('')}${c.mode==='free'?'':`<label class="lb">מחיר (₪)</label><input type="number" min="1" class="inp" style="width:150px" value="${c.price}" oninput="S.crs.price=+this.value||0;$('#crPv').innerHTML=crCard(S.crs)">`}`;
  return `<div class="page nx" style="background:#fff"><div class="wiz"><div class="wzs">${H.map((h,i)=>`<div class="${i+1===s?'on':i+1<s?'ok':''}"><i>${i+1<s?'✓':i+1}</i>${h[0]}</div>`).join('')}</div><div class="wzb"><a class="mut row" onclick="S.crs=null;render()">${ic('back',16)} צור קורס</a><h1>${H[s-1][1]}</h1><p>${H[s-1][2]}</p>${body}<div class="row" style="margin-top:26px"><button class="btn" onclick="${s===1?'S.crs=null;render()':`crGo(${s-1})`}">${s===1?'ביטול':'חזור'}</button><span class="sp"></span><button class="btn pri" id="crNext" ${c.title.trim()?'':'disabled'} onclick="crGo(${s+1})">${['המשך לתמונה','המשך לתמחור','יצירת הקורס'][s-1]}</button></div></div><div id="crPv">${crCard(c)}</div></div></div>`}
 
+
+/* ================= סיור חזותי: זרקור על כל מסך וכפתור ================= */
+const st=(sel,t,d,pre)=>({sel,t,d,pre});
+const TCH=[
+ ['dashboard','לוח בקרה',[st('#side','תפריט הצד','מכאן עוברים בין כל המסכים במערכת. נעבור עליהם אחד אחד.'),st('.top-r','הסרגל העליון','חייגן, עוזר AI, התראות ועזרה. הסרגל הזה זהה בכל המסכים.'),st('#helpBtn','כפתור העזרה','מכאן פותחים בכל רגע את המסלולים המודרכים ואת הסיור הזה.'),st('[onclick="aiSummary()"]','סיכום AI','לחיצה כאן נותנת סיכום של הנתונים והמלצות מה לעשות.'),st('.dgrid .card:nth-child(1)','יחס המרה','איזה אחוז מההזדמנויות נסגרו בהצלחה.'),st('.dgrid2 .card:nth-child(1)','משפך המכירות','כמה לידים יש בכל שלב, ומה אחוז המעבר משלב לשלב.')]],
+ ['conversations','לוח שיחות',[st('.clist','תיבת השיחות','כל ההודעות מכל הערוצים במקום אחד: SMS, וואטסאפ, אינסטגרם, מסנג׳ר וטיקטוק.',()=>{S.mChat=0}),st('.ctabs','סינון','לא נקראו, הכול, אחרונים או מסומנים בכוכב.',()=>{S.mChat=0}),st('.composer .chbtn','בחירת ערוץ','בוחרים באיזה ערוץ לשלוח, או כותבים הערה פנימית שרק הצוות רואה.',()=>{S.mChat=1}),st('#msgIn','כתיבת הודעה','כותבים כאן ולוחצים Enter או על כפתור השליחה.',()=>{S.mChat=1}),st('#chatCall','חיוג ללקוח','פותח חייגן. השיחה נרשמת אוטומטית בהיסטוריה.',()=>{S.mChat=1})]],
+ ['calendars','לוחות שנה',[st('#calNewBtn','פגישה חדשה','קביעת פגישה עם לקוח, או חסימת זמן ביומן.'),st('.cal-day.today','היום','היום מסומן בכחול. לחיצה על כל יום פותחת קביעת פגישה בתאריך הזה.'),st('.cal-side','תצוגה','מסננים מה רואים ביומן: הכול, פגישות או זמן תפוס.')]],
+ ['contacts','אנשי קשר',[st('#cq','חיפוש','מחפשים לפי שם, טלפון או אימייל.'),st('#addContactBtn','הוספת איש קשר','מוסיפים לקוח או ליד ידנית.'),st('.tbl tr:nth-child(2)','כרטיס איש קשר','לחיצה על שורה פותחת את כל המידע: שיחות, פגישות והזדמנויות.')]],
+ ['opportunities','הזדמנויות',[st('.col-h','שלבי המכירה','כל עמודה היא שלב בפייפליין, עם מספר העסקאות והשווי שלהן.',()=>{S.sub.opps='opps'}),st('.ocard','כרטיס עסקה','גוררים כרטיס לעמודה אחרת כדי לקדם את העסקה.',()=>{S.sub.opps='opps'}),st('#addOppBtn','הוספת הזדמנות','עסקה חדשה נכנסת לפייפליין.',()=>{S.sub.opps='opps'}),st('.kpis','תחזית','בלשונית "תחזית": כמה כסף צפוי להיכנס, לפי הסיכוי לסגור כל עסקה.',()=>{S.sub.opps='forecast'}),st('#fx_noD','נתונים חסרים','לחיצה כאן מציגה עסקאות בלי תאריך סגירה, ומאפשרת להשלים אותן.',()=>{S.sub.opps='forecast'})]],
+ ['payments','תשלומים',[st('#invNew','חשבונית חדשה','חשבונית חד־פעמית, חשבונית חוזרת או ייבוא מקובץ.'),st('.kpis','מצב החשבוניות','טיוטות, ממתינות לתשלום, שולמו ובאיחור. לחיצה על כרטיס מסננת את הרשימה.'),st('.invt tr:nth-child(2) td:last-child','פעולות','שלוש הנקודות: סימון כשולם, שכפול או מחיקה.')]],
+ ['marketing','שיווק',[st('.top .ptabs','כלי השיווק','רשתות חברתיות, אימייל, קטעים, מודעות ועוד.',()=>{S.sub.mkt='social'}),st('[onclick="newPost()"]','פוסט חדש','כותבים פוסט ומתזמנים אותו לכמה רשתות בבת אחת.',()=>{S.sub.mkt='social'}),st('#adNew','קמפיין ממומן','במנהל המודעות יוצרים קמפיין ב־Meta: מטרה, תקציב ומודעה.',()=>{S.sub.mkt='ads'})]],
+ ['automation','אוטומציה',[st('#newWfBtn','תהליך עבודה חדש','בונים אוטומציה: טריגר שמפעיל, ופעולות שקורות לבד.'),st('.wf-list .tbl tr:nth-child(2)','תהליך קיים','לחיצה פותחת אותו בעורך. "פורסם" אומר שהוא פעיל.')]],
+ ['sites','אתרים',[st('[onclick="funnelModal()"]','משפך חדש','דפי נחיתה ומשפכי מכירה: מאפס, מתבנית או עם AI.'),st('[onclick="aiFunnel()"]','בנייה עם AI','ה־AI בונה משפך שלם בכמה שניות.')]],
+ ['aistudio','AI Studio',[st('.ai-box','מה לבנות?','מתארים במילים אתר או כלי, וה־AI בונה אותו.',()=>{S.ai.ready=1;S.ai.cur=null}),st('.ai-ch','רעיונות','לחיצה על הצעה ממלאת את התיבה.',()=>{S.ai.ready=1;S.ai.cur=null}),st('.ai-c','הפרויקטים שלכם','כל אתר שנבנה נשמר כאן. לחיצה פותחת אותו לעריכה.',()=>{S.ai.ready=1;S.ai.cur=null})]],
+ ['media','אחסון מדיה',[st('#mdUp','העלאה','מעלים תמונות וסרטונים לשימוש בפוסטים, אימיילים ואתרים.'),st('#mdQ','חיפוש','מוצאים קובץ לפי שם.'),st('.mdc','הקבצים','לחיצה על קובץ: תצוגה, שינוי שם והעברה לתיקייה.')]],
+ ['communities','קהילות',[st('.apx','בונה אפליקציות','מתארים אפליקציה ללקוחות, והיא נבנית ומחוברת ל־CRM.',()=>{S.sub.comm='app';S.crs=null}),st('.top .ptabs a:nth-child(3)','קורסים','התפריט הזה פותח את לוח הבקרה של הקורסים, המוצרים וההגדרות.',()=>{S.sub.comm='app'}),st('#crNew','יצירת קורס','אשף בן שלושה שלבים: פרטים, תמונה ומחיר.',()=>{S.sub.comm='courses';S.sub.comm_courses='dash';S.crs=null})]],
+ ['ask','שאל את ה-AI',[st('#askIn','שאלה חופשית','שואלים על הנתונים בשפה רגילה, למשל "כמה לידים חדשים יש?".')]]];
+const T={on:false,i:0,L:[]};
+function tourSteps(route){const out=[];TCH.forEach(([r,n,steps])=>{if(route&&r!==route)return;if(!route&&r!=='dashboard')out.push({r,ch:n,sel:`[data-nav=${r}]`,t:n,d:`עוברים למסך "${n}".`,nav:1});steps.forEach(s=>out.push({...s,r,ch:n}))});
+ if(!route)out.push({r:'dashboard',ch:'סיום',t:'זהו, עברתם על כל המסכים! 🎉',d:'עכשיו נסו בעצמכם: בחרו מסלול מודרך, והמערכת תראה לכם בדיוק על מה ללחוץ בכל שלב.',end:1});return out}
+function startTour(route){if(typeof route!=='string')route='';if(M.on)stopMission();closeModal();closeDD();S.wf=S.inv=S.ad=null;$('#overlay').innerHTML='';
+ T.L=tourSteps(route);if(!T.L.length)return;T.on=true;T.i=0;T.route=route;document.body.classList.add('touring');tourShow()}
+function endTour(){T.on=false;document.body.classList.remove('touring');toggleNav(0);const l=$('#tourL');if(l)l.remove();render();if(!T.route)toast('הסיור הסתיים')}
+function tourNext(d){const n=T.i+d;if(n<0)return;if(n>=T.L.length){endTour();return}T.i=n;tourShow()}
+function tourChap(){const c=T.L[T.i].ch;let n=T.i;while(n<T.L.length&&T.L[n].ch===c)n++;if(n>=T.L.length){endTour();return}T.i=n;tourShow()}
+async function tourShow(){const s=T.L[T.i],my=T.i;closeDD();closeModal();
+ if(s.pre)s.pre();if(S.route!==s.r){S.route=s.r;location.hash='#/'+s.r}render();
+ if(s.nav||s.sel==='#side'){if(isMob())toggleNav(1)}else toggleNav(0);
+ let el=null;for(let k=0;k<20&&s.sel;k++){await new Promise(r=>setTimeout(r,50));if(!T.on||T.i!==my)return;el=$(s.sel);if(el&&el.getBoundingClientRect().width)break;el=null}
+ if(el&&!el.closest('#side'))tourScroll(el);await new Promise(r=>setTimeout(r,isMob()&&(s.nav||s.sel==='#side')?260:40));if(!T.on||T.i!==my)return;
+ tourDraw(el)}
+function tourDraw(el){const s=T.L[T.i];let L=$('#tourL');if(!L){L=document.createElement('div');L.id='tourL';$('#root').appendChild(L)}
+ const R=$('#root'),W=Math.min(R.offsetWidth,innerWidth/Z),H=Math.min(R.offsetHeight,innerHeight/Z),P=6;let b=null;
+ if(el){const r=el.getBoundingClientRect();b={l:Math.max(4,r.left/Z-P),t:Math.max(4,r.top/Z-P)};b.r=Math.min(W-4,r.right/Z+P);b.b=Math.min(H-4,r.bottom/Z+P);b.w=b.r-b.l;b.h=b.b-b.t}
+ const chs=[...new Set(T.L.map(x=>x.ch))],ci=chs.indexOf(s.ch);
+ L.innerHTML=`<div class="t-block"></div><div class="t-spot ${b?'':'none'}" style="${b?`left:${b.l}px;top:${b.t}px;width:${b.w}px;height:${b.h}px`:''}"></div>${b?`<div class="t-hand" style="left:${b.l+b.w/2-12}px;top:${b.b-6}px">👆</div>`:''}
+ <div class="t-card" id="tCard"><i class="t-ar"></i><div class="t-top"><span class="t-ch">${ic('right',12)} ${esc(s.ch)}${chs.length>1?` · מסך ${ci+1} מתוך ${chs.length}`:''}</span><span class="sp"></span><button onclick="endTour()" title="סגירה (Esc)">${ic('x',16)}</button></div>
+ <h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.end?`<div class="t-ms">${Object.entries(MISSIONS).map(([k,m])=>`<button onclick="endTour();startMission('${k}')">${m.icon} ${m.title}</button>`).join('')}</div>`:''}
+ <div class="t-bar"><i style="width:${(T.i+1)/T.L.length*100}%"></i></div>
+ <div class="t-f"><span class="mut">${T.i+1} / ${T.L.length}</span><span class="sp"></span>${chs.length>1&&ci<chs.length-1&&!s.end?`<a onclick="tourChap()">דלגו למסך הבא</a>`:''}<button class="btn sm" ${T.i?'':'disabled'} onclick="tourNext(-1)">הקודם</button><button class="btn pri sm" id="tNext" onclick="tourNext(1)">${T.i===T.L.length-1?'סיום':'הבא'}</button></div></div>`;
+ const c=$('#tCard'),cw=c.offsetWidth,chh=c.offsetHeight,M2=12;let x,y,pos;
+ if(!b){x=(W-cw)/2;y=(H-chh)/2;pos='c'}
+ else if(b.b+16+chh<=H-M2){y=b.b+16;pos='b'}else if(b.t-16-chh>=M2){y=b.t-16-chh;pos='t'}
+ else if(b.r+16+cw<=W-M2){x=b.r+16;y=Math.min(Math.max(M2,b.t+b.h/2-chh/2),H-chh-M2);pos='r'}else if(b.l-16-cw>=M2){x=b.l-16-cw;y=Math.min(Math.max(M2,b.t+b.h/2-chh/2),H-chh-M2);pos='l'}
+ else{y=H-chh-M2;pos='c'}
+ if(x===undefined)x=b?Math.min(Math.max(M2,b.l+b.w/2-cw/2),W-cw-M2):(W-cw)/2;
+ c.style.left=x+'px';c.style.top=y+'px';c.dataset.pos=pos;const a=c.querySelector('.t-ar');
+ if(pos==='b'||pos==='t')a.style.left=Math.min(Math.max(18,b.l+b.w/2-x),cw-18)+'px';else if(pos==='r'||pos==='l')a.style.top=Math.min(Math.max(18,b.t+b.h/2-y),chh-18)+'px';
+ if(pos!=='b'){const h=L.querySelector('.t-hand');if(h)h.style.display='none'}
+ const n=$('#tNext');if(n)n.focus({preventScroll:true})}
+document.addEventListener('keydown',e=>{if(!T.on)return;if(e.key==='Escape')endTour();else if(e.key==='ArrowLeft'){e.preventDefault();tourNext(1)}else if(e.key==='ArrowRight'){e.preventDefault();tourNext(-1)}});
+window.addEventListener('resize',()=>{if(T.on)setTimeout(tourShow,120)});
+const TOUR_ROUTES=TCH.map(c=>c[0]);
+function tourScroll(el){let p=el.parentElement;while(p&&p.id!=='root'&&p!==document.body){const cs=getComputedStyle(p);if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight+2){const a=p.getBoundingClientRect(),b=el.getBoundingClientRect();p.scrollTop+=(b.top+b.height/2)-(a.top+a.height/2);break}p=p.parentElement}
+ document.documentElement.scrollTop=document.body.scrollTop=0;$('#root').scrollTop=0}
 /* ================= מצב הדרכה: אחסון התקדמות ================= */
 const STORE_KEY='fmx-sim-v1';
 const ST=(()=>{try{return JSON.parse(localStorage.getItem(STORE_KEY))||{}}catch(e){return {}}})();
@@ -1483,7 +1556,7 @@ Object.assign(MISSIONS,{
  {t:'קבעו מחיר וצרו את הקורס',h:'בחרו חינם, תשלום חד־פעמי או מנוי, ולחצו "יצירת הקורס".',done:()=>courses.length>M.c0,tg:()=>S.crs?'#crNext':'#crNew'}],
  end:()=>`<p class="mut" style="line-height:1.8">✔ הקורס "${esc(courses[0].title)}" נוצר<br>✔ הוא מופיע תחת קורסים ← מוצרים</p>`}});
 const M={on:false,key:null,i:0,shown:'',timer:null,f:{}};
-function helpMenu(b){showDD(b,[...Object.entries(MISSIONS).map(([k,m])=>({label:`${m.icon} מסלול מודרך: ${m.title}`,fn:()=>startMission(k)})),{label:'סיור כללי במערכת',icon:'help',fn:()=>startTour()},{label:ST.gOff?'הפעלת המדריך':'כיבוי המדריך',icon:'eye',fn:()=>{ST.gOff=!ST.gOff;saveST();guideRender(true);placeHS()}}])}
+function helpMenu(b){showDD(b,[...Object.entries(MISSIONS).map(([k,m])=>({label:`${m.icon} מסלול מודרך: ${m.title}`,fn:()=>startMission(k)})),{label:'🔦 סיור חזותי בכל המסכים',fn:()=>startTour()},...(TOUR_ROUTES.includes(S.route)?[{label:'🔦 סיור במסך הזה',fn:()=>startTour(S.route)}]:[]),{label:ST.gOff?'הפעלת המדריך':'כיבוי המדריך',icon:'eye',fn:()=>{ST.gOff=!ST.gOff;saveST();guideRender(true);placeHS()}}])}
 function startMission(key='lead'){closeModal();closeDD();S.wf=S.inv=S.ad=S.crs=null;$('#overlay').innerHTML='';M.on=true;M.key=key;M.i=0;M.shown='';M.f={};MISSIONS[key].init();go('dashboard');guideRender(true);placeHS();
  clearInterval(M.timer);M.timer=setInterval(missionTick,350);missionTick()}
 function stopMission(){M.on=false;clearInterval(M.timer);document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));const p=$('#mission');if(p)p.remove();guideRender(true);placeHS()}
@@ -1523,6 +1596,7 @@ function guideRender(force){let g=$('#guide');if(!g){g=document.createElement('d
  g.innerHTML=`<div class="guide"><div class="mission-h" style="background:linear-gradient(135deg,#0ea5e9,#155eef)">🎓 <b>מדריך: ${G?G.t:'סימולטור'}</b><button onclick="ST.gOpen=false;saveST();guideRender(true)">מזער</button></div>
  <div class="mission-bar"><div style="width:${pct}%"></div></div>
  <div class="g-b">${G?`<p class="g-i">${G.i}</p>`:`<p class="g-i">המסך הזה עדיין לא בסימולטור. בחרו מסך אחר מהתפריט.</p>`}
+ ${TOUR_ROUTES.includes(guideKey())&&!S.wf?`<button class="g-tour" onclick="startTour('${guideKey()}')">🔦 סיור חזותי במסך הזה</button>`:''}
  ${tasks.length?`<div class="g-sec">נסו בעצמכם</div><ol>${tasks.map(t=>{const d=ST.done.includes(t[0]);return `<li class="${d?'done':t===firstOpen?'cur':''}"><span class="n">${d?'✓':'•'}</span><div>${t[1]}${t===firstOpen?`<div class="hint">${t[2]}</div>`:''}</div></li>`}).join('')}</ol>`:''}
  <div class="g-sec">מסלולים מודרכים</div><div class="g-ms">${Object.entries(MISSIONS).map(([k,m])=>`<button onclick="startMission('${k}')" title="${m.desc}"><span>${m.icon}</span>${m.title}${ST.missions.includes(k)?' ✓':''}</button>`).join('')}</div></div>
  <div class="g-f"><span>התקדמות: ${doneCount()}/${totalCount()}</span><a onclick="ST.hs=!ST.hs;saveST();guideRender(true);placeHS()">${ST.hs?'הסתרת':'הצגת'} נקודות הסבר</a></div></div>`}
@@ -1532,7 +1606,7 @@ function guideTick(){let changed=false;for(const t of ALL_TASKS){if(!ST.done.inc
 /* ================= נקודות הסבר על המסך ================= */
 let hsOpen=null,hsSig='';
 function placeHS(){let L=$('#hs');if(!L){L=document.createElement('div');L.id='hs';L.className='hs-layer';$('#root').appendChild(L)}
- const G=GUIDE[S.route];const show=ST.hs&&!ST.gOff&&!M.on&&!S.wf&&!$('#modal').innerHTML&&!$('#overlay').innerHTML&&G;
+ const G=GUIDE[S.route];const show=ST.hs&&!ST.gOff&&!M.on&&!T.on&&!S.wf&&!$('#modal').innerHTML&&!$('#overlay').innerHTML&&G;
  if(!show){if(L.innerHTML)L.innerHTML='';hsSig='';return}
  const out=[];G.hs.forEach(([sel,txt],i)=>{const el=$('#main '+sel)||$(sel);if(!el)return;const r=el.getBoundingClientRect();if(!r.width)return;
   const mr=$('#main').getBoundingClientRect();const x=Math.min(r.right,mr.right-14)/Z-6,y=r.top/Z-8;if(r.top<mr.top+4||r.top>mr.bottom-14)return;
@@ -1547,7 +1621,7 @@ window.addEventListener('resize',()=>{hsSig='';setTimeout(placeHS,50)});
 function welcome(){openModal(`<div class="m-b" style="padding:28px 30px 10px;text-align:center"><div style="font-size:46px">👋</div><h2 style="margin:6px 0 4px">ברוכים הבאים לסימולטור ההדרכה</h2>
  <p class="mut" style="margin:0 0 18px">כאן אפשר לתרגל עבודה במערכת בלי לחשוש לקלקל משהו. כל הנתונים פיקטיביים.</p>
  <div class="wl">${Object.entries(MISSIONS).map(([k,m])=>`<button onclick="closeModal();startMission('${k}')"><span class="e">${m.icon}</span><b>${m.title}</b><small>${m.desc}</small></button>`).join('')}</div>
- <div class="row" style="justify-content:center;gap:10px;margin:18px 0 6px"><button class="btn" onclick="closeModal();startTour()">🧭 סיור כללי</button><button class="btn pri" onclick="closeModal()">🔍 אחקור לבד, עם המדריך</button></div>
+ <div class="row" style="justify-content:center;gap:10px;margin:18px 0 6px"><button class="btn" onclick="closeModal();startTour()" style="background:#f79009;border-color:#f79009;color:#fff">🔦 התחילו בסיור חזותי במסכים</button><button class="btn pri" onclick="closeModal()">🔍 אחקור לבד, עם המדריך</button></div>
  <p class="mut" style="font-size:12.5px">בכל מסך יופיעו נקודות <span class="hs" style="position:static;display:inline-block;animation:none">i</span> עם הסבר, ובפינה פאנל מדריך עם משימות. כפתור ה-? הכחול למעלה פותח את המסלולים בכל רגע.</p></div>`,640);ST.welcomed=1;saveST()}
 
 /* ================= רינדור ================= */
