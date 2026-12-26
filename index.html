@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flowmax – סימולטור הדרכה</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--blue:#155eef;--blue-d:#0b46c0;--blue-l:#eff4ff;--purple:#7c5cfc;--purple-l:#b4a6fd;--bg:#f2f4f7;--line:#e4e7ec;--txt:#101828;--mut:#667085;--green:#12b76a;--orange:#f79009;--red:#f04438}
+:root{--blue:#62528f;--blue-d:#514378;--blue-l:#f1eef8;--purple:#62528f;--purple-l:#c3b8dc;--bg:#f1eef8;--line:#e6e1f0;--txt:#231d36;--mut:#6f6786;--green:#12b76a;--orange:#f79009;--red:#f04438}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:"Segoe UI",Rubik,Arial,sans-serif;font-size:14px;color:var(--txt);background:var(--bg);overflow:hidden}
@@ -18,23 +20,23 @@ a{cursor:pointer}
 /* sidebar */
 .side{width:236px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0}
 .logo{height:48px;flex:none;display:flex;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:19px;letter-spacing:2px}
-.logo .f{font-size:30px;background:linear-gradient(135deg,#7c3aed,#ec4899 55%,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;font-family:Arial Black,Arial}
+.logo .f{font-size:30px;background:linear-gradient(135deg,#7C3AEE,#ec4899 55%,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;font-family:Arial Black,Arial}
 .logo .t{color:#cfd4dc}
-.acct{margin:0 10px 10px;background:#f2f4f7;border-radius:8px;padding:7px 10px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.acct{margin:0 10px 10px;background:#f1eef8;border-radius:8px;padding:7px 10px;display:flex;align-items:center;gap:8px;cursor:pointer}
 .acct .av{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--mut)}
 .acct b{display:block;font-size:13px}.acct small{color:var(--mut);font-size:12px}
 .acct .sp{flex:1}
 .sbox{margin:0 10px 8px;display:flex;gap:6px}
-.sbox .in{flex:1;display:flex;align-items:center;gap:6px;background:#f9fafb;border-radius:6px;padding:6px 8px;color:var(--mut)}
-.sbox kbd{background:#e4e7ec;border-radius:4px;font-size:11px;padding:1px 4px;margin-inline-start:auto;font-family:inherit}
-.sbox .bolt{width:30px;border-radius:6px;background:#f9fafb;display:grid;place-items:center;color:#22c55e}
+.sbox .in{flex:1;display:flex;align-items:center;gap:6px;background:#f8f6fc;border-radius:6px;padding:6px 8px;color:var(--mut)}
+.sbox kbd{background:#e6e1f0;border-radius:4px;font-size:11px;padding:1px 4px;margin-inline-start:auto;font-family:inherit}
+.sbox .bolt{width:30px;border-radius:6px;background:#f8f6fc;display:grid;place-items:center;color:#22c55e}
 .nav{flex:1;min-height:0;overflow:auto;padding:2px 8px;display:flex;flex-direction:column;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav a{display:flex;align-items:center;gap:10px;padding:0 10px;flex:1 1 36px;min-height:24px;max-height:38px;border-radius:8px;color:#344054;text-decoration:none;font-size:14.5px}
+.nav a{display:flex;align-items:center;gap:10px;padding:0 10px;flex:1 1 36px;min-height:24px;max-height:38px;border-radius:8px;color:#3f3758;text-decoration:none;font-size:14.5px}
 .side-foot.nav{flex:none;overflow:visible}
 .side-foot.nav a{flex:0 0 36px}
-.nav a:hover{background:#f2f4f7}
-.nav a.on{background:#f2f4f7;font-weight:600;color:#101828}
+.nav a:hover{background:#f1eef8}
+.nav a.on{background:#f1eef8;font-weight:600;color:#231d36}
 .nav .beta{margin-inline-start:auto;background:#fde68a;color:#92400e;font-size:10px;border-radius:4px;padding:1px 5px;border:1px solid #f59e0b}
 .nav hr{border:0;border-top:1px solid var(--line);margin:6px 8px;flex:none;width:calc(100% - 16px)}
 .side-foot{border-top:1px solid var(--line);padding:6px 8px}
@@ -43,7 +45,7 @@ a{cursor:pointer}
 .top{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:20px;flex-shrink:0}
 .top .ttl{font-size:19px;font-weight:600;white-space:nowrap}
 .ptabs{display:flex;gap:4px;height:100%;overflow-x:auto}
-.ptab{display:flex;align-items:center;padding:0 12px;color:#475467;border-bottom:2px solid transparent;white-space:nowrap;font-size:14px}
+.ptab{display:flex;align-items:center;padding:0 12px;color:#524a69;border-bottom:2px solid transparent;white-space:nowrap;font-size:14px}
 .ptab:hover{color:var(--blue)}
 .ptab.on{color:var(--blue);border-bottom-color:var(--blue)}
 .top-r{margin-inline-start:auto;display:flex;gap:9px;align-items:center}
@@ -51,38 +53,38 @@ a{cursor:pointer}
 .ci .dot{position:absolute;top:-1px;right:-1px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #fff}
 .page{flex:1;overflow:auto;padding:18px}
 /* generic */
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d0d5dd;background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;white-space:nowrap}
-.btn:hover{background:#f9fafb}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d3cce3;background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;white-space:nowrap}
+.btn:hover{background:#f8f6fc}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.pri:hover{background:var(--blue-d)}
-.btn.ai{color:#6d28d9;border-color:#c4b5fd}
+.btn.ai{color:#443a5e;border-color:#b1a2d2}
 .btn.icon{padding:7px}
 .btn.sm{padding:4px 9px;font-size:13px}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
-.tag{display:inline-block;background:#f2f4f7;border-radius:999px;padding:2px 9px;font-size:12px;margin:1px 2px;color:#344054}
+.tag{display:inline-block;background:#f1eef8;border-radius:999px;padding:2px 9px;font-size:12px;margin:1px 2px;color:#3f3758}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px}
 .card-h{display:flex;align-items:flex-start;padding:10px 16px;border-bottom:1px solid var(--line)}
 .card-h h3{margin:0;font-size:17px;font-weight:600}
-.card-h small{color:#475467;font-size:12.5px}
+.card-h small{color:#524a69;font-size:12.5px}
 .card-h .ico{margin-inline-start:auto;color:var(--mut);cursor:pointer}
 .card-b{padding:12px 16px}
-.sel{border:1px solid #d0d5dd;border-radius:6px;padding:7px 10px;background:#fff;min-width:200px}
+.sel{border:1px solid #d3cce3;border-radius:6px;padding:7px 10px;background:#fff;min-width:200px}
 .row{display:flex;align-items:center;gap:8px}
 .sp{flex:1}
 .mut{color:var(--mut)}
 .tbl{width:100%;border-collapse:collapse;background:#fff}
-.tbl th{text-align:start;font-weight:600;color:#344054;background:#f9fafb;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13.5px;white-space:nowrap}
-.tbl td{padding:10px 12px;border-bottom:1px solid #f2f4f7;white-space:nowrap;font-size:14px}
+.tbl th{text-align:start;font-weight:600;color:#3f3758;background:#f8f6fc;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13.5px;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #f1eef8;white-space:nowrap;font-size:14px}
 .tbl tr:hover td{background:#fafbfc}
 .tbl tr.click{cursor:pointer}
 .av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:600;flex-shrink:0}
 .pager{display:flex;align-items:center;gap:6px;padding:12px}
-.pager button{border:1px solid #d0d5dd;background:#fff;border-radius:6px;min-width:34px;height:32px}
+.pager button{border:1px solid #d3cce3;background:#fff;border-radius:6px;min-width:34px;height:32px}
 .pager button.on{border-color:var(--blue);color:var(--blue)}
 .pager button:disabled{color:#c0c5cc;cursor:default}
 .status{display:inline-flex;align-items:center;gap:5px;background:#ecfdf3;color:#067647;border-radius:6px;padding:3px 9px;font-size:13px}
 .status.sch{background:#fff7ed;color:#b54708}
-.status.draft{background:#f2f4f7;color:#475467}
+.status.draft{background:#f1eef8;color:#524a69}
 /* modal */
 .mbg{position:fixed;inset:0;background:rgba(16,24,40,.55);display:grid;place-items:center;z-index:100;animation:fd .15s}
 @keyframes fd{from{opacity:0}}
@@ -90,25 +92,25 @@ a{cursor:pointer}
 .m-h{display:flex;align-items:flex-start;padding:18px 22px 10px;gap:10px}
 .m-h h2{margin:0;font-size:18px;font-weight:600}
 .m-h p{margin:4px 0 0;color:var(--mut);font-size:13px}
-.m-h .x{margin-inline-start:auto;border:0;background:none;color:#475467}
+.m-h .x{margin-inline-start:auto;border:0;background:none;color:#524a69}
 .m-b{padding:10px 22px;overflow:auto}
 .m-f{display:flex;gap:8px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line)}
 .field{margin-bottom:14px}
-.field label{display:block;font-size:13px;color:#344054;margin-bottom:5px;font-weight:500}
+.field label{display:block;font-size:13px;color:#3f3758;margin-bottom:5px;font-weight:500}
 .field label .req{color:var(--red)}
-.inp{width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:9px 11px;background:#fff;outline:none}
-.inp:focus{border-color:#84adff;box-shadow:0 0 0 3px #d1e0ff}
+.inp{width:100%;border:1px solid #d3cce3;border-radius:8px;padding:9px 11px;background:#fff;outline:none}
+.inp:focus{border-color:#9281bd;box-shadow:0 0 0 3px #dfd9ee}
 textarea.inp{resize:vertical;min-height:100px}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#101828;color:#fff;padding:11px 18px;border-radius:8px;z-index:200;display:flex;gap:8px;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2);animation:up .2s}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#231d36;color:#fff;padding:11px 18px;border-radius:8px;z-index:200;display:flex;gap:8px;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2);animation:up .2s}
 @keyframes up{from{transform:translate(-50%,12px);opacity:0}}
 .dd{position:absolute;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(16,24,40,.14);padding:4px;z-index:60;min-width:220px}
-.dd a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;color:#344054}
-.dd a:hover{background:#f2f4f7}
+.dd a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;color:#3f3758}
+.dd a:hover{background:#f1eef8}
 /* dashboard */
 .dash-tools{display:flex;gap:10px;margin:-4px 0 16px;align-items:center}
-.grp{display:flex;border:1px solid #d0d5dd;border-radius:8px;background:#fff;overflow:hidden}
+.grp{display:flex;border:1px solid #d3cce3;border-radius:8px;background:#fff;overflow:hidden}
 .grp button{border:0;background:none;padding:7px 12px;display:flex;gap:6px;align-items:center}
-.grp button+button{border-inline-start:1px solid #d0d5dd}
+.grp button+button{border-inline-start:1px solid #d3cce3}
 .dgrid{display:grid;grid-template-columns:1fr 1.3fr 1.65fr;gap:14px}
 .dgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}
 .center{text-align:center}
@@ -118,58 +120,58 @@ textarea.inp{resize:vertical;min-height:100px}
 .hb-l{position:absolute;left:-38px;font-size:11px;color:var(--mut);transform:rotate(-40deg)}
 .hb-bar{height:11px;background:var(--purple);border-radius:6px;min-width:4px;transition:width .6s}
 .hb-grid{position:absolute;inset:10px 0 26px 40px;display:flex;justify-content:space-between}
-.hb-grid i{border-left:1px solid #e4e7ec}
+.hb-grid i{border-left:1px solid #e6e1f0}
 .hb-ax{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:12px}
 .legend div{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:13px}
 .legend i{width:24px;height:12px;border-radius:3px;display:inline-block}
 .fun-row{display:flex;align-items:center;gap:10px;margin:6px 0}
 .fun-row .bar{height:28px;background:var(--purple);border-radius:4px;color:#fff;display:flex;align-items:center;padding:0 12px;font-size:13px;white-space:nowrap;overflow:hidden;transition:width .6s}
-.fun-row .pct{width:76px;text-align:center;background:#f2f4f7;border-radius:4px;padding:5px 0;font-size:13px}
+.fun-row .pct{width:76px;text-align:center;background:#f1eef8;border-radius:4px;padding:5px 0;font-size:13px}
 /* conversations */
-.conv{display:flex;flex:1;min-height:0;gap:0;background:#f2f4f7;padding:12px;gap:10px}
-.rail{width:46px;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px;color:#475467}
+.conv{display:flex;flex:1;min-height:0;gap:0;background:#f1eef8;padding:12px;gap:10px}
+.rail{width:46px;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px;color:#524a69}
 .rail button{border:0;background:none;width:40px;height:40px;border-radius:8px;display:grid;place-items:center}
-.rail button:hover{background:#e4e7ec}
+.rail button:hover{background:#e6e1f0}
 .rail button.on{background:var(--blue);color:#fff}
 .rail button.out{border:1px solid var(--blue);color:var(--blue)}
 .clist{width:340px;background:#fff;border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
 .clist-h{display:flex;align-items:center;padding:14px 16px 6px}
 .clist-h b{font-size:17px}
 .ctabs{display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--line)}
-.ctab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;color:#475467;font-size:13px;position:relative;border-bottom:2px solid transparent;cursor:pointer}
-.ctab.on{color:#101828;font-weight:600;border-bottom-color:#101828}
+.ctab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;color:#524a69;font-size:13px;position:relative;border-bottom:2px solid transparent;cursor:pointer}
+.ctab.on{color:#231d36;font-weight:600;border-bottom-color:#231d36}
 .ctab .bdg{position:absolute;top:-2px;right:-6px;background:var(--blue);color:#fff;border-radius:999px;font-size:10px;padding:0 5px}
 .citems{overflow:auto;flex:1}
-.citem{display:flex;gap:10px;padding:13px 14px;border-bottom:1px solid #f2f4f7;cursor:pointer;align-items:flex-start}
-.citem:hover{background:#f9fafb}
-.citem.on{background:#eff4ff;box-shadow:inset 3px 0 0 var(--blue)}
+.citem{display:flex;gap:10px;padding:13px 14px;border-bottom:1px solid #f1eef8;cursor:pointer;align-items:flex-start}
+.citem:hover{background:#f8f6fc}
+.citem.on{background:#f1eef8;box-shadow:inset 3px 0 0 var(--blue)}
 .citem .nm{font-weight:600;font-size:14.5px}
-.citem .pv{color:#475467;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px;margin-top:3px}
+.citem .pv{color:#524a69;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px;margin-top:3px}
 .citem .meta{margin-inline-start:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:12px;color:var(--mut)}
 .ub{background:var(--blue);color:#fff;border-radius:4px;font-size:11px;min-width:20px;text-align:center;padding:1px 4px}
 .chat{flex:1;background:#fff;border-radius:10px;display:flex;flex-direction:column;min-width:0}
 .chat-tabs{display:flex;gap:18px;padding:0 20px;border-bottom:1px solid var(--line)}
-.chat-tabs a{padding:12px 4px;border-bottom:2px solid transparent;color:#475467;display:flex;gap:6px;align-items:center}
+.chat-tabs a{padding:12px 4px;border-bottom:2px solid transparent;color:#524a69;display:flex;gap:6px;align-items:center}
 .chat-tabs a.on{color:var(--blue);border-color:var(--blue);font-weight:600}
 .chat-h{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line)}
 .chat-h .ph{font-size:17px;font-weight:600}
-.chat-h .acts{margin-inline-start:auto;display:flex;gap:16px;color:#344054}
+.chat-h .acts{margin-inline-start:auto;display:flex;gap:16px;color:#3f3758}
 .chat-h .acts span{cursor:pointer}
 .msgs{flex:1;overflow:auto;padding:18px 24px;background:#fff}
 .msg{display:flex;gap:10px;margin:14px 0;align-items:flex-start}
 .msg .bub,.citem .pv,.citem .nm{unicode-bidi:plaintext;text-align:start}
-.msg .bub{background:#f2f4f7;border-radius:10px;padding:11px 15px;max-width:68%;line-height:1.55;white-space:pre-wrap}
+.msg .bub{background:#f1eef8;border-radius:10px;padding:11px 15px;max-width:68%;line-height:1.55;white-space:pre-wrap}
 .msg.out{flex-direction:row-reverse}
-.msg.out .bub{background:#e9effd}
+.msg.out .bub{background:#dfd9ee}
 .msg.note .bub{background:#fef7c3;border:1px dashed #eaaa08}
 .msg .tm{font-size:11.5px;color:var(--mut);margin-top:5px}
 .msg.out .tm{text-align:right}
 .msg .ch{font-size:11px;color:var(--mut)}
 .typing{color:var(--mut);font-size:13px;padding:0 24px 6px}
 .composer{border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:8px;align-items:center;position:relative}
-.composer .chbtn{border:1px solid #d0d5dd;background:#fff;border-radius:8px;padding:8px 10px;display:flex;gap:4px;align-items:center}
-.composer input{flex:1;border:1px solid #d0d5dd;border-radius:8px;padding:10px 12px;outline:none}
-.composer input:focus{border-color:#84adff}
+.composer .chbtn{border:1px solid #d3cce3;background:#fff;border-radius:8px;padding:8px 10px;display:flex;gap:4px;align-items:center}
+.composer input{flex:1;border:1px solid #d3cce3;border-radius:8px;padding:10px 12px;outline:none}
+.composer input:focus{border-color:#9281bd}
 .day-sep{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:13px;margin:8px 0}
 .day-sep:after{content:"";flex:1;border-top:1px solid #c7d7fe}
 /* calendar */
@@ -179,51 +181,51 @@ textarea.inp{resize:vertical;min-height:100px}
 .cal-grid .dh{padding:10px;text-align:center;font-size:17px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1;min-height:auto}
 .cal-day{border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;min-height:92px;cursor:pointer}
 .cal-day:hover{background:#fafbff}
-.cal-day .dn{text-align:right;font-size:15px;color:#667085;padding:2px 6px}
-.cal-day.off .dn{color:#d0d5dd}
+.cal-day .dn{text-align:right;font-size:15px;color:#6f6786;padding:2px 6px}
+.cal-day.off .dn{color:#d3cce3}
 .cal-day.today .dn{color:var(--blue);font-weight:700}
 .ev{font-size:12px;border-radius:4px;padding:3px 6px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-inline-start:4px solid #a21caf}
 .ev.appt{background:#a21caf;color:#fff;font-weight:600}
 .ev.busy{border:1px solid #c026d3;border-inline-start:4px solid #c026d3;color:#a21caf;background:#fff}
-.ev.blk{background:#e4e7ec;border-inline-start-color:#98a2b3;color:#475467}
+.ev.blk{background:#e6e1f0;border-inline-start-color:#98a2b3;color:#524a69}
 .cal-side{width:340px;background:#fff;border-inline-start:1px solid var(--line);padding:16px;overflow:auto}
 .radio{display:flex;align-items:center;gap:8px;margin:9px 0;cursor:pointer}
 .acc{border-bottom:1px solid var(--line);padding:14px 4px;display:flex;align-items:center;gap:8px}
-.seg{display:inline-flex;background:#f2f4f7;border-radius:8px;padding:3px}
-.seg a{padding:6px 14px;border-radius:6px;font-size:13px;color:#475467}
+.seg{display:inline-flex;background:#f1eef8;border-radius:8px;padding:3px}
+.seg a{padding:6px 14px;border-radius:6px;font-size:13px;color:#524a69}
 .seg a.on{background:#fff;color:var(--blue);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 /* kanban */
 .kan{display:flex;gap:14px;overflow:auto;padding-bottom:10px;align-items:flex-start;height:calc(100% - 110px)}
 .col{width:340px;flex-shrink:0;display:flex;flex-direction:column;max-height:100%}
 .col-h{border-radius:6px;padding:10px 14px;margin-bottom:10px}
 .col-h b{display:block;font-size:13.5px}
-.col-h small{color:#475467;font-size:12.5px}
+.col-h small{color:#524a69;font-size:12.5px}
 .col-b{overflow:auto;flex:1;min-height:120px;border-radius:8px;padding:2px;transition:background .15s}
-.col-b.over{background:#dbe5ff}
+.col-b.over{background:#e6e0f2}
 .ocard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:grab}
 .ocard:hover{box-shadow:0 3px 10px rgba(0,0,0,.07)}
 .ocard.drag{opacity:.4}
 .ocard .t{font-weight:600;font-size:14.5px;display:flex;justify-content:space-between;align-items:center}
-.ocard .kv{display:flex;font-size:13px;margin-top:10px;color:#344054}
-.ocard .kv span:first-child{width:70px;color:#475467}
-.ocard .ics{display:flex;gap:14px;margin-top:12px;color:#475467}
+.ocard .kv{display:flex;font-size:13px;margin-top:10px;color:#3f3758}
+.ocard .kv span:first-child{width:70px;color:#524a69}
+.ocard .ics{display:flex;gap:14px;margin-top:12px;color:#524a69}
 .ocard .ics i{position:relative;font-style:normal}
 .ocard .ics sup{position:absolute;top:-8px;right:-8px;background:var(--blue);color:#fff;border-radius:50%;font-size:9px;width:15px;height:15px;display:grid;place-items:center}
 /* email chart */
 .sbar-row{display:flex;align-items:center;gap:12px;margin:4px 0}
-.sbar-row .lb{width:100px;text-align:right;color:#344054}
-.sbar-row .tr{flex:1;height:50px;background:#f2f4f7;display:flex}
+.sbar-row .lb{width:100px;text-align:right;color:#3f3758}
+.sbar-row .tr{flex:1;height:50px;background:#f1eef8;display:flex}
 .sbar-row .tr div{height:100%;transition:width .6s}
-.sbar-row .pc{width:72px;text-align:center;background:#f2f4f7;padding:14px 0;font-weight:600}
+.sbar-row .pc{width:72px;text-align:center;background:#f1eef8;padding:14px 0;font-weight:600}
 /* template library */
-.tl{display:flex;height:76vh;background:#f2f4f7}
+.tl{display:flex;height:76vh;background:#f1eef8}
 .tl-side{width:260px;padding:16px;overflow:auto}
-.tl-side a{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:6px;color:#344054}
+.tl-side a{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:6px;color:#3f3758}
 .tl-side a.on{background:#fff;color:var(--blue)}
 .tl-main{flex:1;background:#fff;margin:14px 14px 14px 0;border-radius:10px;padding:16px;overflow:auto}
 .tl-search{border:1.5px solid #f0abfc;border-radius:12px;padding:14px;box-shadow:0 0 0 4px #faf5ff}
 .tl-search .q{display:flex;gap:10px;align-items:center}
-.tl-search .q span{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;display:grid;place-items:center}
+.tl-search .q span{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#7664a6,#a855f7);color:#fff;display:grid;place-items:center}
 .tl-search input{border:0;outline:none;font-size:16px;flex:1}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin:10px 6px 0 0;cursor:pointer;background:#fff}
 .pill:hover,.pill.on{border-color:var(--blue);color:var(--blue)}
@@ -234,37 +236,37 @@ textarea.inp{resize:vertical;min-height:100px}
 .tcard .pv .ln{height:6px;border-radius:3px;background:currentColor;opacity:.22}
 .tcard .pv .img{flex:1;border-radius:6px;opacity:.85}
 .tcard .pv .cta{align-self:center;padding:5px 14px;border-radius:4px;color:#fff;font-weight:700;font-size:11px}
-.tcard .ft{display:none;position:absolute;bottom:0;left:0;right:0;background:#eff4ff;padding:10px;justify-content:space-between;align-items:center}
+.tcard .ft{display:none;position:absolute;bottom:0;left:0;right:0;background:#f1eef8;padding:10px;justify-content:space-between;align-items:center}
 .tcard:hover .ft{display:flex}
-.tcard .dl{font-size:12px;color:#475467;padding:6px 10px;border-top:1px solid var(--line)}
+.tcard .dl{font-size:12px;color:#524a69;padding:6px 10px;border-top:1px solid var(--line)}
 /* workflow builder */
 .wf{position:fixed;top:26px;left:0;right:0;bottom:0;background:#fff;z-index:50;display:flex;flex-direction:column}
 .wf-h{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line)}
 .wf-h .nm{flex:1;text-align:center;font-size:16px;font-weight:500}
 .wf-h .nm input{border:1px solid transparent;text-align:center;font-size:16px;padding:4px 8px;border-radius:6px;width:420px}
-.wf-h .nm input:hover,.wf-h .nm input:focus{border-color:#d0d5dd;outline:none}
+.wf-h .nm input:hover,.wf-h .nm input:focus{border-color:#d3cce3;outline:none}
 .wf-t{display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--line);height:52px;gap:10px}
 .wf-t .tabs{flex:1;display:flex;justify-content:center;gap:34px;height:100%}
-.wf-t .tabs a{display:flex;align-items:center;border-bottom:2px solid transparent;color:#344054}
+.wf-t .tabs a{display:flex;align-items:center;border-bottom:2px solid transparent;color:#3f3758}
 .wf-t .tabs a.on{color:var(--blue);border-color:var(--blue)}
-.tgl{width:36px;height:20px;border-radius:999px;background:#d0d5dd;position:relative;cursor:pointer;transition:.2s}
+.tgl{width:36px;height:20px;border-radius:999px;background:#d3cce3;position:relative;cursor:pointer;transition:.2s}
 .tgl:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
 .tgl.on{background:var(--blue)}.tgl.on:after{left:18px}
-.wf-body{flex:1;display:flex;min-height:0;background:#f9fafb}
-.wf-tools{width:44px;display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:16px;color:#475467}
-.canvas{flex:1;margin:12px;border:1px solid var(--line);border-radius:10px;overflow:auto;position:relative;background-color:#fff;background-image:linear-gradient(#f2f4f7 1px,transparent 1px),linear-gradient(90deg,#f2f4f7 1px,transparent 1px);background-size:22px 22px}
+.wf-body{flex:1;display:flex;min-height:0;background:#f8f6fc}
+.wf-tools{width:44px;display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:16px;color:#524a69}
+.canvas{flex:1;margin:12px;border:1px solid var(--line);border-radius:10px;overflow:auto;position:relative;background-color:#fff;background-image:linear-gradient(#f1eef8 1px,transparent 1px),linear-gradient(90deg,#f1eef8 1px,transparent 1px);background-size:22px 22px}
 .stage{position:relative;transform-origin:0 0;width:2600px;height:760px}
 .stage svg{position:absolute;inset:0;pointer-events:none}
 .node{position:absolute;width:150px;display:flex;flex-direction:column;align-items:center;cursor:pointer;margin-left:-30px}
 .nbox{width:90px;height:72px;background:#fff;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(16,24,40,.08);position:relative;transition:.2s}
-.node:hover .nbox{border-color:var(--blue);box-shadow:0 0 0 3px #d1e0ff}
-.node.sel .nbox{border-color:var(--blue);box-shadow:0 0 0 3px #b2ccff}
+.node:hover .nbox{border-color:var(--blue);box-shadow:0 0 0 3px #dfd9ee}
+.node.sel .nbox{border-color:var(--blue);box-shadow:0 0 0 3px #cfc5e5}
 .node.ok .nbox{border-color:var(--green);box-shadow:0 0 0 3px #d1fadf}
 .node.ok .nbox:after{content:"✓";position:absolute;top:-8px;right:-8px;background:var(--green);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;display:grid;place-items:center}
 .node.run .nbox{border-color:var(--orange);box-shadow:0 0 0 4px #fef0c7}
 .nlbl{font-size:13px;margin-top:8px;text-align:center;line-height:1.3}
 .nlbl small{display:block;color:var(--mut);font-size:11.5px}
-.node.add .nbox{border:1.5px dashed #98a2b3;box-shadow:none;color:#667085;background:#fcfcfd}
+.node.add .nbox{border:1.5px dashed #98a2b3;box-shadow:none;color:#6f6786;background:#fcfcfd}
 .plusdot{position:absolute;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;cursor:pointer}
 .plusdot:hover{background:var(--blue);color:#fff}
 .zoom{position:absolute;left:24px;bottom:24px;display:flex;gap:10px}
@@ -275,18 +277,18 @@ textarea.inp{resize:vertical;min-height:100px}
 .panel .lst{overflow:auto;padding:0 14px 14px}
 .grpbox{border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
 .grpbox h4{margin:0;padding:12px 14px;font-size:15px;font-weight:600;border-bottom:1px solid var(--line)}
-.grpbox a{display:flex;align-items:center;gap:12px;padding:10px 14px;color:#344054}
-.grpbox a:hover{background:#f9fafb}
+.grpbox a{display:flex;align-items:center;gap:12px;padding:10px 14px;color:#3f3758}
+.grpbox a:hover{background:#f8f6fc}
 .grpbox a .ib{width:30px;height:30px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center}
 .grpbox a .chev{margin-inline-start:auto;color:#98a2b3}
 /* funnel modal */
 .fopt{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff}
-.fopt.on{border-color:var(--blue);box-shadow:0 0 0 3px #d1e0ff}
+.fopt.on{border-color:var(--blue);box-shadow:0 0 0 3px #dfd9ee}
 .fopt .art{height:160px;border-radius:10px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;text-align:center}
-.fopt b{font-size:16px}.fopt p{margin:4px 0 0;color:#475467;font-size:13px}
+.fopt b{font-size:16px}.fopt p{margin:4px 0 0;color:#524a69;font-size:13px}
 /* phone preview */
-.phone{width:290px;height:590px;border:4px solid #101828;border-radius:44px;position:relative;padding:44px 14px 20px;background:#fff}
-.phone:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#101828;border-radius:0 0 16px 16px}
+.phone{width:290px;height:590px;border:4px solid #231d36;border-radius:44px;position:relative;padding:44px 14px 20px;background:#fff}
+.phone:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#231d36;border-radius:0 0 16px 16px}
 .phone .sb{position:absolute;top:8px;left:26px;right:22px;display:flex;justify-content:space-between;font-size:12px}
 .phone .bb{background:#e9e9eb;border-radius:16px;padding:9px 12px;max-width:85%;white-space:pre-wrap;font-size:13.5px;margin-top:10px}
 .ph-empty{text-align:center;padding:60px 20px;color:var(--mut)}
@@ -296,38 +298,38 @@ textarea.inp{resize:vertical;min-height:100px}
 @keyframes hl{50%{outline-color:#fec84b;outline-offset:6px}}
 .mission{position:fixed;left:12px;bottom:12px;width:300px;background:#fff;border-radius:14px;box-shadow:0 16px 40px rgba(16,24,40,.25);z-index:150;border:1px solid var(--line);overflow:hidden;animation:up2 .25s}
 @keyframes up2{from{transform:translateY(16px);opacity:0}}
-.mission-h{background:linear-gradient(135deg,#155eef,#7c3aed);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:8px}
+.mission-h{background:linear-gradient(135deg,#62528f,#7664a6);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:8px}
 .mission-h b{font-size:15px}.mission-h button{margin-inline-start:auto;border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:3px 8px;font-size:12px}
-.mission-bar{height:5px;background:#e4e7ec}.mission-bar div{height:100%;background:#12b76a;transition:width .4s}
+.mission-bar{height:5px;background:#e6e1f0}.mission-bar div{height:100%;background:#12b76a;transition:width .4s}
 .mission ol{list-style:none;margin:0;padding:10px 14px;max-height:300px;overflow:auto}
 .mission li{display:flex;gap:10px;padding:7px 0;font-size:13.5px;color:#98a2b3;align-items:flex-start}
-.mission li .n{width:22px;height:22px;border-radius:50%;border:1.5px solid #d0d5dd;display:grid;place-items:center;font-size:11px;flex-shrink:0}
-.mission li.done{color:#475467}.mission li.done .n{background:#12b76a;border-color:#12b76a;color:#fff}
-.mission li.cur{color:#101828;font-weight:600}.mission li.cur .n{border-color:#f79009;color:#f79009;background:#fffaeb}
-.mission .hint{font-weight:400;color:#475467;font-size:12.5px;margin-top:3px;background:#fffaeb;border-radius:6px;padding:6px 8px}
+.mission li .n{width:22px;height:22px;border-radius:50%;border:1.5px solid #d3cce3;display:grid;place-items:center;font-size:11px;flex-shrink:0}
+.mission li.done{color:#524a69}.mission li.done .n{background:#12b76a;border-color:#12b76a;color:#fff}
+.mission li.cur{color:#231d36;font-weight:600}.mission li.cur .n{border-color:#f79009;color:#f79009;background:#fffaeb}
+.mission .hint{font-weight:400;color:#524a69;font-size:12.5px;margin-top:3px;background:#fffaeb;border-radius:6px;padding:6px 8px}
 .guide{position:fixed;left:248px;bottom:12px;width:300px;max-height:62%;display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 16px 40px rgba(16,24,40,.22);z-index:90;border:1px solid var(--line);overflow:hidden;animation:up2 .25s}
 .guide ol{list-style:none;margin:0;padding:2px 0 6px}
-.guide li{display:flex;gap:8px;padding:5px 0;font-size:13px;color:#344054;align-items:flex-start}
-.guide li .n{width:20px;height:20px;border-radius:50%;border:1.5px solid #d0d5dd;display:grid;place-items:center;font-size:11px;flex-shrink:0;color:#98a2b3}
+.guide li{display:flex;gap:8px;padding:5px 0;font-size:13px;color:#3f3758;align-items:flex-start}
+.guide li .n{width:20px;height:20px;border-radius:50%;border:1.5px solid #d3cce3;display:grid;place-items:center;font-size:11px;flex-shrink:0;color:#98a2b3}
 .guide li.done{color:#98a2b3;text-decoration:line-through}.guide li.done .n{background:#12b76a;border-color:#12b76a;color:#fff}
-.guide li.cur{font-weight:600;color:#101828}.guide li.cur .n{border-color:#155eef;color:#155eef}
-.guide .hint{font-weight:400;color:#475467;font-size:12px;margin-top:3px;background:#eff4ff;border-radius:6px;padding:5px 8px}
+.guide li.cur{font-weight:600;color:#231d36}.guide li.cur .n{border-color:#62528f;color:#62528f}
+.guide .hint{font-weight:400;color:#524a69;font-size:12px;margin-top:3px;background:#f1eef8;border-radius:6px;padding:5px 8px}
 .g-b{padding:10px 14px;overflow:auto;flex:1;min-height:0}
-.g-i{margin:0 0 8px;font-size:13px;line-height:1.55;color:#344054}
-.g-sec{font-size:11.5px;font-weight:700;color:#667085;letter-spacing:.3px;margin:8px 0 2px}
+.g-i{margin:0 0 8px;font-size:13px;line-height:1.55;color:#3f3758}
+.g-sec{font-size:11.5px;font-weight:700;color:#6f6786;letter-spacing:.3px;margin:8px 0 2px}
 .g-ms{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.g-ms button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#f9fafb;border-radius:8px;padding:7px 10px;font-size:13px;text-align:start}
-.g-ms button:hover{border-color:#84adff;background:#eff4ff}
-.g-f{display:flex;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:#667085}
+.g-ms button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#f8f6fc;border-radius:8px;padding:7px 10px;font-size:13px;text-align:start}
+.g-ms button:hover{border-color:#9281bd;background:#f1eef8}
+.g-f{display:flex;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:#6f6786}
 .g-f a{color:var(--blue)}
-.guide-pill{position:fixed;left:248px;bottom:12px;z-index:90;border:0;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#155eef);color:#fff;padding:9px 16px;font-weight:600;box-shadow:0 8px 20px rgba(21,94,239,.35);display:flex;gap:8px;align-items:center}
+.guide-pill{position:fixed;left:248px;bottom:12px;z-index:90;border:0;border-radius:999px;background:linear-gradient(135deg,#8470b6,#5a4a84);color:#fff;padding:9px 16px;font-weight:600;box-shadow:0 8px 20px rgba(21,94,239,.35);display:flex;gap:8px;align-items:center}
 .guide-pill span{background:rgba(255,255,255,.25);border-radius:999px;padding:1px 8px;font-size:12px}
 .hs-layer{position:absolute;inset:0;pointer-events:none;z-index:45}
-.hs{position:absolute;width:20px;height:20px;border-radius:50%;background:#7c3aed;color:#fff;font:700 12px/20px Georgia,serif;font-style:italic;text-align:center;pointer-events:auto;cursor:pointer;animation:hsP 1.8s infinite;box-shadow:0 0 0 0 rgba(124,58,237,.55)}
-.hs.seen{background:#b4a6fd;animation:none;width:16px;height:16px;line-height:16px;font-size:10px}
+.hs{position:absolute;width:20px;height:20px;border-radius:50%;background:#7664a6;color:#fff;font:700 12px/20px Georgia,serif;font-style:italic;text-align:center;pointer-events:auto;cursor:pointer;animation:hsP 1.8s infinite;box-shadow:0 0 0 0 rgba(124,58,237,.55)}
+.hs.seen{background:#c3b8dc;animation:none;width:16px;height:16px;line-height:16px;font-size:10px}
 @keyframes hsP{70%{box-shadow:0 0 0 10px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}}
-.hs-tip{position:absolute;width:250px;background:#101828;color:#fff;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.55;pointer-events:auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.hs-tip a{display:block;margin-top:6px;color:#84adff;font-size:12px}
+.hs-tip{position:absolute;width:250px;background:#231d36;color:#fff;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.55;pointer-events:auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hs-tip a{display:block;margin-top:6px;color:#9281bd;font-size:12px}
 .wl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 /* ===== מסכים נוספים ===== */
 .nx p,.nx .tx,.nx h1,.nx h2{unicode-bidi:plaintext;text-align:left}
@@ -337,49 +339,49 @@ textarea.inp{resize:vertical;min-height:100px}
 .h16{font-size:16px}.pgt{margin:0;font-size:21px;font-weight:600}.lb{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
 .nw{max-width:1040px;margin:0 auto}.btn:disabled{opacity:.45;cursor:default}
 .dd a small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{padding:14px 16px;display:flex;flex-direction:column;gap:4px}.kpi b{font-size:18px}.kpi small{color:var(--mut)}.kpi span{font-size:13px;color:#475467}.kpi.click{cursor:pointer}.kpi.sel{border-color:var(--blue);box-shadow:0 0 0 2px #d1e0ff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{padding:14px 16px;display:flex;flex-direction:column;gap:4px}.kpi b{font-size:18px}.kpi small{color:var(--mut)}.kpi span{font-size:13px;color:#524a69}.kpi.click{cursor:pointer}.kpi.sel{border-color:var(--blue);box-shadow:0 0 0 2px #dfd9ee}
 .fc2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.rk{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:9px;cursor:pointer}.rk:hover{background:#f9fafb}.rk>div{flex:1}.rk p{margin:1px 0 0;font-size:13px}
+.rk{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:9px;cursor:pointer}.rk:hover{background:#f8f6fc}.rk>div{flex:1}.rk p{margin:1px 0 0;font-size:13px}
 .rki{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;flex:none;vertical-align:middle}
 .lg{font-size:12.5px;display:inline-flex;align-items:center;gap:5px;margin-inline-start:10px}.lg i{width:9px;height:9px;border-radius:50%}
 .fcb{margin-top:12px}.fcr{display:flex;align-items:center;gap:12px;height:30px}.fcr>span{width:150px;text-align:right!important;font-size:13px;flex:none}.fct{flex:1;height:9px;position:relative}.fct i{position:absolute;left:0;top:0;height:100%;border-radius:3px}.fcx{flex:1;display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
 .fcm{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;margin-top:12px}.fcm>div{display:flex;flex-direction:column;gap:3px}.fcm .tx{text-align:center}.fcmb{height:170px;position:relative;border-bottom:1px solid var(--line)}.fcmb i{position:absolute;bottom:0;left:25%;width:50%;border-radius:5px 5px 0 0}
-.fxr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f2f4f7}.fxr b,.fxr small{display:block}
+.fxr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1eef8}.fxr b,.fxr small{display:block}
 .status.late{background:#fef3f2;color:#b42318}
 .fs{position:fixed;top:26px;left:0;right:0;bottom:0;background:#fff;z-index:50;display:flex;flex-direction:column}
 .fs-h{display:flex;align-items:center;gap:10px;padding:9px 18px;border-bottom:1px solid var(--line)}.fs-b{flex:1;min-height:0;display:flex}
-.inv-f{flex:1.25;overflow:auto;padding:20px}.inv-p{flex:1;overflow:auto;background:#f9fafb;border-left:1px solid var(--line);padding:20px}
+.inv-f{flex:1.25;overflow:auto;padding:20px}.inv-p{flex:1;overflow:auto;background:#f8f6fc;border-left:1px solid var(--line);padding:20px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:8px}
 .tot{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
-.paper{background:#fff;box-shadow:0 2px 12px rgba(16,24,40,.1);padding:26px;min-height:560px;font-size:13px}.paper h1{font-size:24px;border-bottom:1.5px solid #101828;padding-bottom:6px;margin:0 0 16px;text-align:start!important}.paper .pm{margin:22px 0;flex-wrap:wrap;gap:18px}.pm b,.pm span{display:block}.pt{width:100%;border-collapse:collapse;margin-bottom:14px}.pt th{text-align:start;border-bottom:2px solid #7ba7c9;padding:6px 4px}.pt td{padding:7px 4px;border-bottom:1px solid var(--line)}.payb{display:inline-block;background:#9333ea;color:#fff;border-radius:6px;padding:8px 16px;font-weight:600;margin-top:12px}
+.paper{background:#fff;box-shadow:0 2px 12px rgba(16,24,40,.1);padding:26px;min-height:560px;font-size:13px}.paper h1{font-size:24px;border-bottom:1.5px solid #231d36;padding-bottom:6px;margin:0 0 16px;text-align:start!important}.paper .pm{margin:22px 0;flex-wrap:wrap;gap:18px}.pm b,.pm span{display:block}.pt{width:100%;border-collapse:collapse;margin-bottom:14px}.pt th{text-align:start;border-bottom:2px solid #7ba7c9;padding:6px 4px}.pt td{padding:7px 4px;border-bottom:1px solid var(--line)}.payb{display:inline-block;background:#9333ea;color:#fff;border-radius:6px;padding:8px 16px;font-weight:600;margin-top:12px}
 #root:has(.fs,.ais) .guide,#root:has(.fs,.ais) .guide-pill,#root:has(.fs,.ais) .mission{left:auto;right:14px}
 /* AI Studio */
-.ais{position:fixed;top:26px;left:0;right:0;bottom:0;z-index:40;background:#0d0e13;color:#f2f4f7;display:flex}.ais .mut{color:#98a2b3}
-.ais.splash{background:linear-gradient(120deg,#e3e5c3,#d3e8c0,#b8d8e8,#bfd3ea);place-items:center;display:grid;color:#344054;font-size:24px}
-.ai-s{width:215px;border-right:1px solid #23252e;padding:10px;overflow:auto;flex:none}.ai-s a{display:flex;align-items:center;gap:8px;padding:8px;border-radius:7px;font-size:13.5px;color:#d0d5dd}.ai-s a:hover{background:#1a1c24}.ai-s a.on{background:#221a3d;color:#a78bfa}.ai-s h6{margin:14px 8px 4px;font-size:11px;color:#98a2b3}
+.ais{position:fixed;top:26px;left:0;right:0;bottom:0;z-index:40;background:#0d0e13;color:#f1eef8;display:flex}.ais .mut{color:#98a2b3}
+.ais.splash{background:linear-gradient(120deg,#e3e5c3,#d3e8c0,#b8d8e8,#bfd3ea);place-items:center;display:grid;color:#3f3758;font-size:24px}
+.ai-s{width:215px;border-right:1px solid #23252e;padding:10px;overflow:auto;flex:none}.ai-s a{display:flex;align-items:center;gap:8px;padding:8px;border-radius:7px;font-size:13.5px;color:#d3cce3}.ai-s a:hover{background:#1a1c24}.ai-s a.on{background:#221a3d;color:#a78bfa}.ai-s h6{margin:14px 8px 4px;font-size:11px;color:#98a2b3}
 .ai-m{flex:1;overflow:auto;min-width:0}.ai-back{display:none}
 .ai-hero{padding:64px 20px 54px;text-align:center;background:linear-gradient(#0d0e13,#7a7410 24%,#a9727c 48%,#3f8fc4 70%,#0d0e13)}.ai-hero h1{font-size:32px;margin:0 0 20px;text-align:center!important;min-height:44px;text-shadow:0 1px 8px rgba(0,0,0,.45)}.ai-hero em{display:inline-block;width:2px;height:28px;background:#fff;vertical-align:middle;margin:0 3px}
 .ai-box{background:#1a1b21;border:1px solid #343641;border-radius:12px;padding:12px;max-width:520px;margin:0 auto}.ai-box textarea{width:100%;background:none;border:0;outline:0;color:#fff;resize:none;min-height:54px;unicode-bidi:plaintext}.ai-box .mut{font-size:12px}
-.ai-go{width:34px;height:34px;border-radius:50%;border:0;background:#7c3aed;color:#fff;display:grid;place-items:center}
-.ai-ch{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:12px 0}.ai-ch span{background:#1a1b21;border:1px solid #343641;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:#e4e7ec}.ai-ch span:hover{border-color:#a78bfa}
+.ai-go{width:34px;height:34px;border-radius:50%;border:0;background:#7664a6;color:#fff;display:grid;place-items:center}
+.ai-ch{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:12px 0}.ai-ch span{background:#1a1b21;border:1px solid #343641;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:#e6e1f0}.ai-ch span:hover{border-color:#a78bfa}
 .ai-w{margin:0 20px 20px;background:#15161c;border:1px solid #23252e;border-radius:12px;padding:16px}.ai-t{padding:6px 11px;border-radius:7px;color:#98a2b3;font-size:13.5px}.ai-t.on{background:#23252e;color:#fff}
 .ai-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}.ai-c{position:relative;cursor:pointer;min-width:0}.ai-c>b{display:block;margin-top:8px;font-size:14px}.ai-c small{color:#98a2b3;display:block}.ai-c .pb{position:absolute;top:92px;left:8px;background:rgba(52,64,84,.92);border-radius:999px;font-size:11px;padding:2px 8px}.ai-c .st{position:absolute;top:6px;right:8px;font-size:18px;color:#98a2b3}
 .sth{height:120px;border-radius:9px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;overflow:hidden;border:1px solid #343641}.sth b{font-size:13px;text-align:center}.sth i{width:54px;height:12px;border-radius:4px;flex:none}.sth div{display:flex;gap:6px;width:100%}.sth u{flex:1;height:24px;border-radius:4px;background:#98a2b355}
 .ai-l{width:330px;flex:none;display:flex;flex-direction:column;border-right:1px solid #23252e;padding:10px;min-height:0}.ai-lh{display:flex;gap:10px;align-items:center;padding:4px 4px 10px}#aiLog{flex:1;overflow:auto;min-height:0}.ai-u{background:#23252e;border-radius:10px;padding:9px 13px;margin:10px 0 10px 40px}.ai-a{border:1px solid #343641;border-radius:10px;padding:12px;margin:10px 0;font-size:13.5px}.ai-a button{background:#4c1d95;color:#fff;border:0;border-radius:7px;padding:6px 14px;margin-top:8px}
-.ai-v{background:none;border:1px solid #343641;border-radius:7px;color:#d0d5dd;padding:5px 10px;display:flex;gap:6px;align-items:center;font-size:12.5px}.ai-v.on{border-color:#a78bfa;color:#c4b5fd}
-.ai-r{flex:1;display:flex;flex-direction:column;min-width:0}.ai-rh{display:flex;align-items:center;gap:6px;padding:8px 12px}.ai-rh a{padding:5px 10px;border-radius:7px;font-size:13px;color:#98a2b3;display:flex;gap:5px;align-items:center;white-space:nowrap}.ai-rh a.on{background:#221a3d;color:#c4b5fd}.ai-rh button{background:#7c3aed;border:0;color:#fff;border-radius:7px;padding:6px 14px;font-weight:600}
+.ai-v{background:none;border:1px solid #343641;border-radius:7px;color:#d3cce3;padding:5px 10px;display:flex;gap:6px;align-items:center;font-size:12.5px}.ai-v.on{border-color:#a78bfa;color:#b1a2d2}
+.ai-r{flex:1;display:flex;flex-direction:column;min-width:0}.ai-rh{display:flex;align-items:center;gap:6px;padding:8px 12px}.ai-rh a{padding:5px 10px;border-radius:7px;font-size:13px;color:#98a2b3;display:flex;gap:5px;align-items:center;white-space:nowrap}.ai-rh a.on{background:#221a3d;color:#b1a2d2}.ai-rh button{background:#7664a6;border:0;color:#fff;border-radius:7px;padding:6px 14px;font-weight:600}
 .ai-pv{flex:1;overflow:auto;margin:0 10px 10px;border-radius:10px;background:#1a1b21}.ai-pv pre{padding:18px;color:#a5f3fc;font-size:13.5px;white-space:pre-wrap}.site{min-height:100%;border-radius:10px}.site h1{font-size:34px;margin:0 0 10px;text-align:center!important}.site h2,.site p{text-align:start}
 /* מודעות */
-.plt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:7px;padding:12px;margin-bottom:9px;cursor:pointer}.plt b{width:24px;text-align:center;font-size:18px}.plt i{width:15px;height:15px;border-radius:50%;border:1.5px solid #d0d5dd}.plt.on{border-color:var(--blue);background:#eff4ff}.plt.on i{border:5px solid var(--blue)}.plt.off{opacity:.5}
+.plt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:7px;padding:12px;margin-bottom:9px;cursor:pointer}.plt b{width:24px;text-align:center;font-size:18px}.plt i{width:15px;height:15px;border-radius:50%;border:1.5px solid #d3cce3}.plt.on{border-color:var(--blue);background:#f1eef8}.plt.on i{border:5px solid var(--blue)}.plt.off{opacity:.5}
 .ad-t{width:290px;flex:none;display:flex;flex-direction:column;overflow:auto}.ad-t a{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:7px}.ad-t a.on{background:#fff;color:var(--blue);font-weight:600}.ad-t a.sub{margin-left:22px}.dt{width:9px;height:9px;border-radius:50%;margin-inline-start:auto;flex:none}.ad-f{flex:1;padding:20px;overflow:auto;min-width:0}.ad-f hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 /* מדיה, אפליקציות וקורסים */
 .mdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}.mdc{height:165px;border-radius:8px;position:relative;display:grid;place-items:center;cursor:pointer;overflow:hidden}.mdc span{font-size:54px}.mdc b{position:absolute;left:0;right:0;bottom:0;padding:18px 9px 7px;color:#fff;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
-.aph{text-align:center!important;font-size:36px;margin:24px 0 12px}.aph span{color:#7c3aed}.apf{justify-content:center;color:#475467;font-size:13px;gap:18px;margin-bottom:18px}
-.apx{background:#fff;border:1.5px solid #b4a6fd;border-radius:14px;padding:14px;box-shadow:0 12px 30px rgba(124,92,252,.14);max-width:600px;margin:0 auto}.apx textarea{width:100%;border:0;outline:0;resize:none;min-height:60px;unicode-bidi:plaintext}
-.apg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.apg>div{cursor:pointer;min-width:0}.apg b,.apg small{display:block}.apm{display:flex;gap:10px;background:#e4e7ec;border-radius:10px;padding:12px 12px 0;height:130px;overflow:hidden;margin-bottom:8px}.apm div{background:#fff;border-radius:6px 6px 0 0;padding:9px;flex:2.2;font-size:10px;min-width:0}.apm div+div{flex:1;border:2px solid #101828;border-bottom:0}.apm p{margin:2px 0 6px}.apm u{display:block;height:13px;background:#f2f4f7;border-radius:3px;margin:5px 0}.apm i{display:block;width:60%;height:12px;border-radius:3px}
+.aph{text-align:center!important;font-size:36px;margin:24px 0 12px}.aph span{color:#7664a6}.apf{justify-content:center;color:#524a69;font-size:13px;gap:18px;margin-bottom:18px}
+.apx{background:#fff;border:1.5px solid #c3b8dc;border-radius:14px;padding:14px;box-shadow:0 12px 30px rgba(124,92,252,.14);max-width:600px;margin:0 auto}.apx textarea{width:100%;border:0;outline:0;resize:none;min-height:60px;unicode-bidi:plaintext}
+.apg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.apg>div{cursor:pointer;min-width:0}.apg b,.apg small{display:block}.apm{display:flex;gap:10px;background:#e6e1f0;border-radius:10px;padding:12px 12px 0;height:130px;overflow:hidden;margin-bottom:8px}.apm div{background:#fff;border-radius:6px 6px 0 0;padding:9px;flex:2.2;font-size:10px;min-width:0}.apm div+div{flex:1;border:2px solid #231d36;border-bottom:0}.apm p{margin:2px 0 6px}.apm u{display:block;height:13px;background:#f1eef8;border-radius:3px;margin:5px 0}.apm i{display:block;width:60%;height:12px;border-radius:3px}
 .crg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.crc{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 3px 10px rgba(16,24,40,.06)}.crc>div{height:130px;display:grid;place-items:center;position:relative;font-size:50px}.crc em{position:absolute;bottom:8px;right:8px;background:#fff;color:#067647;border-radius:5px;font:600 12px "Segoe UI",Arial;padding:3px 8px}.crc b,.crc p{display:block;margin:10px 14px;overflow-wrap:anywhere}.crc p{margin-top:-6px}
-.wiz{display:grid;grid-template-columns:120px minmax(0,1fr) 240px;gap:34px;max-width:960px;margin:16px auto}.wzs div{display:flex;align-items:center;gap:9px;color:#98a2b3;margin-bottom:22px}.wzs i{width:24px;height:24px;border-radius:50%;border:1.5px solid #d0d5dd;display:grid;place-items:center;font-style:normal;font-size:12px}.wzs .on{color:#101828;font-weight:600}.wzs .on i{background:var(--blue);border-color:var(--blue);color:#fff}.wzs .ok i{border-color:var(--blue);color:var(--blue)}.wzb h1{margin:8px 0 2px;font-size:25px}.wzb h1+p{margin-bottom:18px}
-.updz{border:1.5px dashed #d0d5dd;border-radius:10px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center}.arp{width:54px;height:44px;border-radius:8px;display:grid;place-items:center;font-size:22px;cursor:pointer}.arp.on{outline:3px solid var(--blue);outline-offset:2px}
+.wiz{display:grid;grid-template-columns:120px minmax(0,1fr) 240px;gap:34px;max-width:960px;margin:16px auto}.wzs div{display:flex;align-items:center;gap:9px;color:#98a2b3;margin-bottom:22px}.wzs i{width:24px;height:24px;border-radius:50%;border:1.5px solid #d3cce3;display:grid;place-items:center;font-style:normal;font-size:12px}.wzs .on{color:#231d36;font-weight:600}.wzs .on i{background:var(--blue);border-color:var(--blue);color:#fff}.wzs .ok i{border-color:var(--blue);color:var(--blue)}.wzb h1{margin:8px 0 2px;font-size:25px}.wzb h1+p{margin-bottom:18px}
+.updz{border:1.5px dashed #d3cce3;border-radius:10px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center}.arp{width:54px;height:44px;border-radius:8px;display:grid;place-items:center;font-size:22px;cursor:pointer}.arp.on{outline:3px solid var(--blue);outline-offset:2px}
 body:not(.mob) .ptabs{scrollbar-width:thin;gap:0}body:not(.mob) .ptabs .ptab{padding-inline:9px;font-size:13.5px}.ptab svg{vertical-align:middle}
 .ais{color-scheme:dark}.ai-l .ai-box{width:100%}.apf span,.lnk{unicode-bidi:plaintext}
 /* ===== מובייל ===== */
@@ -387,7 +389,7 @@ body:not(.mob) .ptabs{scrollbar-width:thin;gap:0}body:not(.mob) .ptabs .ptab{pad
 .mob .mhide{display:none!important}
 .mob .subbar{padding:0 8px!important;height:46px!important;overflow-x:auto;scrollbar-width:none;flex:none}.mob .subbar::-webkit-scrollbar{display:none}.mob .subbar>b{display:none}.mob .subbar .btn:not(.pri){display:none}.mob .subbar .ptab{font-size:13px;padding:0 8px;flex:none}
 .mob .sim-banner{font-size:10.5px;height:22px}.mob .app{height:calc(100% - 22px)}.mob .wf{top:22px}
-.mob .hamb{display:grid;place-items:center;border:0;background:none;width:34px;height:34px;color:#344054;flex:none;margin-inline-start:-4px}
+.mob .hamb{display:grid;place-items:center;border:0;background:none;width:34px;height:34px;color:#3f3758;flex:none;margin-inline-start:-4px}
 .mob .side{position:fixed;top:0;bottom:0;left:0;z-index:120;width:264px;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 30px rgba(0,0,0,.2)}
 .mob.navopen .side{transform:none}
 .mob.navopen .nav-bg{display:block;position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:110}
@@ -419,7 +421,7 @@ body:not(.mob) .ptabs{scrollbar-width:thin;gap:0}body:not(.mob) .ptabs .ptab{pad
 .mob .conv .chat{display:none;border-radius:0}
 .mob .conv.mchat .clist{display:none}
 .mob .conv.mchat .chat{display:flex}
-.mob .mback{display:grid;cursor:pointer;color:#344054;margin-inline-start:-4px}
+.mob .mback{display:grid;cursor:pointer;color:#3f3758;margin-inline-start:-4px}
 .mob .chat-h{padding:8px 10px;gap:8px}
 .mob .chat-h .acts{gap:12px}
 .mob .chat-h .ph{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -482,27 +484,27 @@ body:not(.mob) .ptabs{scrollbar-width:thin;gap:0}body:not(.mob) .ptabs .ptab{pad
 .mob .hs-tip{max-width:calc(100vw - 20px)}
 .mob .toast{bottom:auto;top:34px;max-width:92vw}
 .wl button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.wl button:hover{border-color:var(--blue);box-shadow:0 0 0 3px #d1e0ff}
-.wl .e{font-size:28px}.wl small{color:#667085;font-size:11.5px;line-height:1.4}
+.wl button:hover{border-color:var(--blue);box-shadow:0 0 0 3px #dfd9ee}
+.wl .e{font-size:28px}.wl small{color:#6f6786;font-size:11.5px;line-height:1.4}
 .dialer{position:fixed;top:78px;right:20px;width:290px;max-height:calc(100% - 90px);overflow:auto;background:#fff;border-radius:14px;box-shadow:0 18px 44px rgba(16,24,40,.28);z-index:95;border:1px solid var(--line);padding:0 16px 14px;animation:up2 .2s}
-.d-h{display:flex;align-items:center;padding:12px 0 8px;gap:6px}.d-h b{display:flex;gap:6px;align-items:center}.d-h button{border:0;background:none;color:#667085}
+.d-h{display:flex;align-items:center;padding:12px 0 8px;gap:6px}.d-h b{display:flex;gap:6px;align-items:center}.d-h button{border:0;background:none;color:#6f6786}
 .d-num{display:flex;align-items:center;border-bottom:1.5px solid var(--line)}
 .d-num input{flex:1;border:0;outline:none;font-size:24px;text-align:center;padding:8px 0;direction:ltr;letter-spacing:1px}
-.d-num button{border:0;background:none;font-size:18px;color:#667085}
+.d-num button{border:0;background:none;font-size:18px;color:#6f6786}
 .d-name{text-align:center;color:var(--blue);font-size:13px;min-height:20px;margin:4px 0}
 .dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px;direction:ltr}
-.dpad button{border:0;background:#f2f4f7;border-radius:12px;height:48px;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.dpad button:hover{background:#e4e7ec}.dpad small{font-size:9px;color:#98a2b3;letter-spacing:1px;margin-top:2px}
-.d-from{font-size:12px;color:#667085;text-align:center;margin-bottom:10px}
+.dpad button{border:0;background:#f1eef8;border-radius:12px;height:48px;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dpad button:hover{background:#e6e1f0}.dpad small{font-size:9px;color:#98a2b3;letter-spacing:1px;margin-top:2px}
+.d-from{font-size:12px;color:#6f6786;text-align:center;margin-bottom:10px}
 .d-call{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:0;background:#12b76a;color:#fff;margin:0 auto;box-shadow:0 6px 16px rgba(18,183,106,.4)}
 .d-call:hover{background:#079455}.d-call.end{background:#f04438;box-shadow:0 6px 16px rgba(240,68,56,.4);transform:rotate(135deg)}
 .d-recent{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
-.d-recent a{display:flex;align-items:center;gap:8px;padding:6px 4px;border-radius:6px;font-size:13px}.d-recent a:hover{background:#f9fafb}.d-recent a span{margin-inline-start:auto;color:#667085;font-size:12px;direction:ltr}
+.d-recent a{display:flex;align-items:center;gap:8px;padding:6px 4px;border-radius:6px;font-size:13px}.d-recent a:hover{background:#f8f6fc}.d-recent a span{margin-inline-start:auto;color:#6f6786;font-size:12px;direction:ltr}
 .d-time{font-size:22px;font-weight:600;margin:10px 0 4px;font-variant-numeric:tabular-nums}
 .ring{color:#12b76a;animation:hl 1s infinite;letter-spacing:4px}
 .d-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 14px}
-.d-acts button{border:0;background:#f2f4f7;border-radius:10px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px;color:#344054}
-.d-acts button.on{background:#155eef;color:#fff}.d-acts small{font-size:11px}
+.d-acts button{border:0;background:#f1eef8;border-radius:10px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:4px;color:#3f3758}
+.d-acts button.on{background:#62528f;color:#fff}.d-acts small{font-size:11px}
 .drawer{position:fixed;top:26px;bottom:0;right:0;width:440px;background:#fff;z-index:70;box-shadow:-10px 0 30px rgba(0,0,0,.15);display:flex;flex-direction:column;animation:sl .2s}
 @keyframes sl{from{transform:translateX(40px);opacity:0}}
 /* מובייל למסכים הנוספים */
@@ -530,16 +532,100 @@ body:not(.mob) .ptabs{scrollbar-width:thin;gap:0}body:not(.mob) .ptabs .ptab{pad
 @keyframes tPulse{50%{box-shadow:0 0 0 9999px rgba(16,24,40,.62),0 0 0 5px #fdb022,0 0 30px 10px rgba(247,144,9,.7)}}
 .t-hand{position:absolute;font-size:26px;pointer-events:none;animation:tHand 1s infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}@keyframes tHand{50%{transform:translateY(7px)}}
 .t-card{position:absolute;width:340px;max-width:calc(100% - 24px);background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:14px 16px 12px;animation:tFade .25s;transition:left .3s,top .3s}
-.t-card h3{margin:6px 0 4px;font-size:18px}.t-card p{margin:0 0 10px;color:#344054;line-height:1.6;font-size:14.5px}
-.t-top{display:flex;align-items:center}.t-top button{border:0;background:none;color:#667085;display:grid;padding:2px}.t-ch{font-size:12px;color:#155eef;background:#eff4ff;border-radius:999px;padding:3px 9px;display:inline-flex;gap:4px;align-items:center}
-.t-bar{height:4px;background:#eaecf0;border-radius:4px;overflow:hidden;margin-bottom:10px}.t-bar i{display:block;height:100%;background:linear-gradient(90deg,#f79009,#155eef);transition:width .3s}
-.t-f{display:flex;align-items:center;gap:8px}.t-f a{color:#155eef;font-size:12.5px;margin-inline-end:4px}.t-f .btn:disabled{opacity:.4}
+.t-card h3{margin:6px 0 4px;font-size:18px}.t-card p{margin:0 0 10px;color:#3f3758;line-height:1.6;font-size:14.5px}
+.t-top{display:flex;align-items:center}.t-top button{border:0;background:none;color:#6f6786;display:grid;padding:2px}.t-ch{font-size:12px;color:#62528f;background:#f1eef8;border-radius:999px;padding:3px 9px;display:inline-flex;gap:4px;align-items:center}
+.t-bar{height:4px;background:#e6e1f0;border-radius:4px;overflow:hidden;margin-bottom:10px}.t-bar i{display:block;height:100%;background:linear-gradient(90deg,#f79009,#62528f);transition:width .3s}
+.t-f{display:flex;align-items:center;gap:8px}.t-f a{color:#62528f;font-size:12.5px;margin-inline-end:4px}.t-f .btn:disabled{opacity:.4}
 .t-ms{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.t-ms button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px;font-size:13px;text-align:start}.t-ms button:hover{border-color:var(--blue)}
 .t-ar{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg);margin:-7px}
 .t-card[data-pos=b] .t-ar{top:0}.t-card[data-pos=t] .t-ar{bottom:-14px}.t-card[data-pos=r] .t-ar{left:0}.t-card[data-pos=l] .t-ar{right:-14px}.t-card[data-pos=c] .t-ar{display:none}
 body.touring #guide,body.touring #hs,body.touring #mission,body.touring .dd.float{display:none!important}
 .g-tour{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:9px;padding:9px;margin-top:10px;background:linear-gradient(135deg,#f79009,#f04438);color:#fff;font-weight:600}
 .mob .t-card{width:auto;left:10px!important;right:10px}.mob .t-hand{display:none}
+/* ===== ערכת Flowmax: בסיס לכל המסכים (צבעים וגופן) ===== */
+:root{--blue:#62528f;--blue-d:#514378;--blue-l:#f1eef8;--purple:#62528f;--purple-l:#c3b8dc;--bg:#e9e6f2;--line:#d9d4e8;--txt:#2f2844;--mut:#6f6786;--fm-font:"Heebo","Inter var",Inter,"Segoe UI",Arial,sans-serif}
+body{font-family:var(--fm-font);accent-color:#62528f}
+#root{text-align:left}.tbl th,.g-ms button,.t-ms button{text-align:left}
+.sim-banner{background:#2a223d;direction:rtl}
+#main :where(p,h1,h2,h3,h4,label,th,td,div,span,a,button,b,small),#modal :where(p,h1,h2,h3,label,th,td,div,span,a,button,b,small),#overlay :where(p,h3,label,th,td,div,span,a,button,b,small),#guide :where(p,div,span,button,b),#mission :where(div,b),#tourL :where(p,h3,span),#hs :where(div){unicode-bidi:plaintext}
+.guide-pill{background:linear-gradient(135deg,#8470b6,#5a4a84);box-shadow:0 8px 20px rgba(42,34,61,.35)}.mission-h{background:linear-gradient(135deg,#8470b6,#443a5e)}
+.hs{background:#62528f}.hs.seen{background:#b1a2d2}
+#side .nav span{unicode-bidi:plaintext}#main td:has(.av){unicode-bidi:normal}.day-sep:after{border-color:#cfc5e5}
+.stage .nbox svg{position:static}
+#root ::-webkit-scrollbar{width:9px;height:9px}#root ::-webkit-scrollbar-thumb{background:#b9abd9;border-radius:9px}#root ::-webkit-scrollbar-track{background:transparent}#root .ptabs::-webkit-scrollbar{height:4px}#root .nav::-webkit-scrollbar{display:none}
+#root .ptabs{scrollbar-color:#b9abd9 transparent}
+/* ===== ערכת Flowmax: עיצוב מלא, מחשב בלבד ===== */
+body:not(.mob) .app{background:radial-gradient(900px 600px at 95% 0%,#cdbfee 0%,transparent 60%),radial-gradient(800px 700px at 25% 100%,#bfb2e2 0%,transparent 60%),radial-gradient(600px 500px at 60% 45%,#e4daf6 0%,transparent 65%),#e6e1f1}
+body:not(.mob) .side{background:radial-gradient(420px 320px at 100% 0%,rgba(150,126,214,.45),transparent 70%),radial-gradient(360px 420px at 0% 100%,rgba(118,100,166,.35),transparent 70%),linear-gradient(200deg,#40355b,#261f38);border-right:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.14),6px 0 24px rgba(42,34,61,.28);z-index:2}
+body:not(.mob) .logo .t{color:#fff}
+body:not(.mob) .acct,body:not(.mob) .sbox .in,body:not(.mob) .sbox .bolt{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.18);color:#fff}
+body:not(.mob) .main .sbox .in{background:#fff;color:var(--mut);box-shadow:inset 0 1px 3px rgba(42,34,61,.1)}
+body:not(.mob) .acct small{color:#d6d0e6}
+body:not(.mob) .acct .av{background:rgba(255,255,255,.2);color:#fff}
+body:not(.mob) .sbox kbd{background:rgba(255,255,255,.14)}
+body:not(.mob) .nav a{color:#d6d0e6;font-weight:600}
+body:not(.mob) .nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+body:not(.mob) .nav a.on{background:linear-gradient(180deg,#8d79c0,#65548f);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(0,0,0,.2),0 6px 14px rgba(0,0,0,.3)}
+body:not(.mob) .nav hr,body:not(.mob) .side-foot{border-color:rgba(255,255,255,.16)}
+body:not(.mob) .top{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-bottom-color:rgba(255,255,255,.8);box-shadow:0 6px 18px rgba(42,34,61,.1);position:relative;z-index:1}
+body:not(.mob) .top .ttl{font-weight:700}
+body:not(.mob) .ptab{font-weight:600}
+body:not(.mob) .top .ptab.on{border-bottom-width:4px}
+body:not(.mob) .main .subbar,body:not(.mob) .main .top+div[style*="14px 22px"]{background:rgba(255,255,255,.5)!important;border-color:rgba(255,255,255,.8)!important}
+body:not(.mob) .page[style*="background"]{background:transparent!important}
+body:not(.mob) .ci{background:#f1eef8!important;color:#62528f}
+body:not(.mob) .ci:nth-child(2){background:#62528f!important;color:#fff}
+body:not(.mob) #helpBtn{background:#2e90fa!important;color:#fff}
+body:not(.mob) .card,body:not(.mob) .kpi,body:not(.mob) .cal-side,body:not(.mob) .cal-grid{background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.95);border-radius:14px;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(98,82,143,.14),0 1px 2px rgba(42,34,61,.14),0 8px 16px rgba(42,34,61,.12)}
+body:not(.mob) .cal-side{border-radius:0}
+body:not(.mob) .kpi.sel{border-color:#62528f}
+body:not(.mob) .btn,body:not(.mob) .grp{background:linear-gradient(180deg,#fff,#f1edf9);border-color:#d3cae8;box-shadow:inset 0 1px 0 #fff,0 2px 0 #d3cae8,0 4px 8px rgba(42,34,61,.08);font-weight:600}
+body:not(.mob) .btn:hover{background:linear-gradient(180deg,#fff,#e9e2f6)}
+body:not(.mob) .btn.pri{background:linear-gradient(180deg,#8470b6,#5a4a84);border-color:transparent;color:#fff;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #372f4e,0 6px 12px rgba(42,34,61,.25)}
+body:not(.mob) .btn.pri:hover{background:linear-gradient(180deg,#917dc3,#65548f)}
+body:not(.mob) .btn.pri:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #372f4e}
+body:not(.mob) .btn.ai{color:#62528f;border-color:#b1a2d2}
+body:not(.mob) .tbl{background:transparent}
+body:not(.mob) .tbl th{background:#443959;background:linear-gradient(180deg,#54467a,#372d50);color:#fff;font-weight:700;border-color:#554680}
+body:not(.mob) .tbl td{border-color:#e6e1f0}
+body:not(.mob) .tbl tr:hover td{background:#f8f6fc}
+body:not(.mob) .modal{border-radius:14px}
+body:not(.mob) .dgrid .card,body:not(.mob) .dgrid2 .card{overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+body:not(.mob) .dgrid .card:hover,body:not(.mob) .dgrid2 .card:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(42,34,61,.16),0 10px 18px rgba(42,34,61,.18)}
+body:not(.mob) .dgrid .card-h,body:not(.mob) .dgrid2 .card-h{direction:rtl;text-align:right;border-bottom:0;padding-bottom:4px}
+body:not(.mob) .dgrid .card-h h3,body:not(.mob) .dgrid2 .card-h h3{font-size:18px;font-weight:800}
+body:not(.mob) .dgrid .big{font-size:22px;font-weight:700}
+body:not(.mob) .dgrid .card:first-child{background:radial-gradient(260px 160px at 100% 0%,rgba(190,168,245,.55),transparent 70%),linear-gradient(200deg,#6a589b,#2f2644);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.25),0 8px 16px rgba(42,34,61,.3)}
+body:not(.mob) .dgrid .card:first-child .mut,body:not(.mob) .dgrid .card:first-child .big,body:not(.mob) .dgrid .card:first-child small,body:not(.mob) .dgrid .card:first-child .ico{color:#fff}
+body:not(.mob) .dgrid .card:first-child .sel{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+body:not(.mob) .dgrid .card:first-child option{color:#2f2844}
+body:not(.mob) .dgrid .card:first-child .card-b circle{stroke:#fff}
+body:not(.mob) .dgrid .card:first-child .card-b circle:first-child{stroke:rgba(255,255,255,.2)}
+body:not(.mob) .dgrid .card:first-child .card-b text{fill:#fff;font-weight:700}
+body:not(.mob) .dgrid2 .fun-row .bar{background:#b1a2d2;color:#2f2844;font-weight:600}
+body:not(.mob) .dgrid2 .fun-row:nth-of-type(2) .bar{background:#cfc5e5}
+body:not(.mob) .dgrid2 .fun-row:nth-of-type(3) .bar{background:#a797cb}
+body:not(.mob) .dgrid2 .fun-row:nth-of-type(4) .bar{background:#e0d9ef}
+body:not(.mob) .dgrid2 .fun-row:nth-of-type(5) .bar{background:#bcaeda}
+body:not(.mob) .dgrid2 .fun-row:nth-of-type(6) .bar{background:#ebe6f5}
+body:not(.mob) .conv{background:transparent}
+body:not(.mob) .clist,body:not(.mob) .chat{background:linear-gradient(165deg,rgba(255,255,255,.9),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.95);border-radius:14px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(42,34,61,.12),0 10px 22px rgba(42,34,61,.12)}
+body:not(.mob) .msgs{background:transparent}
+body:not(.mob) .citems{padding:8px}
+body:not(.mob) .citem{background:linear-gradient(180deg,#fff,#faf8fe);border:1px solid #e6dff3;border-radius:10px;margin-bottom:6px;box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(42,34,61,.06)}
+body:not(.mob) .citem:hover{background:linear-gradient(180deg,#fbf9ff,#f0ebfa)}
+body:not(.mob) .citem.on{background:linear-gradient(180deg,#efe9fb,#ded3f2);border-color:#a894d6;box-shadow:inset 4px 0 0 #62528f,inset 0 1px 0 #fff,0 4px 10px rgba(42,34,61,.14)}
+body:not(.mob) .ctab.on{color:#62528f;border-color:#62528f}
+body:not(.mob) .rail button{border-radius:10px}
+body:not(.mob) .rail button.on,body:not(.mob) .rail button.out{background:linear-gradient(180deg,#fff,#efe9fa);border:1px solid #a894d6;color:#62528f;box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(42,34,61,.16)}
+body:not(.mob) .msg .bub{background:linear-gradient(180deg,#fff,#efe9fa);border:1px solid #ddd3f0;border-radius:4px 14px 14px 14px;box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(42,34,61,.1)}
+body:not(.mob) .msg.out .bub{background:linear-gradient(180deg,#8470b6,#5f4f8b);border-color:transparent;color:#fff;border-radius:14px 4px 14px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 4px 10px rgba(42,34,61,.22)}
+body:not(.mob) .msg.note .bub{background:#fef7c3;border:1px dashed #eaaa08;color:#2f2844}
+body:not(.mob) .composer{margin:10px 12px 12px;background:#fff;border:1.5px solid #cbbfe6;border-radius:12px;box-shadow:inset 0 1px 2px rgba(42,34,61,.08),0 4px 12px rgba(42,34,61,.12)}
+body:not(.mob) .col-h{background-image:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.18))!important;border:1px solid rgba(255,255,255,.95);border-radius:12px;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(42,34,61,.1),0 5px 12px rgba(42,34,61,.12)}
+body:not(.mob) .ocard{background:linear-gradient(170deg,#fff,rgba(255,255,255,.8));border:1px solid rgba(255,255,255,.95);border-radius:12px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(42,34,61,.12),0 6px 14px rgba(42,34,61,.12)}
+body:not(.mob) .ocard:hover{box-shadow:inset 0 1px 0 #fff,inset 4px 0 0 #62528f,0 10px 20px rgba(42,34,61,.2)}
+@media(prefers-reduced-motion:reduce){body:not(.mob) .dgrid .card:hover,body:not(.mob) .dgrid2 .card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -726,22 +812,22 @@ const emailTemplates=[
 const funnels=[['משפך AI','26/04/2026 08:50',1],['משפך AI (1)','26/04/2026 08:51',1],['משפך AI (2)','03/06/2026 12:41',1],['לוח זמנים לקליטת לקוחות','13/08/2026 19:15',2],['שיווק תוכנה','29/07/2026 10:59',6],['מכירות SaaS','06/12/2026 16:05',2]];
 
 const TRIG={
- 'טריגרים אחרונים':[['לקוח השיב','chat','#079455'],['לחיצה על קישור מעקב','cursor','#079455'],['תגית איש קשר','tag','#155eef'],['TikTok - תגובה לסרטון','smile','#101828'],['טופס AI Studio נשלח','note','#079455']],
- 'איש קשר':[['תזכורת יום הולדת','cake','#155eef'],['איש קשר עודכן','user','#155eef'],['איש קשר נוצר','userplus','#155eef'],['נוספה הערה','note','#155eef']],
- 'פגישות':[['סטטוס פגישה','cal','#155eef'],['לקוח קבע פגישה','cal','#155eef']],
- 'הזדמנויות':[['שלב בפייפליין השתנה','opps','#7c5cfc'],['הזדמנות נוצרה','opps','#7c5cfc']],
+ 'טריגרים אחרונים':[['לקוח השיב','chat','#079455'],['לחיצה על קישור מעקב','cursor','#079455'],['תגית איש קשר','tag','#62528f'],['TikTok - תגובה לסרטון','smile','#231d36'],['טופס AI Studio נשלח','note','#079455']],
+ 'איש קשר':[['תזכורת יום הולדת','cake','#62528f'],['איש קשר עודכן','user','#62528f'],['איש קשר נוצר','userplus','#62528f'],['נוספה הערה','note','#62528f']],
+ 'פגישות':[['סטטוס פגישה','cal','#62528f'],['לקוח קבע פגישה','cal','#62528f']],
+ 'הזדמנויות':[['שלב בפייפליין השתנה','opps','#62528f'],['הזדמנות נוצרה','opps','#62528f']],
  'תשלומים':[['חשבונית שולמה','pay','#079455']]};
 const ACTS={
- 'תקשורת':[['שליחת SMS','chat','#155eef'],['שליחת אימייל','mail','#079455'],['שליחת וואטסאפ','chat','#16a34a'],['התראה פנימית','bell','#f79009']],
- 'אנשי קשר':[['הוספת תגית','tag','#155eef'],['הסרת תגית','tag','#d92d20'],['שיוך לאיש צוות','usercheck','#155eef'],['יצירת הזדמנות','opps','#7c5cfc']],
- 'לוגיקה וזמן':[['המתן','clock','#6d28d9'],['תנאי אם/אחרת','split','#6d28d9'],['הסר מאוטומציה קיימת','xbox','#6d28d9']],
- 'מתקדם':[['Webhook','webhook','#101828']]};
+ 'תקשורת':[['שליחת SMS','chat','#62528f'],['שליחת אימייל','mail','#079455'],['שליחת וואטסאפ','chat','#16a34a'],['התראה פנימית','bell','#f79009']],
+ 'אנשי קשר':[['הוספת תגית','tag','#62528f'],['הסרת תגית','tag','#d92d20'],['שיוך לאיש צוות','usercheck','#62528f'],['יצירת הזדמנות','opps','#62528f']],
+ 'לוגיקה וזמן':[['המתן','clock','#443a5e'],['תנאי אם/אחרת','split','#443a5e'],['הסר מאוטומציה קיימת','xbox','#443a5e']],
+ 'מתקדם':[['Webhook','webhook','#231d36']]};
 const workflows=[
  {id:1,name:'פגישה מרכזית + אישור פגישה + תזכורות',pub:true,enrolled:214,upd:'09/12/2026',
-  trig:[['ליד קבע פגישה ביומן','cal','#155eef'],['סטטוס פגישה','cal','#155eef']],
-  acts:[['שיוך לאיש צוות','usercheck','#155eef','(מסלול ברירת מחדל)'],['הסר מאוטומציה קיימת','xbox','#6d28d9'],['המתן','clock','#6d28d9'],['אימייל אישור פגישה','mail','#079455'],['תזכורת SMS','chat','#155eef']]},
- {id:2,name:'ליד חדש מפייסבוק – מענה מיידי',pub:true,enrolled:932,upd:'28/11/2026',trig:[['טופס לידים בפייסבוק','note','#155eef']],acts:[['שליחת וואטסאפ','chat','#16a34a'],['יצירת הזדמנות','opps','#7c5cfc'],['המתן','clock','#6d28d9'],['שליחת SMS','chat','#155eef']]},
- {id:3,name:'עגלה נטושה',pub:false,enrolled:0,upd:'02/10/2026',trig:[['עגלה נטושה','pay','#079455']],acts:[['המתן','clock','#6d28d9'],['שליחת אימייל','mail','#079455']]},
+  trig:[['ליד קבע פגישה ביומן','cal','#62528f'],['סטטוס פגישה','cal','#62528f']],
+  acts:[['שיוך לאיש צוות','usercheck','#62528f','(מסלול ברירת מחדל)'],['הסר מאוטומציה קיימת','xbox','#443a5e'],['המתן','clock','#443a5e'],['אימייל אישור פגישה','mail','#079455'],['תזכורת SMS','chat','#62528f']]},
+ {id:2,name:'ליד חדש מפייסבוק – מענה מיידי',pub:true,enrolled:932,upd:'28/11/2026',trig:[['טופס לידים בפייסבוק','note','#62528f']],acts:[['שליחת וואטסאפ','chat','#16a34a'],['יצירת הזדמנות','opps','#62528f'],['המתן','clock','#443a5e'],['שליחת SMS','chat','#62528f']]},
+ {id:3,name:'עגלה נטושה',pub:false,enrolled:0,upd:'02/10/2026',trig:[['עגלה נטושה','pay','#079455']],acts:[['המתן','clock','#443a5e'],['שליחת אימייל','mail','#079455']]},
 ];
 
 /* ================= מצב ================= */
@@ -768,7 +854,7 @@ function topIcons(){return `<div class="top-r">
  <button class="ci" style="background:#3b7c6b" onclick="toast('אין עדכונים חדשים')">${ic('mega',17)}<span class="dot"></span></button>
  <button class="ci" style="background:#f97316" onclick="notifs(this)">${ic('bell',17)}</button>
  <button class="ci" id="helpBtn" style="background:#2e90fa" onclick="helpMenu(this)">${ic('help',17)}</button>
- <span class="av" style="width:34px;height:34px;background:#e4e7ec;color:#475467">אנ</span></div>`}
+ <span class="av" style="width:34px;height:34px;background:#e6e1f0;color:#524a69">אנ</span></div>`}
 function notifs(b){showDD(b,[{label:'פגישה חדשה נקבעה – דנה לוי',icon:'cal',fn:()=>go('calendars')},{label:'3 הודעות שלא נקראו',icon:'chat',fn:()=>go('conversations')},{label:'הזדמנות עברה לשלב "נסגר"',icon:'opps',fn:()=>go('opportunities')}])}
 function toggleNav(o){document.body.classList.toggle('navopen',!!o)}
 function head(title,tabs,key){return `<div class="top"><button class="hamb" onclick="toggleNav(1)" title="תפריט">${ic('list',22)}</button>${title?`<div class="ttl">${title}</div>`:''}${tabs?`<div class="ptabs">${tabs.map(([id,l,mn])=>`<a class="ptab ${S.sub[key]===id?'on':''}" onclick="${mn?`tabMenu(this,'${key}','${id}')`:`sub('${key}','${id}')`}">${l}${mn?ic('down',14):''}</a>`).join('')}</div>`:''}${topIcons()}</div>`}
@@ -778,7 +864,7 @@ function go(r){toggleNav(0);S.route=r;location.hash='#/'+r;render()}
 /* ================= לוח בקרה ================= */
 function donut(segs,size,w,center,centerSize=34){const r=(size-w)/2,C=2*Math.PI*r;let off=0;
  const arcs=segs.map(s=>{const len=Math.max(s.v*C,0.001);const a=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${s.c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"/>`;off+=len+(segs.length>1?4:0);return a}).join('');
- return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#e8edf7" stroke-width="${w}"/>${arcs}<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#7c5cfc" font-size="${centerSize}" font-weight="500">${center}</text></svg>`}
+ return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#e6e1f0" stroke-width="${w}"/>${arcs}<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#62528f" font-size="${centerSize}" font-weight="500">${center}</text></svg>`}
 function cardH(t,extra=''){return `<div class="card-h"><div><h3>${t}</h3><small>(שינוי סטטוס)</small></div><span class="ico">${extra}${ic('sliders',18)}</span></div>`}
 function vDashboard(){
  const cnt=id=>opps.filter(o=>o.stage===id).length;
@@ -793,7 +879,7 @@ function vDashboard(){
  <button class="btn" onclick="aiSummary()">סיכום לוח בקרה AI ${ic('spark',16)}</button><button class="btn" onclick="toast('מצב עריכה – גררו ווידג׳טים (דמה)')">${ic('edit',16)} עריכת לוח הבקרה</button><button class="btn icon">${ic('send',16)}</button><button class="btn icon">${ic('dots',16)}</button></div>
  <div class="dgrid">
   <div class="card">${cardH('יחס המרה')}<div class="card-b center"><select class="sel" style="display:block;margin-bottom:8px"><option>כל הפייפליינים</option></select>
-   ${donut([{v:won/opps.length,c:'#7c5cfc'}],160,14,conv+'%',28)}<div class="mut" style="margin-top:8px">הכנסות משוחררות</div><div class="big">${money(wonVal/1000,1).replace('.0','')}K</div></div></div>
+   ${donut([{v:won/opps.length,c:'#62528f'}],160,14,conv+'%',28)}<div class="mut" style="margin-top:8px">הכנסות משוחררות</div><div class="big">${money(wonVal/1000,1).replace('.0','')}K</div></div></div>
   <div class="card">${cardH('ערך הזדמנות')}<div class="card-b"><select class="sel" style="margin-bottom:14px"><option>כל הפייפליינים</option></select>
    <div class="hb"><div class="hb-grid">${'<i></i>'.repeat(6)}</div>
    ${(()=>{const openV=opps.filter(o=>o.stage!=='won').reduce((a,o)=>a+o.value,0),ax=Math.ceil(openV/1e5)*1e5||1e5;
@@ -801,15 +887,15 @@ function vDashboard(){
      `<div class="hb-ax">${[0,1,2,3,4,5].map(i=>`<span>₪${Math.round(ax*i/5/1000)}K</span>`).join('')}</div>`})()}</div>
    <div class="center mut" style="margin-top:14px">סך כל ההכנסות</div><div class="center big">${money(total/1000,2)}K</div></div></div>
   <div class="card">${cardH('סטטוס הזדמנות',`<span style="color:var(--blue);margin-inline-end:16px">${ic('spark',18)}</span>`)}<div class="card-b"><select class="sel"><option>כל הפייפליינים</option></select>
-   <div class="row" style="justify-content:space-around;margin-top:12px">${donut([{v:open/opps.length,c:'#7c5cfc'},{v:won/opps.length,c:'#b4a6fd'}],150,16,opps.length,26)}
-   <div class="legend"><div><i style="background:#7c5cfc"></i>פתוח - ${open}</div><div><i style="background:#b4a6fd"></i>נסגרו - ${won}</div><div><i style="background:#6d28d9"></i>אבוד - 0</div></div></div></div></div>
+   <div class="row" style="justify-content:space-around;margin-top:12px">${donut([{v:open/opps.length,c:'#62528f'},{v:won/opps.length,c:'#c3b8dc'}],150,16,opps.length,26)}
+   <div class="legend"><div><i style="background:#62528f"></i>פתוח - ${open}</div><div><i style="background:#c3b8dc"></i>נסגרו - ${won}</div><div><i style="background:#443a5e"></i>אבוד - 0</div></div></div></div></div>
  </div>
  <div class="dgrid2">
   <div class="card">${cardH('משפך')}<div class="card-b"><select class="sel" style="margin-bottom:10px"><option>פייפליין ראשי- לידים</option></select>
    ${STAGES.map((s,i)=>{const c=cnt(s.id);const prev=i?cnt(STAGES[i-1].id):c;return `<div class="fun-row"><div style="flex:1"><div class="bar" style="width:${Math.max(c/max*100,8)}%">${c} · ${s.name}</div></div><div class="pct">${prev?Math.round(c/prev*100):0}%</div></div>`}).join('')}</div></div>
   <div class="card">${cardH('התפלגות שלבים')}<div class="card-b"><select class="sel"><option>פייפליין ראשי- לידים</option></select>
-   <div class="row" style="justify-content:space-around;margin-top:10px">${donut(STAGES.map((s,i)=>({v:cnt(s.id)/opps.length,c:['#7c5cfc','#9e8cfd','#5b3fd6','#c3b8fe','#3e2a9c','#12b76a'][i]})),140,16,opps.length,24)}
-   <div class="legend">${STAGES.map((s,i)=>`<div><i style="background:${['#7c5cfc','#9e8cfd','#5b3fd6','#c3b8fe','#3e2a9c','#12b76a'][i]}"></i>${s.name} – ${cnt(s.id)}</div>`).join('')}</div></div></div></div>
+   <div class="row" style="justify-content:space-around;margin-top:10px">${donut(STAGES.map((s,i)=>({v:cnt(s.id)/opps.length,c:['#62528f','#9281bd','#443a5e','#c3b8dc','#7664a6','#12b76a'][i]})),140,16,opps.length,24)}
+   <div class="legend">${STAGES.map((s,i)=>`<div><i style="background:${['#62528f','#9281bd','#443a5e','#c3b8dc','#7664a6','#12b76a'][i]}"></i>${s.name} – ${cnt(s.id)}</div>`).join('')}</div></div></div></div>
  </div></div>`}
 function renderSoon(msg){render();toast(msg)}
 function aiSummary(){openModal(mHead('סיכום לוח בקרה AI','נוצר אוטומטית מתוך הנתונים')+`<div class="m-b" style="line-height:1.8">
@@ -818,7 +904,7 @@ function aiSummary(){openModal(mHead('סיכום לוח בקרה AI','נוצר �
  <p>⚠️ יש ${opps.filter(o=>o.stage==='ns').length} לידים שלא הגיעו לפגישה. כדאי לשלוח להם SMS לתיאום מחדש.</p></div><div class="m-f"><button class="btn pri" onclick="closeModal()">הבנתי</button></div>`,560)}
 
 /* ================= שיחות ================= */
-const CHI={sms:['chat','#155eef','SMS'],whatsapp:['chat','#16a34a','וואטסאפ'],instagram:['ig','#c11574','Instagram DM'],messenger:['messenger','#0866ff','Facebook Messenger'],tiktok:['tiktok','#101828','TikTok'],email:['mail','#079455','Email'],note:['eye','#ca8504','הערה פנימית']};
+const CHI={sms:['chat','#62528f','SMS'],whatsapp:['chat','#16a34a','וואטסאפ'],instagram:['ig','#c11574','Instagram DM'],messenger:['messenger','#0866ff','Facebook Messenger'],tiktok:['tiktok','#231d36','TikTok'],email:['mail','#079455','Email'],note:['eye','#ca8504','הערה פנימית']};
 function vConversations(){
  const tabs=[['board','לוח שיחות'],['manual','פעולות ידניות'],['snippets','קטעים'],['links','קישורי טריגר'],['analytics','אנליטיקה'],['settings','הגדרות']];
  if(S.sub.conv==='snippets') return head('לוח שיחות',tabs,'conv')+vSnippets();
@@ -831,7 +917,7 @@ function vConversations(){
  <div class="rail"><button class="on">${ic('chat',19)}</button><button>${ic('download',19)}</button><button>${ic('search',19)}</button><button>${ic('user',19)}</button><button class="out">${ic('users',19)}</button><button>${ic('webhook',19)}</button><button>${ic('inbox',19)}</button></div>
  <div class="clist"><div class="clist-h"><b>תיבת דואר צוותית</b><span class="sp"></span><span class="mut" style="display:flex;gap:12px">${ic('filter',18)}${ic('sort',18)}</span></div>
   <div class="ctabs">${[['unread','לא נקראו','inbox',unreadTotal],['all','הכול','inbox'],['recent','אחרונים','clock'],['star','מסומנים בכוכב','star']].map(([id,l,icn,b])=>`<div class="ctab ${f===id?'on':''}" onclick="S.cFilter='${id}';render()">${b?`<span class="bdg">${b}</span>`:''}${ic(icn,18)}<span>${l}</span></div>`).join('')}</div>
-  <label class="row" style="padding:10px 16px;color:#344054"><input type="checkbox"> בחר הכול</label>
+  <label class="row" style="padding:10px 16px;color:#3f3758"><input type="checkbox"> בחר הכול</label>
   <div class="citems">${list.length?list.map(x=>{const ch=CHI[x.ch];const last=x.msgs[x.msgs.length-1]||{t:'שיחה חדשה'};return `<div class="citem ${x.i===S.active?'on':''}" onclick="openConv(${x.i})"><input type="checkbox" onclick="event.stopPropagation()" style="margin-top:8px">
    <div style="position:relative">${avatar(x.name,30)}<span style="position:absolute;bottom:-4px;right:-5px;background:#fff;border-radius:50%;color:${ch[1]};display:grid">${ic(ch[0],13,2.2)}</span></div>
    <div style="min-width:0"><div class="nm">${esc(x.name)}</div><div class="pv">${esc(last.t)}</div></div>
@@ -843,9 +929,9 @@ function vConversations(){
   <div class="composer"><button class="chbtn" onclick="chMenu(this)" style="color:${CHI[S.channel][1]}">${ic(CHI[S.channel][0],17)}${ic('down',14)}</button>
    <input id="msgIn" placeholder="${S.channel==='note'?'כתבו הערה פנימית (הלקוח לא יראה)':'הקלד הודעה ('+CHI[S.channel][2]+')'}" onkeydown="if(event.key==='Enter')sendMsg()">
    <button class="btn icon" title="קטעים" onclick="snipMenu(this)">${ic('note',17)}</button><button class="btn pri" onclick="sendMsg()">${ic('send',16)}</button></div></div>
- <div class="rail"><button>${ic('user',19)}</button><button>${ic('webhook',19)}</button><button>${ic('opps',19)}</button><button>${ic('task',19)}</button><button>${ic('edit',19)}</button><button onclick="go('calendars')">${ic('cal',19)}</button><button>${ic('note',19)}</button><button>${ic('pay',19)}</button><button style="color:#7c3aed">${ic('spark',19)}</button></div>
+ <div class="rail"><button>${ic('user',19)}</button><button>${ic('webhook',19)}</button><button>${ic('opps',19)}</button><button>${ic('task',19)}</button><button>${ic('edit',19)}</button><button onclick="go('calendars')">${ic('cal',19)}</button><button>${ic('note',19)}</button><button>${ic('pay',19)}</button><button style="color:#7664a6">${ic('spark',19)}</button></div>
  </div>`}
-function msgHtml(m,c){const ch=m.note?'הערה פנימית':m.ch?CHI[m.ch][2]:'';return `<div class="msg ${m.d} ${m.note?'note':''}">${m.d==='in'?avatar(c.name,32):`<span class="av" style="width:32px;height:32px;background:#f4ebff;color:#7c3aed">${ic(m.ai?'spark':'user',15)}</span>`}
+function msgHtml(m,c){const ch=m.note?'הערה פנימית':m.ch?CHI[m.ch][2]:'';return `<div class="msg ${m.d} ${m.note?'note':''}">${m.d==='in'?avatar(c.name,32):`<span class="av" style="width:32px;height:32px;background:#f4ebff;color:#7664a6">${ic(m.ai?'spark':'user',15)}</span>`}
  <div><div class="bub">${esc(m.t)}</div><div class="tm">${m.tm}${ch?' · '+ch:''}${m.ai?' · AI':''}</div></div></div>`}
 function openConv(i){S.mChat=1;S.active=i;convos[i].unread=0;S.typing=false;render();scrollMsgs()}
 function scrollMsgs(){const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
@@ -863,9 +949,9 @@ function vSnippets(){return `<div class="page"><div class="row" style="margin-bo
  <div class="card" style="overflow:hidden"><table class="tbl"><tr><th>שם</th><th>תוכן</th><th>ערוץ</th><th></th></tr>${snippets.map((s,i)=>`<tr><td><b>${esc(s.name)}</b></td><td class="mut">${esc(s.body.slice(0,70))}</td><td><span class="tag">SMS</span></td><td><span style="cursor:pointer;color:#98a2b3" onclick="snippets.splice(${i},1);render();toast('נמחק')">${ic('trash',16)}</span></td></tr>`).join('')}</table></div></div>`}
 function snippetModal(){openModal(mHead('צור קטע טקסט','צרו טקסטים לשימוש חוזר עם קיצורי דרך. שמרו את הניסוחים הקבועים שלכם וזרזו את העבודה.')+`<div class="m-b"><div class="row" style="align-items:flex-start;gap:26px">
  <div style="flex:1"><div class="field"><label>שם <span class="req">*</span></label><input class="inp" id="snN" autofocus placeholder="הזן שם לקטע"></div>
- <div class="field"><label>גוף הקטע <span class="req">*</span></label><div style="border:1px solid #d0d5dd;border-radius:8px"><div style="padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:12px">${ic('smile',18)}<span style="cursor:pointer" title="הוספת שדה" onclick="const t=$('#snB');t.value+='{{contact.first_name}}';snPrev()">${ic('tag',18)}</span></div>
+ <div class="field"><label>גוף הקטע <span class="req">*</span></label><div style="border:1px solid #d3cce3;border-radius:8px"><div style="padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:12px">${ic('smile',18)}<span style="cursor:pointer" title="הוספת שדה" onclick="const t=$('#snB');t.value+='{{contact.first_name}}';snPrev()">${ic('tag',18)}</span></div>
  <textarea class="inp" id="snB" style="border:0;box-shadow:none" placeholder="הקלד הודעה" oninput="snPrev()"></textarea><div class="row mut" style="font-size:12px;padding:6px 10px;border-top:1px solid var(--line)"><span id="snC">0 תווים | 0 מילים | 0 מקטעים</span><span class="sp"></span><span>עלות משוערת: $0</span></div></div></div>
- <button class="btn" style="color:var(--blue);border-color:#84adff">${ic('upload',16)} הוספת קובץ מצורף</button>
+ <button class="btn" style="color:var(--blue);border-color:#9281bd">${ic('upload',16)} הוספת קובץ מצורף</button>
  <div class="field" style="margin-top:14px"><label>בדיקת קטע</label><div class="row"><input class="inp" placeholder="מספר טלפון"><button class="btn" style="color:var(--blue)" onclick="toast('הודעת בדיקה נשלחה (דמה)')">${ic('send',15)} שלח</button></div></div></div>
  <div class="phone"><div class="sb"><b>9:41</b><span>🔋 75%</span></div><div id="snP"></div></div></div></div>
  <div class="m-f"><button class="btn" onclick="closeModal()">ביטול</button><button class="btn pri" onclick="saveSnippet()">שמור</button></div>`,960)}
@@ -886,16 +972,16 @@ function vCalendars(){
  <div class="row" style="margin-bottom:14px"><button class="btn" onclick="S.calMonth=new Date(2026,11,1);render()">היום</button>
  <div class="btn" style="gap:40px"><span style="cursor:pointer" onclick="S.calMonth=new Date(${y},${mo-1},1);render()">${ic('left',16)}</span><b style="font-weight:500">${m.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}</b><span style="cursor:pointer" onclick="S.calMonth=new Date(${y},${mo+1},1);render()">${ic('right',16)}</span></div>
  <button class="btn mhide">תצוגת חודש ${ic('down',15)}</button><span class="sp"></span>
- <button class="btn mhide" style="color:var(--blue);border-color:#84adff">${ic('filter',16)} נהל תצוגה</button><button class="btn icon mhide">${ic('dots',16)}</button><button class="btn pri" id="calNewBtn" onclick="bookModal()">${ic('plus',16)} חדש</button></div>
+ <button class="btn mhide" style="color:var(--blue);border-color:#9281bd">${ic('filter',16)} נהל תצוגה</button><button class="btn icon mhide">${ic('dots',16)}</button><button class="btn pri" id="calNewBtn" onclick="bookModal()">${ic('plus',16)} חדש</button></div>
  <div class="cal-grid" style="grid-template-rows:auto repeat(${rows/7},minmax(84px,auto))">${HEB_DAYS.map(d=>`<div class="dh">${d}</div>`).join('')}
  ${cells.slice(0,rows).map(d=>{const evs=events.filter(e=>same(e.date,d)&&(f==='all'||(f==='appt'&&e.type==='appt')||(f==='blk'&&e.type!=='appt')));
   return `<div class="cal-day ${d.getMonth()!==mo?'off':''} ${same(d,TODAY)?'today':''}" onclick="bookModal('${d.toISOString()}')"><div class="dn">${d.getDate()}</div>${evs.sort((a,b)=>(b.type==='appt')-(a.type==='appt')||events.indexOf(b)-events.indexOf(a)).slice(0,3).map(e=>`<div class="ev ${e.type}" data-ei="${events.indexOf(e)}" title="${esc(e.title)}" onclick="event.stopPropagation();evInfo(${events.indexOf(e)})">${e.time?e.time+' ':''}${esc(e.title)}</div>`).join('')}${evs.length>3?`<div class="mut" style="font-size:12px">+${evs.length-3} נוספים</div>`:''}</div>`}).join('')}</div></div>
  <div class="cal-side"><div class="row"><b style="font-size:16px">נהל תצוגה</b></div>
- <div style="background:#f5f8ff;border-radius:10px;padding:14px;margin:16px 0"><div style="margin-bottom:6px">תצוגה לפי סוג</div>
+ <div style="background:#f6f4fa;border-radius:10px;padding:14px;margin:16px 0"><div style="margin-bottom:6px">תצוגה לפי סוג</div>
  ${[['all','הכול'],['appt','פגישות'],['blk','משבצות זמן חסום']].map(([id,l])=>`<label class="radio"><input type="radio" name="cf" ${f===id?'checked':''} onchange="S.calFilter='${id}';render()"> ${l}</label>`).join('')}</div>
  <div class="row"><span>מסננים</span><span class="sp"></span><a style="color:var(--blue);font-size:13px" onclick="S.calFilter='all';render()">${ic('x',13)} נקה הכול</a></div>
  <div class="sbox" style="margin:10px 0"><div class="in" style="border:1px solid var(--line)">${ic('search',15)} חיפוש משתמשים, לוחות או קבוצות</div></div>
- <div class="acc">${ic('down',15)} <span class="tag" style="background:#eff4ff;color:var(--blue)">1</span> משתמשים</div><div class="acc">${ic('down',15)} לוחות שנה</div><div class="acc">${ic('down',15)} קבוצות</div></div></div>`)}
+ <div class="acc">${ic('down',15)} <span class="tag" style="background:#f1eef8;color:var(--blue)">1</span> משתמשים</div><div class="acc">${ic('down',15)} לוחות שנה</div><div class="acc">${ic('down',15)} קבוצות</div></div></div>`)}
 function apptList(){const ap=events.filter(e=>e.type==='appt');return `<div class="page"><div class="card" style="overflow:hidden"><table class="tbl"><tr><th>כותרת</th><th>תאריך</th><th>שעה</th><th>לוח שנה</th><th>סטטוס</th></tr>${ap.map(e=>`<tr><td>${esc(e.title)}</td><td>${e.date.toLocaleDateString('he-IL')}</td><td>${e.time||''}</td><td>שיחת ייעוץ</td><td><span class="status">${ic('check',13)} אושר</span></td></tr>`).join('')}</table></div></div>`}
 function evInfo(i){const e=events[i];openModal(mHead(esc(e.title),e.date.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})+(e.time?' · '+e.time:''))+`<div class="m-b">${e.type==='appt'?'פגישה מאושרת עם איש קשר. אפשר לשלוח תזכורת או לבטל.':'משבצת זמן חסומה ביומן.'}</div><div class="m-f"><button class="btn" onclick="events.splice(${i},1);closeModal();render();toast('נמחק מהיומן')">${ic('trash',15)} מחיקה</button>${e.type==='appt'?`<button class="btn pri" id="remBtn" onclick="sendReminder()">שליחת תזכורת</button>`:''}</div>`,460)}
 function bookModal(iso){const d=iso?new Date(iso):TODAY;const ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -903,11 +989,11 @@ function bookModal(iso){const d=iso?new Date(iso):TODAY;const ds=`${d.getFullYea
  <div class="m-b"><div class="row" style="align-items:flex-start;gap:24px"><div style="flex:1.1">
  <div class="field"><label>יומן</label><select class="inp" id="bkCal"><option>שיחת ייעוץ - לקוח ביקש לתאם שיחה</option><option>דמו מוצר</option><option>פגישת היכרות</option></select></div>
  <div class="field"><label>כותרת הפגישה</label><input class="inp" id="bkT" placeholder="{{contact.name}} ביקש שיחה חוזרת"></div>
- <div class="field"><label>איש צוות</label><select class="inp"><option>רפעת חג'אג'</option><option>אור ארגמן</option><option>דנה מנהלת</option></select></div>
- <div style="background:#f9fafb;border-radius:10px;padding:14px"><div class="field"><label>אזור זמן להצגת משבצות</label><select class="inp"><option>GMT+02:00 ירושלים</option></select></div>
+ <div class="field"><label>איש צוות</label><select class="inp"><option>נועה ברק</option><option>אור ארגמן</option><option>דנה מנהלת</option></select></div>
+ <div style="background:#f8f6fc;border-radius:10px;padding:14px"><div class="field"><label>אזור זמן להצגת משבצות</label><select class="inp"><option>GMT+02:00 ירושלים</option></select></div>
  <div class="seg" style="margin-bottom:12px"><a class="on">ברירת מחדל</a><a>מותאם אישית</a></div>
  <div class="row"><div class="field" style="flex:1"><label>תאריך</label><input type="date" class="inp" id="bkD" value="${ds}"></div><div class="field" style="flex:1"><label>משבצת זמן</label><select class="inp" id="bkS">${['09:00','09:30','10:30','12:00','13:00','15:30','16:30','18:00'].map(t=>`<option>${t}</option>`).join('')}</select></div></div></div></div>
- <div style="flex:1"><div style="background:#f9fafb;border-radius:10px;padding:14px"><div class="field" style="margin:0"><label>${ic('user',14)} בחר איש קשר <span class="req">*</span></label><select class="inp" id="bkC"><option value="">חיפוש לפי שם, אימייל או טלפון</option>${contacts.slice(0,30).map(c=>`<option value="${c.id}">${esc(c.name)} · ${c.phone}</option>`).join('')}</select></div></div>
+ <div style="flex:1"><div style="background:#f8f6fc;border-radius:10px;padding:14px"><div class="field" style="margin:0"><label>${ic('user',14)} בחר איש קשר <span class="req">*</span></label><select class="inp" id="bkC"><option value="">חיפוש לפי שם, אימייל או טלפון</option>${contacts.slice(0,30).map(c=>`<option value="${c.id}">${esc(c.name)} · ${c.phone}</option>`).join('')}</select></div></div>
  <p style="font-weight:500;margin-top:22px">אובייקטים מקושרים</p><p class="mut" style="font-size:13px">הערות פנימיות</p><button class="btn">${ic('plus',15)} הוספת הערה פנימית</button></div></div></div>
  <div class="m-f"><span class="row" style="margin-inline-end:auto">סטטוס: <select class="inp" style="width:150px"><option>✓ אושר</option><option>ממתין</option></select></span><button class="btn" onclick="closeModal()">ביטול</button><button class="btn pri" id="bkSave" onclick="saveAppt()">קביעת פגישה</button></div>`,1040)}
 function bkTab(n){$('#bt1').classList.toggle('on',n===1);$('#bt2').classList.toggle('on',n===2);S.bkBlock=n===2}
@@ -942,7 +1028,7 @@ function saveContact(){const f=$('#acF').value.trim();if(!f){toast('נא להז�
 function contactDrawer(id){const c=contacts.find(x=>x.id===id);$('#overlay').innerHTML=`<div class="mbg" style="background:rgba(16,24,40,.25)" onmousedown="if(event.target===this)$('#overlay').innerHTML=''"><div class="drawer">
  <div class="m-h"><div class="row">${avatar(c.name,44)}<div><h2>${esc(c.name)}</h2><p>${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')||'ללא תגיות'}</p></div></div><button class="x" onclick="$('#overlay').innerHTML=''">${ic('x',20)}</button></div>
  <div class="m-b"><div class="row" style="margin-bottom:18px"><button class="btn" id="msgBtn" onclick="msgContact(${c.id})">${ic('chat',15)} הודעה</button><button class="btn" onclick="$('#overlay').innerHTML='';bookModal()">${ic('cal',15)} פגישה</button><button class="btn" onclick="$('#overlay').innerHTML='';dialer('${c.phone}','${esc(c.name)}')">${ic('phone',15)} שיחה</button></div>
- ${[['טלפון',c.phone],['אימייל',c.email||'—'],['שם עסק',c.biz||'—'],['נוצר',fmtDate(c.created)],['פעילות אחרונה',c.last]].map(([k,v])=>`<div class="field"><label>${k}</label><div class="inp" style="background:#f9fafb">${esc(v)}</div></div>`).join('')}</div>
+ ${[['טלפון',c.phone],['אימייל',c.email||'—'],['שם עסק',c.biz||'—'],['נוצר',fmtDate(c.created)],['פעילות אחרונה',c.last]].map(([k,v])=>`<div class="field"><label>${k}</label><div class="inp" style="background:#f8f6fc">${esc(v)}</div></div>`).join('')}</div>
  <div class="m-f"><button class="btn" style="color:var(--red)" onclick="contacts.splice(contacts.indexOf(contacts.find(x=>x.id===${c.id})),1);$('#overlay').innerHTML='';render();toast('איש הקשר נמחק')">${ic('trash',15)} מחיקה</button></div></div></div>`}
 function msgContact(id){const c=contacts.find(x=>x.id===id);let i=convos.findIndex(x=>x.name===c.name);if(i<0){convos.unshift({name:c.name,ch:'sms',unread:0,date:'11 בדצמ׳',star:false,msgs:[]});i=0}$('#overlay').innerHTML='';S.active=i;S.mChat=1;S.cFilter='all';S.sub.conv='board';go('conversations');setTimeout(()=>$('#msgIn')?.focus(),50)}
 
@@ -954,18 +1040,18 @@ function vOpps(){
  const q=(S.oQ||'').toLowerCase();const vis=opps.filter(o=>!q||o.title.toLowerCase().includes(q));
  return head('הזדמנויות',tabs,'opps')+`<div class="page" style="overflow:hidden;display:flex;flex-direction:column">
  <div class="row" style="margin-bottom:14px"><select class="sel" style="min-width:280px"><option>פייפליין ליד ראשי- מוכן בשביל</option></select><span class="chip">${vis.length} הזדמנויות</span><span class="sp"></span>
- <div class="grp"><button style="${S.oppView==='board'?'color:var(--blue);background:#eff4ff':''}" onclick="S.oppView='board';render()">${ic('grid',17)}</button><button style="${S.oppView==='list'?'color:var(--blue);background:#eff4ff':''}" onclick="S.oppView='list';render()">${ic('list',17)}</button></div>
+ <div class="grp"><button style="${S.oppView==='board'?'color:var(--blue);background:#f1eef8':''}" onclick="S.oppView='board';render()">${ic('grid',17)}</button><button style="${S.oppView==='list'?'color:var(--blue);background:#f1eef8':''}" onclick="S.oppView='list';render()">${ic('list',17)}</button></div>
  <button class="btn" onclick="toast('ייבוא – דמה')">${ic('download',16)} ייבוא</button><button class="btn pri" id="addOppBtn" onclick="addOpp()">${ic('plus',16)} הוסף הזדמנות</button></div>
- <div class="row" style="margin-bottom:14px"><button class="btn" style="border-radius:999px;color:var(--blue);border-color:#84adff">${ic('filter',15)} מסננים מתקדמים (1)</button><button class="btn" style="border-radius:999px;color:var(--blue);border-color:#84adff">${ic('updown',15)} מיון (1)</button><span class="sp"></span>
+ <div class="row" style="margin-bottom:14px"><button class="btn" style="border-radius:999px;color:var(--blue);border-color:#9281bd">${ic('filter',15)} מסננים מתקדמים (1)</button><button class="btn" style="border-radius:999px;color:var(--blue);border-color:#9281bd">${ic('updown',15)} מיון (1)</button><span class="sp"></span>
  <div class="sbox" style="margin:0;width:300px"><div class="in" style="border:1px solid var(--line);background:#fff">${ic('search',15)}<input id="oq" value="${esc(S.oQ||'')}" oninput="S.oQ=this.value;render();const e=$('#oq');e.focus();e.setSelectionRange(e.value.length,e.value.length)" placeholder="חפש הזדמנויות" style="border:0;outline:none;flex:1;background:none"></div></div></div>
  ${S.oppView==='list'?`<div class="card" style="overflow:auto"><table class="tbl"><tr><th>שם</th><th>שלב</th><th>מקור</th><th>ערך</th><th>בעלים</th></tr>${vis.map(o=>`<tr><td><b>${esc(o.title)}</b></td><td><span class="tag" style="background:${STAGES.find(s=>s.id===o.stage).bg}">${STAGES.find(s=>s.id===o.stage).name}</span></td><td>${o.src}</td><td>${money(o.value)}</td><td>${avatar(o.owner,26)}</td></tr>`).join('')}</table></div>`:
- `<div class="kan">${STAGES.map(s=>{const L=vis.filter(o=>o.stage===s.id);return `<div class="col"><div class="col-h" style="background:${s.bg}"><b>${s.name}</b><small>${L.length} הזדמנויות &nbsp; <b style="display:inline;color:#101828">${money(L.reduce((a,o)=>a+o.value,0))}</b></small></div>
+ `<div class="kan">${STAGES.map(s=>{const L=vis.filter(o=>o.stage===s.id);return `<div class="col"><div class="col-h" style="background:${s.bg}"><b>${s.name}</b><small>${L.length} הזדמנויות &nbsp; <b style="display:inline;color:#231d36">${money(L.reduce((a,o)=>a+o.value,0))}</b></small></div>
  <div class="col-b" data-stage="${s.id}" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="dropOpp(event,'${s.id}')">${L.map(o=>`<div class="ocard" draggable="true" ondragstart="event.dataTransfer.setData('text',${o.id});this.classList.add('drag')" ondragend="this.classList.remove('drag')" onclick="oppInfo(${o.id})">
  <div class="t"><span>${esc(o.title)}</span>${avatar(o.owner,26)}</div><div class="kv"><span>מקור:</span><span>${o.src}</span></div><div class="kv"><span>ערך:</span><span>${money(o.value)}</span></div>
  <div class="ics"><i>${ic('phone',16)}</i><i>${ic('chat',16)}${o.c[0]?`<sup>${o.c[0]}</sup>`:''}</i><i>${ic('tag',16)}<sup>${o.c[1]+1}</sup></i><i>${ic('note',16)}${o.c[2]?`<sup>${o.c[2]}</sup>`:''}</i><i>${ic('task',16)}</i><i>${ic('cal',16)}</i></div></div>`).join('')||'<div class="mut center" style="padding:30px 0;font-size:13px">גררו לכאן הזדמנות</div>'}</div></div>`}).join('')}</div>`}</div>`}
 function dropOpp(e,st){e.preventDefault();const id=+e.dataTransfer.getData('text');const o=opps.find(x=>x.id===id);if(o&&o.stage!==st){o.stage=st;render();toast('הועבר לשלב: '+STAGES.find(s=>s.id===st).name)}else render()}
 function oppInfo(id){const o=opps.find(x=>x.id===id);openModal(mHead(esc(o.title),'הזדמנות')+`<div class="m-b"><div class="field"><label>שלב</label><select class="inp" id="opS">${STAGES.map(s=>`<option value="${s.id}" ${s.id===o.stage?'selected':''}>${s.name}</option>`).join('')}</select></div>
- <div class="field"><label>ערך (₪)</label><input class="inp" type="number" id="opV" value="${o.value}"></div><div class="field"><label>מקור</label><div class="inp" style="background:#f9fafb">${o.src}</div></div></div>
+ <div class="field"><label>ערך (₪)</label><input class="inp" type="number" id="opV" value="${o.value}"></div><div class="field"><label>מקור</label><div class="inp" style="background:#f8f6fc">${o.src}</div></div></div>
  <div class="m-f"><button class="btn" style="color:var(--red);margin-inline-end:auto" onclick="opps.splice(opps.indexOf(opps.find(x=>x.id===${id})),1);closeModal();render();toast('נמחק')">${ic('trash',15)} מחיקה</button><button class="btn" onclick="closeModal()">ביטול</button><button class="btn pri" onclick="const o=opps.find(x=>x.id===${id});o.stage=$('#opS').value;o.value=+$('#opV').value||0;closeModal();render();toast('עודכן')">שמירה</button></div>`,480)}
 function addOpp(){openModal(mHead('הוספת הזדמנות')+`<div class="m-b"><div class="field"><label>איש קשר <span class="req">*</span></label><select class="inp" id="aoC">${contacts.slice(0,30).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
  <div class="field"><label>שם ההזדמנות</label><input class="inp" id="aoN" placeholder="למשל: פגישת ייעוץ"></div><div class="row"><div class="field" style="flex:1"><label>שלב</label><select class="inp" id="aoS">${STAGES.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div><div class="field" style="flex:1"><label>ערך (₪)</label><input class="inp" type="number" id="aoV" value="30000"></div></div>
@@ -981,9 +1067,9 @@ function vMarketing(){
 const NET={ig:['#e1306c','IG'],yt:['#ff0000','YT'],fb:['#1877f2','FB'],li:['#0a66c2','in']};
 function vSocial(){return `<div class="subbar" style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:52px;gap:4px"><b style="font-size:17px;margin-inline-end:14px">מתכנן חברתי</b>${['מתכנן','תוכן','תגובות','נתונים','תובנות','הגדרה'].map((t,i)=>`<a class="ptab ${i===0?'on':''}" style="height:100%">${t}</a>`).join('')}<span class="sp"></span><button class="btn icon">${ic('chat',16)}</button><button class="btn icon">${ic('gear',16)}</button><button class="btn">${ic('plus',15)} חשבונות</button><button class="btn pri" onclick="newPost()">${ic('plus',15)} פוסט חדש</button></div>
  <div class="page"><div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px"><button class="btn" style="border-radius:999px">${ic('filter',15)} תצוגה: הכול</button><button class="btn" style="border-radius:999px">${ic('filter',15)} מסננים</button><span class="sp"></span>
- <div class="btn">${ic('cal',15)} 11 / 07 / 2026 &nbsp;|&nbsp; ${ic('cal',15)} 11 / 01 / 2027</div><div class="grp"><button style="color:var(--blue);background:#eff4ff">${ic('list',17)}</button><button>${ic('cal',17)}</button></div></div>
+ <div class="btn">${ic('cal',15)} 11 / 07 / 2026 &nbsp;|&nbsp; ${ic('cal',15)} 11 / 01 / 2027</div><div class="grp"><button style="color:var(--blue);background:#f1eef8">${ic('list',17)}</button><button>${ic('cal',17)}</button></div></div>
  <div style="border:1px solid var(--line);border-radius:8px;overflow:auto"><table class="tbl"><tr><th><input type="checkbox"></th><th>כיתוב</th><th>מדיה</th><th>סטטוס</th><th>סוג</th><th>תאריך</th><th>רשת חברתית</th><th></th></tr>
- ${posts.map((p,i)=>`<tr><td><input type="checkbox"></td><td style="max-width:360px;overflow:hidden;text-overflow:ellipsis">${esc(p[0])}</td><td><span style="display:inline-block;width:36px;height:36px;border-radius:6px;background:linear-gradient(135deg,#d0d5dd,#98a2b3)"></span></td>
+ ${posts.map((p,i)=>`<tr><td><input type="checkbox"></td><td style="max-width:360px;overflow:hidden;text-overflow:ellipsis">${esc(p[0])}</td><td><span style="display:inline-block;width:36px;height:36px;border-radius:6px;background:linear-gradient(135deg,#d3cce3,#98a2b3)"></span></td>
  <td><span class="status ${p[5]==='מתוזמן'?'sch':''}">${ic(p[5]==='מתוזמן'?'clock':'play',13)} ${p[5]}</span></td><td><span class="tag">${p[1]==='composer'?'פוסט מהמערכת':'פוסט מקורי'}</span></td><td>${p[2]}<br><small class="mut">${p[3]}</small></td>
  <td><span class="av" style="background:${NET[p[4]][0]};color:#fff;width:26px;height:26px;font-size:10px">${NET[p[4]][1]}</span></td><td><span style="cursor:pointer" onclick="posts.splice(${i},1);render();toast('הפוסט נמחק')">${ic('trash',16)}</span></td></tr>`).join('')}</table></div></div></div>`}
 function newPost(){openModal(mHead('פוסט חדש','כתבו פוסט ותזמנו אותו לכמה רשתות בבת אחת')+`<div class="m-b"><div class="field"><label>רשתות</label><div class="row">${Object.entries(NET).map(([k,v])=>`<label class="row" style="border:1px solid var(--line);border-radius:8px;padding:6px 10px"><input type="checkbox" class="pN" value="${k}" ${k==='fb'?'checked':''}><span class="av" style="background:${v[0]};color:#fff;width:22px;height:22px;font-size:9px">${v[1]}</span></label>`).join('')}</div></div>
@@ -993,8 +1079,8 @@ function savePost(st){const t=$('#pT').value.trim();if(!t){toast('נא לכתו�
  const d=st==='מתוזמן'?new Date($('#pD').value):new Date();nets.forEach(n=>posts.unshift([t,'composer',d.toLocaleDateString('he-IL'),d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false}),n,st]));closeModal();render();toast(st==='מתוזמן'?'הפוסט תוזמן':'הפוסט פורסם')}
 function vEmail(){const k=S.sub.email;return `<div class="subbar" style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:58px;gap:4px"><b style="font-size:18px;margin-inline-end:18px">שיווק באימייל</b>${[['stats','נתונים'],['camp','קמפיינים'],['tpl','תבניות']].map(([id,l])=>`<a class="ptab ${k===id?'on':''}" style="height:100%;font-size:16px" onclick="sub('email','${id}')">${l}</a>`).join('')}<span class="sp"></span><button class="btn icon">${ic('gear',17)}</button></div>
  <div class="page">${k==='stats'?emailStats():k==='camp'?emailCamps():emailTpls()}</div>`}
-function emailStats(){const rows=[['נמסרו',[10600,1000,14900],100],['נפתחו',[4200,350,6200],41],['הקליקו',[1000,100,1300],9],['הזמינו',[150,0,130],1]];const cols=['#4f46e5','#8b5cf6','#38bdf8','#14b8a6'];
- return `<div class="card" style="padding:16px"><div class="row" style="background:#f5f8ff;border-radius:8px;padding:12px;margin-bottom:14px"><span style="color:var(--blue)">${ic('mega',18)} אתם צופים בנתוני דוגמה. צרו קמפיין משלכם כדי לראות נתונים אמיתיים.</span><span class="sp"></span><button class="btn">ניקוי נתוני דוגמה</button><button class="btn ai">${ic('spark',15)} צור עם AI</button><button class="btn pri" onclick="sub('email','camp')">${ic('plus',15)} צור קמפיין</button></div>
+function emailStats(){const rows=[['נמסרו',[10600,1000,14900],100],['נפתחו',[4200,350,6200],41],['הקליקו',[1000,100,1300],9],['הזמינו',[150,0,130],1]];const cols=['#62528f','#7664a6','#38bdf8','#14b8a6'];
+ return `<div class="card" style="padding:16px"><div class="row" style="background:#f6f4fa;border-radius:8px;padding:12px;margin-bottom:14px"><span style="color:var(--blue)">${ic('mega',18)} אתם צופים בנתוני דוגמה. צרו קמפיין משלכם כדי לראות נתונים אמיתיים.</span><span class="sp"></span><button class="btn">ניקוי נתוני דוגמה</button><button class="btn ai">${ic('spark',15)} צור עם AI</button><button class="btn pri" onclick="sub('email','camp')">${ic('plus',15)} צור קמפיין</button></div>
  <div class="row" style="margin-bottom:14px"><button class="btn sm" style="border-radius:999px">כל הקמפיינים ${ic('down',14)}</button><button class="btn sm" style="border-radius:999px">7 הימים האחרונים ${ic('down',14)}</button></div>
  <div class="card"><div class="card-h"><div><h3>סיכום מעורבות</h3><small>סיכום איך הנמענים מגיבים לדוא"ל שלך, כמו פתיחת הדוא"ל, לחיצה על קישורים והזמנות.</small></div></div><div class="card-b">
  ${rows.map(([l,v,p])=>`<div class="sbar-row"><span class="lb">${l}</span><div class="tr">${v.map((x,i)=>`<div style="width:${x/30000*100}%;background:${cols[i]}"></div>`).join('')}</div><span class="pc">${p}%</span></div>`).join('')}
@@ -1002,10 +1088,10 @@ function emailStats(){const rows=[['נמסרו',[10600,1000,14900],100],['נפת
  <div class="row" style="justify-content:center;gap:22px;margin-top:14px">${['קמפיין אימייל','קמפיין אוטומציה','קמפיין פעולה מרובה','רצפי אימייל'].map((l,i)=>`<span class="row"><i style="width:11px;height:11px;border-radius:50%;background:${cols[i]};display:inline-block"></i>${l}</span>`).join('')}</div></div></div></div>`}
 function emailCamps(){return `<div class="row" style="margin-bottom:14px"><span class="sp"></span><button class="btn pri" onclick="toast('נוצר קמפיין טיוטה');">${ic('plus',15)} קמפיין חדש</button></div><div class="card" style="overflow:hidden"><table class="tbl"><tr><th>שם הקמפיין</th><th>סטטוס</th><th>נשלח</th><th>פתיחות</th><th>הקלקות</th></tr>
  ${[['ניוזלטר דצמבר','פורסם',1820,'44%','8%'],['מבצע סוף שנה','מתוזמן',0,'—','—'],['הזמנה לוובינר','פורסם',960,'39%','11%'],['טיוטה - חנוכה','טיוטה',0,'—','—']].map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="status ${r[1]==='מתוזמן'?'sch':r[1]==='טיוטה'?'draft':''}">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table></div>`}
-function emailTpls(){return `<div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px"><div class="grp"><button style="color:var(--blue);background:#eff4ff">תבניות (${emailTemplates.length+81})</button><button>תיקיות (17)</button></div><span class="sp"></span><button class="btn ai" onclick="toast('AI יוצר תבנית… (דמה)')">${ic('spark',15)} יצירה עם AI</button><button class="btn pri" onclick="tplMenu(this)">${ic('plus',15)} חדש</button></div>
+function emailTpls(){return `<div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px"><div class="grp"><button style="color:var(--blue);background:#f1eef8">תבניות (${emailTemplates.length+81})</button><button>תיקיות (17)</button></div><span class="sp"></span><button class="btn ai" onclick="toast('AI יוצר תבנית… (דמה)')">${ic('spark',15)} יצירה עם AI</button><button class="btn pri" onclick="tplMenu(this)">${ic('plus',15)} חדש</button></div>
  <div class="row" style="margin-bottom:14px"><button class="btn sm" style="border-radius:999px">${ic('plus',14)} הוספת מסנן</button><button class="btn sm" style="border-radius:999px">${ic('updown',14)} מיון</button></div>
  <div style="border:1px solid var(--line);border-radius:8px;overflow:auto"><table class="tbl"><tr><th>כותרת</th><th>סוג</th><th>עודכן לאחרונה</th><th>נוצר ע"י</th><th></th></tr>
- ${emailTemplates.map((t,i)=>`<tr><td><span class="row">${ic('brush',16)} <b style="font-weight:500">${esc(t[0])}</b></span></td><td>עורך עיצוב</td><td>${t[1]}</td><td>${t[2]?`<span class="row"><span class="av" style="background:#ede9fe;color:#6d28d9">O</span>${t[2]}</span>`:''}</td><td><span style="cursor:pointer" onclick="showDD(this,[{label:'שכפול',icon:'note',fn:()=>{emailTemplates.splice(${i}+1,0,[emailTemplates[${i}][0]+'-copy','עכשיו','אור ארגמן']);render();toast('שוכפל')}},{label:'מחיקה',icon:'trash',fn:()=>{emailTemplates.splice(${i},1);render();toast('נמחק')}}])">${ic('dots',18)}</span></td></tr>`).join('')}</table></div></div>`}
+ ${emailTemplates.map((t,i)=>`<tr><td><span class="row">${ic('brush',16)} <b style="font-weight:500">${esc(t[0])}</b></span></td><td>עורך עיצוב</td><td>${t[1]}</td><td>${t[2]?`<span class="row"><span class="av" style="background:#ede9fe;color:#443a5e">O</span>${t[2]}</span>`:''}</td><td><span style="cursor:pointer" onclick="showDD(this,[{label:'שכפול',icon:'note',fn:()=>{emailTemplates.splice(${i}+1,0,[emailTemplates[${i}][0]+'-copy','עכשיו','אור ארגמן']);render();toast('שוכפל')}},{label:'מחיקה',icon:'trash',fn:()=>{emailTemplates.splice(${i},1);render();toast('נמחק')}}])">${ic('dots',18)}</span></td></tr>`).join('')}</table></div></div>`}
 function tplMenu(b){showDD(b,[{label:'יצירת תבנית מקמפיין קיים',icon:'download',fn:()=>toast('בחרו קמפיין (דמה)')},{label:'תבניות שיווק באימייל',icon:'inbox',fn:()=>tplLibrary('דוא"ל')},{label:'תבנית ריקה',icon:'plus',fn:()=>{emailTemplates.unshift(['תבנית ריקה חדשה','עכשיו','אנחנו']);render();toast('נוצרה תבנית ריקה')}},{label:'ייבוא אימייל עם AI',icon:'spark',fn:()=>toast('ייבוא עם AI (דמה)')}])}
 const TPLS=[['טיפ הבריאות של החודש','#e8f3ef','#1f4d3f','#7fb3a1','יופי ואופנה'],['צמיחה דרך שיווק חדשני','#fb923c','#1c1917','#1c1917','עסקים'],['ברוכים הבאים ל-{{agency.name}}','#ffffff','#1e293b','#22d3ee','עסקים'],['מבצע חג – 30% הנחה','#7f1d1d','#fef2f2','#fbbf24','קידום מכירות'],['הניוזלטר החודשי','#eef2ff','#312e81','#6366f1','ניוזלטר'],['בית החלומות למכירה','#f5f5f4','#292524','#0ea5e9','נדל״ן'],['הצטרפו לוובינר שלנו','#0f172a','#f8fafc','#a855f7','קריאייטיב'],['הגיע הזמן לטיפול ברכב','#e0f2fe','#0c4a6e','#0284c7','רכב'],['הגדילו את עסק האימון שלכם','#fdf4ff','#701a75','#d946ef','אימון'],['החופש הכלכלי מתחיל כאן','#ecfdf5','#064e3b','#10b981','פיננסים'],['עדכונים משפטיים שחשוב להכיר','#f8fafc','#0f172a','#475569','משפטי'],['הקולקציה החדשה הגיעה','#fff1f2','#881337','#f43f5e','יופי ואופנה']];
 function tplLibrary(kind){S.tlQ='';S.tlKind=kind;openModal(`<div class="m-h" style="border-bottom:1px solid var(--line)"><h2>ספריית תבניות — ${kind}</h2><button class="x" onclick="closeModal()">${ic('x',22)}</button></div><div id="tlBody"></div>`,1400);tlRender()}
@@ -1043,9 +1129,9 @@ function renderWf(){const w=S.wf;if(!w){$('#overlay').innerHTML='';return}
  <div class="nm"><input value="${esc(w.name)}" onchange="S.wf.name=this.value"> ${ic('edit',16)}</div>
  <button class="btn icon" onclick="toast('בוטל (דמה)')">${ic('undo',17)}</button><button class="btn icon">${ic('redo',17)}</button><button class="btn pri" onclick="toast('תהליך העבודה נשמר')">שמירה</button></div>
  <div class="wf-t"><button class="btn" style="width:200px;justify-content:space-between">בונה מתקדם ${ic('down',15)}</button><div class="tabs"><a class="on">בונה</a><a onclick="toast('הגדרות – בקרוב')">הגדרות</a><a onclick="toast('${w.enrolled} רשומים')">היסטוריית רישום</a><a>יומני הרצה</a></div>
- <button class="btn" style="background:#eff4ff;color:var(--blue);border-color:#eff4ff" id="testBtn" onclick="testWf()">בדיקת התהליך</button><span>טיוטה</span><div class="tgl ${w.pub?'on':''}" onclick="F.pub=1;S.wf.pub=!S.wf.pub;renderWf();toast(S.wf.pub?'פורסם – האוטומציה פעילה':'הועבר לטיוטה')"></div><span>פרסום</span></div>
- <div class="wf-body"><div class="wf-tools">${['chat','check','clock','note','link','search','refresh'].map(n=>ic(n,19)).join('')}<span style="color:#7c3aed">${ic('spark',19)}</span></div>
- <div class="canvas" id="cv"><div class="stage" style="transform:scale(${S.zoom})"><svg width="2600" height="760"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#667085"/></marker></defs>${paths}</svg>${nodes}</div>
+ <button class="btn" style="background:#f1eef8;color:var(--blue);border-color:#f1eef8" id="testBtn" onclick="testWf()">בדיקת התהליך</button><span>טיוטה</span><div class="tgl ${w.pub?'on':''}" onclick="F.pub=1;S.wf.pub=!S.wf.pub;renderWf();toast(S.wf.pub?'פורסם – האוטומציה פעילה':'הועבר לטיוטה')"></div><span>פרסום</span></div>
+ <div class="wf-body"><div class="wf-tools">${['chat','check','clock','note','link','search','refresh'].map(n=>ic(n,19)).join('')}<span style="color:#7664a6">${ic('spark',19)}</span></div>
+ <div class="canvas" id="cv"><div class="stage" style="transform:scale(${S.zoom})"><svg width="2600" height="760"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6f6786"/></marker></defs>${paths}</svg>${nodes}</div>
  <div style="position:sticky;left:0;top:0;height:0"><button class="btn icon" style="position:absolute;left:16px;top:16px">${ic('kbd',18)}</button><button class="btn" style="position:absolute;right:16px;top:16px;display:none">+</button></div></div>
  ${wfPanel()}</div>
  <div class="zoom"><button onclick="S.sel=null;S.panel=null;renderWf()">${ic('cursor',18)}</button><button onclick="S.zoom=1;renderWf()">${ic('fit',18)}</button><button onclick="S.zoom=Math.max(.5,S.zoom-.1);renderWf()">${ic('zout',18)}</button><button onclick="S.zoom=Math.min(1.5,S.zoom+.1);renderWf()">${ic('zin',18)}</button><button onclick="S.panel='action';renderWf()">${ic('webhook',18)}</button></div></div>`;
@@ -1060,7 +1146,7 @@ function wfPanel(){const p=S.panel;if(!p)return '';const w=S.wf;
   <div class="row" style="margin-top:20px"><button class="btn" style="color:var(--red)" onclick="S.wf.${k==='t'?'trig':'acts'}.splice(${i},1);S.panel=null;S.sel=null;renderWf();toast('נמחק')">${ic('trash',15)} מחיקה</button><span class="sp"></span><button class="btn pri" onclick="S.panel=null;S.sel=null;renderWf();toast('נשמר')">שמירת פעולה</button></div></div></div>`}
  const cat=p==='trigger'?TRIG:ACTS;const q=(S.trigQ||'').toLowerCase();
  return `<div class="panel"><div class="panel-h">${p==='trigger'?'הוספת טריגר':'הוספת פעולה'}<button onclick="S.panel=null;renderWf()">${ic('x',20)}</button></div>
- <div style="padding:0 14px 10px"><div class="row"><button class="btn icon">${ic('grid',17)}</button><div class="sbox" style="margin:0;flex:1"><div class="in" style="border:1.5px solid #84adff;background:#fff">${ic('search',15)}<input id="trq" value="${esc(S.trigQ)}" oninput="S.trigQ=this.value;S.focusTrq=1;renderWf()" placeholder="${p==='trigger'?'חיפוש טריגרים':'חיפוש פעולות'}" style="border:0;outline:none;flex:1;background:none"></div></div></div>
+ <div style="padding:0 14px 10px"><div class="row"><button class="btn icon">${ic('grid',17)}</button><div class="sbox" style="margin:0;flex:1"><div class="in" style="border:1.5px solid #9281bd;background:#fff">${ic('search',15)}<input id="trq" value="${esc(S.trigQ)}" oninput="S.trigQ=this.value;S.focusTrq=1;renderWf()" placeholder="${p==='trigger'?'חיפוש טריגרים':'חיפוש פעולות'}" style="border:0;outline:none;flex:1;background:none"></div></div></div>
  ${p==='trigger'?`<div class="row" style="margin-top:10px;border-bottom:1px solid var(--line)"><a class="ptab on" style="flex:1;justify-content:center;padding:10px">${ic('gear',15)}&nbsp;טריגרים</a><a class="ptab" style="flex:1;justify-content:center;padding:10px">${ic('grid',15)}&nbsp;אפליקציות</a></div>`:''}</div>
  <div class="lst">${Object.entries(cat).map(([g,items])=>{const L=items.filter(x=>!q||x[0].toLowerCase().includes(q));return L.length?`<div class="grpbox"><h4>${g}</h4>${L.map(x=>`<a data-name="${esc(x[0])}" onclick='addNode(${JSON.stringify(p)},${JSON.stringify(x)})'><span class="ib" style="color:${x[2]}">${ic(x[1],17)}</span>${esc(x[0])}<span class="chev">${ic('right',15)}</span></a>`).join('')}</div>`:''}).join('')}</div></div>`}
 function addNode(p,x){if(p==='trigger')S.wf.trig.push([...x]);else S.wf.acts.push([...x]);S.panel=null;S.trigQ='';S.focusTrq=0;renderWf();toast(p==='trigger'?'הטריגר נוסף':'הפעולה נוספה')}
@@ -1073,24 +1159,24 @@ function runTest(){const name=$('#twc').value;closeModal();S.panel=null;S.sel=nu
 function vSites(){const tabs=[['funnels','משפכי מכירות'],['sites','אתרים'],['stores','חנויות'],['web','וובינרים'],['an','אנליטיקה'],['blog','בלוגים'],['portal','פורטל לקוחות'],['forms','טפסים'],['surveys','סקרים'],['quiz','חידונים'],['chat','ווידג׳ט צ׳אט'],['qr','קוד QR']];
  if(S.sub.sites!=='funnels')return head('אתרים',tabs,'sites')+soon();
  return head('אתרים',tabs,'sites')+`<div style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:14px 22px"><div><b style="font-size:17px">משפכי מכירות</b><div class="mut" style="font-size:13px;margin-top:3px">צרו ונהלו משפכים כדי לייצר לידים, לקבוע פגישות ולקבל תשלומים.</div></div><span class="sp"></span><button class="btn icon">${ic('folder',17)}</button>&nbsp;<button class="btn ai" onclick="aiFunnel()">${ic('spark',15)} בנייה עם AI</button>&nbsp;<button class="btn pri" onclick="funnelModal()">${ic('plus',15)} משפך חדש</button></div>
- <div class="page"><div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px">${ic('home',20)}<span class="sp"></span><div class="grp"><button>${ic('clock',17)}</button><button style="color:var(--blue);background:#eff4ff">${ic('list',17)}</button></div><div class="sbox" style="margin:0;width:240px"><div class="in" style="border:1px solid var(--line);background:#fff">${ic('search',15)} חיפוש משפכים</div></div></div>
+ <div class="page"><div class="card" style="padding:16px"><div class="row" style="margin-bottom:14px">${ic('home',20)}<span class="sp"></span><div class="grp"><button>${ic('clock',17)}</button><button style="color:var(--blue);background:#f1eef8">${ic('list',17)}</button></div><div class="sbox" style="margin:0;width:240px"><div class="in" style="border:1px solid var(--line);background:#fff">${ic('search',15)} חיפוש משפכים</div></div></div>
  <div style="border:1px solid var(--line);border-radius:8px;overflow:hidden"><table class="tbl"><tr><th>שם</th><th>עודכן לאחרונה</th><th>שלבי המשפך</th><th></th></tr>${funnels.map((f,i)=>`<tr class="click" onclick="toast('עורך המשפך – בקרוב בסימולטור')"><td>${esc(f[0])}</td><td>${f[1]}</td><td>${f[2]===1?'שלב 1':f[2]+' שלבים'}</td><td onclick="event.stopPropagation()"><span style="cursor:pointer" onclick="showDD(this,[{label:'שכפול',icon:'note',fn:()=>{funnels.splice(${i}+1,0,[funnels[${i}][0]+' (עותק)','עכשיו',funnels[${i}][2]]);render()}},{label:'מחיקה',icon:'trash',fn:()=>{funnels.splice(${i},1);render();toast('נמחק')}}])">${ic('dots',18)}</span></td></tr>`).join('')}</table></div>
  <div class="pager"><span class="sp"></span>שורות לעמוד <select class="inp" style="width:70px"><option>15</option></select> 1 - ${funnels.length} מתוך ${funnels.length} <button disabled>הקודם</button><button class="on">1</button><button disabled>הבא</button></div></div></div>`}
 function funnelModal(){S.fo='tpl';openModal(`<div class="m-h"><h2>משפך חדש</h2><button class="x" onclick="closeModal()">${ic('x',20)}</button></div><div class="m-b"><div class="row" style="gap:16px;align-items:stretch" id="fopts">${fopts()}</div></div><div class="m-f"><button class="btn" onclick="closeModal()">ביטול</button><button class="btn pri" onclick="funnelNext()">המשך</button></div>`,920)}
 function fopts(){const o=S.fo;return `<div class="fopt ${o==='tpl'?'on':''}" onclick="S.fo='tpl';$('#fopts').innerHTML=fopts()"><div class="art" style="background:linear-gradient(135deg,#fdba74,#f9a8d4)">מעל 1,000 תבניות</div><b>מתבניות</b><p>התחילו מהר עם משפך מוכן</p></div>
- <div class="fopt ${o==='ai'?'on':''}" onclick="S.fo='ai';$('#fopts').innerHTML=fopts()"><div class="art" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">✨ יצירה<br>עם AI</div><b>בנייה עם AI</b><p>משפך מוכן בכמה שניות!</p></div>
- <div class="fopt ${o==='blank'?'on':''}" onclick="S.fo='blank';$('#fopts').innerHTML=fopts();setTimeout(()=>$('#fnN').focus())"><div class="art" style="background:#f9fafb;border:1.5px dashed #d0d5dd;color:#344054;flex-direction:column;align-items:stretch;padding:20px"><label style="font-size:13px;text-align:start">שם המשפך <span style="color:red">*</span></label><input id="fnN" class="inp" placeholder="למשל: משפך מכירות" onclick="event.stopPropagation();S.fo='blank'" style="margin-top:6px;font-weight:400"></div><b>מתחיל מאפס</b><p>עיצוב מאפס בעזרת בונה המשפכים</p></div>`}
+ <div class="fopt ${o==='ai'?'on':''}" onclick="S.fo='ai';$('#fopts').innerHTML=fopts()"><div class="art" style="background:linear-gradient(135deg,#7664a6,#443a5e)">✨ יצירה<br>עם AI</div><b>בנייה עם AI</b><p>משפך מוכן בכמה שניות!</p></div>
+ <div class="fopt ${o==='blank'?'on':''}" onclick="S.fo='blank';$('#fopts').innerHTML=fopts();setTimeout(()=>$('#fnN').focus())"><div class="art" style="background:#f8f6fc;border:1.5px dashed #d3cce3;color:#3f3758;flex-direction:column;align-items:stretch;padding:20px"><label style="font-size:13px;text-align:start">שם המשפך <span style="color:red">*</span></label><input id="fnN" class="inp" placeholder="למשל: משפך מכירות" onclick="event.stopPropagation();S.fo='blank'" style="margin-top:6px;font-weight:400"></div><b>מתחיל מאפס</b><p>עיצוב מאפס בעזרת בונה המשפכים</p></div>`}
 function funnelNext(){if(S.fo==='tpl'){closeModal();tplLibrary('משפכי מכירות')}else if(S.fo==='ai'){closeModal();aiFunnel()}else{const n=$('#fnN').value.trim();if(!n){toast('נא להזין שם למשפך');return}funnels.unshift([n,'עכשיו',1]);closeModal();render();toast('המשפך נוצר')}}
 function aiFunnel(){openModal(`<div class="m-b" style="padding:40px;text-align:center"><div style="font-size:40px">✨</div><h2 style="margin:10px 0">ה-AI בונה את המשפך שלכם…</h2><p class="mut">מנתח את העסק, כותב טקסטים ובוחר עיצוב</p></div>`,440);
  setTimeout(()=>{const n=funnels.filter(f=>f[0].startsWith('משפך AI')).length;funnels.unshift([`משפך AI (${n})`,'עכשיו',1]);closeModal();S.sub.sites='funnels';if(S.route!=='sites')go('sites');else render();toast('המשפך נוצר עם AI')},1800)}
 
 /* ================= מסכים אחרים ================= */
-function soon(){return `<div class="page"><div class="ph-empty"><div class="big2">🚧</div><h2 style="color:#101828">המסך הזה עדיין לא בסימולטור</h2><p>אפשר להוסיף אותו בגרסה הבאה. בינתיים נסו את לוח הבקרה, השיחות, היומן, אנשי הקשר, ההזדמנויות, השיווק, האוטומציות והאתרים.</p></div></div>`}
+function soon(){return `<div class="page"><div class="ph-empty"><div class="big2">🚧</div><h2 style="color:#231d36">המסך הזה עדיין לא בסימולטור</h2><p>אפשר להוסיף אותו בגרסה הבאה. בינתיים נסו את לוח הבקרה, השיחות, היומן, אנשי הקשר, ההזדמנויות, השיווק, האוטומציות והאתרים.</p></div></div>`}
 function vAsk(){return head('שאל את ה-AI')+`<div class="page"><div class="card" style="max-width:760px;margin:20px auto;padding:24px"><h2 style="margin-top:0">${ic('spark',22)} במה אפשר לעזור?</h2><div id="askLog"></div><div class="row"><input class="inp" id="askIn" placeholder="למשל: כמה לידים חדשים יש השבוע?" onkeydown="if(event.key==='Enter')ask()"><button class="btn pri" onclick="ask()">${ic('send',15)}</button></div>
  <div style="margin-top:12px">${['כמה לידים חדשים יש?','מה הפגישה הבאה שלי?','סכם את הפייפליין'].map(q=>`<span class="pill" onclick="$('#askIn').value='${q}';ask()">${q}</span>`).join('')}</div></div></div>`}
 function ask(){const q=$('#askIn').value.trim();if(!q)return;const nw=opps.filter(o=>o.stage==='new').length;const nx=events.filter(e=>e.type==='appt'&&e.date>=TODAY).sort((a,b)=>a.date-b.date)[0];
  const a=q.includes('ליד')?`יש ${nw} לידים חדשים בפייפליין.`:q.includes('פגישה')?(nx?`הפגישה הבאה: ${nx.title}, ${nx.date.toLocaleDateString('he-IL')} ${nx.time||''}`:'אין פגישות קרובות.'):`בפייפליין ${opps.length} הזדמנויות בשווי ${money(opps.reduce((s,o)=>s+o.value,0),0)}.`;
- $('#askLog').innerHTML+=`<div class="msg out"><span class="av" style="background:#e4e7ec">אנ</span><div class="bub">${esc(q)}</div></div><div class="msg in"><span class="av" style="background:#f4ebff;color:#7c3aed">${ic('spark',14)}</span><div class="bub">${esc(a)}</div></div>`;$('#askIn').value=''}
+ $('#askLog').innerHTML+=`<div class="msg out"><span class="av" style="background:#e6e1f0">אנ</span><div class="bub">${esc(q)}</div></div><div class="msg in"><span class="av" style="background:#f4ebff;color:#7664a6">${ic('spark',14)}</span><div class="bub">${esc(a)}</div></div>`;$('#askIn').value=''}
 
 /* ================= סיור מודרך ================= */
 const TOUR=[['dashboard','לוח הבקרה','כאן רואים את תמונת המצב של העסק: יחס המרה, שווי הזדמנויות וסטטוס הפייפליין. נסו את כפתור "סיכום לוח בקרה AI".'],
@@ -1173,17 +1259,17 @@ function vForecast(){
  <div class="fc2"><div class="card" style="padding:16px"><div class="row"><b class="h16">הזדמנויות בסיכון</b><a class="lnk" onclick="slipInfo()">${ic("gear",13)} <span class="tx">איך מחושב הסיכון?</span></a><span class="sp"></span><span class="chip" style="font-size:12px;padding:3px 10px">${all.length} הזדמנויות · ${money(sum(all))}</span></div><p class="mut">הזדמנויות שמועד הסגירה הצפוי שלהן נדחה במהלך התקופה.</p>
  ${[['hi','סיכון גבוה','מועד הסגירה נדחה לפחות פעמיים או ב־14 ימים ומעלה','#d92d20'],['mid','סיכון בינוני','מועד הסגירה נדחה פעם אחת ב־7 ימים ומעלה','#dc6803'],['lo','סיכון נמוך','מועד הסגירה נדחה פעם אחת ביום ומעלה','#079455']].map(([k,t,d,c])=>`<div class="rk" style="border-left:3px solid ${c}" onclick="fcList('${k}')"><div><b>${t}</b><p class="mut">${d}</p></div><b>${lv[k].length} (${money(sum(lv[k]))})</b></div>`).join('')}</div>
  <div class="card" style="padding:16px"><b class="h16">תקן את נתוני התחזית</b><p class="mut">איכות הנתונים משפיעה ישירות על דיוק התחזית.</p>
- ${[['noD','חסר תאריך סגירה','לא נכללות בציר הזמן של התחזית.','cal','#155eef','#dbe6ff',noD],['noV','חסר שווי להזדמנות','ההזדמנויות האלה מחושבות בשווי אפס בסכומים הכוללים.','pay','#079455','#d1fadf',noV],['late','הזדמנויות באיחור','עלולות לנפח את סכומי התחזית.','clock','#d92d20','#fee4e2',late]].map(([k,t,d,i,c,bg,a])=>`<div class="rk" id="fx_${k}" onclick="fcList('${k}')"><span class="rki" style="color:${c};background:${bg}">${ic(i,14)}</span><div><b>${t}</b><p class="mut">${d}</p></div><b>${a.length}</b></div>`).join('')}</div></div>
+ ${[['noD','חסר תאריך סגירה','לא נכללות בציר הזמן של התחזית.','cal','#62528f','#e6e0f2',noD],['noV','חסר שווי להזדמנות','ההזדמנויות האלה מחושבות בשווי אפס בסכומים הכוללים.','pay','#079455','#d1fadf',noV],['late','הזדמנויות באיחור','עלולות לנפח את סכומי התחזית.','clock','#d92d20','#fee4e2',late]].map(([k,t,d,i,c,bg,a])=>`<div class="rk" id="fx_${k}" onclick="fcList('${k}')"><span class="rki" style="color:${c};background:${bg}">${ic(i,14)}</span><div><b>${t}</b><p class="mut">${d}</p></div><b>${a.length}</b></div>`).join('')}</div></div>
  <div class="row" style="margin:16px 0 10px">קבץ לפי <select class="inp" id="fcBy" style="width:150px" onchange="S.fcBy=this.value;mark('fcBy');render()">${[['status','סטטוס'],['stage','שלב'],['src','מקור']].map(([v,l])=>`<option value="${v}" ${(S.fcBy||'status')===v?'selected':''}>${l}</option>`).join('')}</select></div>
- <div class="card" style="padding:16px"><div class="row"><b class="h16">הזדמנויות לפי ${{status:'סטטוס',stage:'שלב',src:'מקור'}[S.fcBy||'status']}</b><span class="sp"></span><span class="lg"><i style="background:#12b76a"></i>הכנסות משוחררות</span><span class="lg"><i style="background:#155eef"></i>הכנסה צפויה</span><span class="lg"><i style="background:#d0d5dd"></i>פוטנציאלית מרבית</span></div>
- <div class="fcb">${rows.map(r=>`<div class="fcr"><span class="tx">${esc(r.l)}</span><div class="fct" title="פוטנציאל ${money(r.max)} · צפוי ${money(r.exp)} · משוחרר ${money(r.won)}"><i style="width:${r.max/ax*100}%;background:#e4e7ec"></i><i style="width:${(r.exp+r.won)/ax*100}%;background:#155eef"></i><i style="width:${r.won/ax*100}%;background:#12b76a"></i></div></div>`).join('')}
+ <div class="card" style="padding:16px"><div class="row"><b class="h16">הזדמנויות לפי ${{status:'סטטוס',stage:'שלב',src:'מקור'}[S.fcBy||'status']}</b><span class="sp"></span><span class="lg"><i style="background:#12b76a"></i>הכנסות משוחררות</span><span class="lg"><i style="background:#62528f"></i>הכנסה צפויה</span><span class="lg"><i style="background:#d3cce3"></i>פוטנציאלית מרבית</span></div>
+ <div class="fcb">${rows.map(r=>`<div class="fcr"><span class="tx">${esc(r.l)}</span><div class="fct" title="פוטנציאל ${money(r.max)} · צפוי ${money(r.exp)} · משוחרר ${money(r.won)}"><i style="width:${r.max/ax*100}%;background:#e6e1f0"></i><i style="width:${(r.exp+r.won)/ax*100}%;background:#62528f"></i><i style="width:${r.won/ax*100}%;background:#12b76a"></i></div></div>`).join('')}
  <div class="fcr"><span></span><div class="fcx">${Array.from({length:ticks+1},(_,i)=>`<span>₪${(step*i/1000).toLocaleString()}K</span>`).join('')}</div></div></div></div>
  <div class="card" style="margin-top:14px;overflow:auto"><table class="tbl num"><tr><th>${{status:'סטטוס',stage:'שלב',src:'מקור'}[S.fcBy||'status']}</th><th>הזדמנויות</th><th>הכנסה פוטנציאלית מרבית</th><th>הכנסה צפויה</th><th>הכנסות משוחררות</th><th>סך הפוטנציאל</th></tr>${rows.map(r=>`<tr><td><b>${esc(r.l)}</b></td><td>${r.n}</td><td>${money(r.max)}</td><td style="color:var(--blue)">${r.exp?money(r.exp):'—'}</td><td style="color:#079455">${money(r.won)}</td><td>${money(r.exp+r.won)}</td></tr>`).join('')}</table></div></div>`}
 function fcTimeline(open){const ms=[0,1,2,3].map(i=>new Date(TODAY.getFullYear(),TODAY.getMonth()+i,1));
  const d=ms.map(m=>{const g=open.filter(o=>o.close&&o.close.slice(0,7)===isoD(m).slice(0,7));return {m,g,max:g.reduce((a,o)=>a+ +o.value,0),exp:g.reduce((a,o)=>a+o.value*PROB[o.stage],0)}});const mx=Math.max(...d.map(x=>x.max),1);
  return `<div class="card" style="padding:16px;margin-top:14px"><b class="h16">הכנסה צפויה לפי חודש סגירה</b><p class="mut">${open.filter(o=>!o.close).length} הזדמנויות בלי תאריך סגירה לא מופיעות כאן. <a class="lnk" onclick="fcList('noD')">הוספת תאריכים</a></p>
- <div class="fcm">${d.map(x=>`<div><div class="fcmb"><i style="height:${x.max/mx*100}%;background:#e4e7ec"></i><i style="height:${x.exp/mx*100}%;background:#155eef"></i></div><b class="tx">${x.m.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}</b><span>${money(x.exp,0)} <span class="mut">/ ${money(x.max,0)}</span></span><small class="mut">${x.g.length} הזדמנויות</small></div>`).join('')}</div>
- <div class="row" style="justify-content:center;margin-top:10px"><span class="lg"><i style="background:#155eef"></i>צפויה</span><span class="lg"><i style="background:#d0d5dd"></i>פוטנציאלית מרבית</span></div></div>`}
+ <div class="fcm">${d.map(x=>`<div><div class="fcmb"><i style="height:${x.max/mx*100}%;background:#e6e1f0"></i><i style="height:${x.exp/mx*100}%;background:#62528f"></i></div><b class="tx">${x.m.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}</b><span>${money(x.exp,0)} <span class="mut">/ ${money(x.max,0)}</span></span><small class="mut">${x.g.length} הזדמנויות</small></div>`).join('')}</div>
+ <div class="row" style="justify-content:center;margin-top:10px"><span class="lg"><i style="background:#62528f"></i>צפויה</span><span class="lg"><i style="background:#d3cce3"></i>פוטנציאלית מרבית</span></div></div>`}
 function slipInfo(){openModal(mHead('איך מחושב הסיכון?')+`<div class="m-b nx"><p>בכל פעם שדוחים את תאריך הסגירה של הזדמנות, המערכת סופרת את הדחייה.</p><p>🔴 גבוה: שתי דחיות ומעלה, או 14 ימים ומעלה.</p><p>🟠 בינוני: דחייה אחת של 7 ימים ומעלה.</p><p>🟢 נמוך: דחייה אחת, קצרה יותר.</p><p class="mut">נסו: פתחו "הזדמנויות באיחור" ודחו תאריך סגירה.</p></div><div class="m-f"><button class="btn pri" onclick="closeModal()">הבנתי</button></div>`,460)}
 function fcList(k){S.fcK=k;const open=opps.filter(o=>o.stage!=='won');const f={noD:o=>!o.close,noV:o=>!+o.value,late:o=>o.close&&o.close<isoD(TODAY),hi:o=>slipLevel(o)==='hi',mid:o=>slipLevel(o)==='mid',lo:o=>slipLevel(o)==='lo'}[k];
  const t={noD:'חסר תאריך סגירה',noV:'חסר שווי להזדמנות',late:'הזדמנויות באיחור',hi:'סיכון גבוה',mid:'סיכון בינוני',lo:'סיכון נמוך'}[k];const L=open.filter(f);
@@ -1212,7 +1298,7 @@ function vPayments(){const tabs=[['inv','חשבוניות והצעות מחיר'
  return head('תשלומים',tabs,'pay')+`<div class="page nx"><div class="nw"><div class="row" style="margin-bottom:16px"><div><h2 class="pgt">חשבוניות</h2><p class="mut" style="margin:2px 0 0">צרו ונהלו את כל החשבוניות שנוצרו עבור העסק שלכם</p></div><span class="sp"></span><button class="btn" onclick="toast('הגדרות חשבוניות – לא בסימולטור')">${ic('gear',15)} הגדרות</button><button class="btn pri" id="invNew" onclick="invMenu(this)">${ic('plus',15)} חדש</button></div>
  <div class="kpis">${[['draft','חשבוניות בטיוטה'],['sent','חשבוניות שממתינות לתשלום'],['paid','חשבוניות שהתקבלו'],['late','חשבוניות באיחור']].map(([s,l])=>{const b=box(s);return `<div class="card kpi click ${f===s?'sel':''}" data-kpi="${s}" onclick="S.invF=S.invF==='${s}'?'all':'${s}';S.invP=1;mark('invF');render()"><span>${b[0]} ${l}</span><b style="font-size:24px">${money(b[1])}</b></div>`}).join('')}</div>
  <div class="card" style="margin-top:14px;overflow:hidden"><div class="row" style="padding:12px"><input type="date" class="inp" style="width:145px" title="תאריך התחלה" value="${S.invA||''}" onchange="S.invA=this.value;S.invP=1;render()"> ← <input type="date" class="inp" style="width:145px" title="תאריך סיום" value="${S.invB||''}" onchange="S.invB=this.value;S.invP=1;render()"><span class="sp"></span><input class="inp" id="invQ" style="width:180px" placeholder="חיפוש" value="${esc(S.invQ||'')}" oninput="S.invQ=this.value;S.invP=1;render();const e=$('#invQ');e.focus();e.setSelectionRange(e.value.length,e.value.length)"><button class="btn" onclick="showDD(this,[['all','הכול'],...Object.entries(INVST).map(([k,v])=>[k,v[0]])].map(([k,l])=>({label:l,fn:()=>{S.invF=k;S.invP=1;mark('invF');render()}})))">${ic('filter',15)} ${f==='all'?'מסננים':INVST[f][0]}</button></div>
- <div style="overflow:auto"><table class="tbl invt"><tr><th>שם חשבונית</th><th>מספר חשבונית</th><th>לקוח</th><th>תאריך הנפקה</th><th>סכום</th><th>סטטוס</th><th></th></tr>${L.slice(pg*10-10,pg*10).map(v=>{const s=INVST[invSt(v)];return `<tr data-inv="${v.id}"><td><span class="rki" style="background:#f2f4f7;color:#475467">${ic(v.rec?'refresh':'note',14)}</span> <b>${esc(v.name)}</b></td><td>${invNo(v.no)}</td><td>${avatar(cName(v.cid),26)} ${esc(cName(v.cid))}</td><td>${dmy(v.date)}</td><td><b>${money(v.amount)}</b></td><td><span class="status ${s[1]}">${s[0]}</span></td><td><button class="btn icon" title="פעולות" onclick="invRow(this,${v.id})">${ic('dots',15)}</button></td></tr>`}).join('')||'<tr><td colspan="7" class="center mut">לא נמצאו חשבוניות</td></tr>'}</table></div>
+ <div style="overflow:auto"><table class="tbl invt"><tr><th>שם חשבונית</th><th>מספר חשבונית</th><th>לקוח</th><th>תאריך הנפקה</th><th>סכום</th><th>סטטוס</th><th></th></tr>${L.slice(pg*10-10,pg*10).map(v=>{const s=INVST[invSt(v)];return `<tr data-inv="${v.id}"><td><span class="rki" style="background:#f1eef8;color:#524a69">${ic(v.rec?'refresh':'note',14)}</span> <b>${esc(v.name)}</b></td><td>${invNo(v.no)}</td><td>${avatar(cName(v.cid),26)} ${esc(cName(v.cid))}</td><td>${dmy(v.date)}</td><td><b>${money(v.amount)}</b></td><td><span class="status ${s[1]}">${s[0]}</span></td><td><button class="btn icon" title="פעולות" onclick="invRow(this,${v.id})">${ic('dots',15)}</button></td></tr>`}).join('')||'<tr><td colspan="7" class="center mut">לא נמצאו חשבוניות</td></tr>'}</table></div>
  <div class="pager"><span class="sp"></span><button style="padding:0 10px" ${pg<2?'disabled':''} onclick="S.invP=${pg-1};render()">הקודם</button><button class="on">${pg}</button><button style="padding:0 10px" ${pg>=pages?'disabled':''} onclick="S.invP=${pg+1};render()">הבא</button></div></div></div></div>`}
 function invMenu(b){showDD(b,[{label:'חשבונית חדשה',sub:'שליחת חשבונית חד־פעמית ללקוח',icon:'pay',fn:()=>newInv(0)},{label:'חשבונית חוזרת חדשה',sub:'חשבונית שנשלחת ללקוח במועדים קבועים',icon:'refresh',fn:()=>newInv(1)},{label:'ייבוא חשבוניות מ־CSV',sub:'ייבוא חשבוניות קיימות מתוכנות אחרות',icon:'download',fn:()=>toast('ייבוא CSV – דמה')}])}
 function invRow(b,id){const v=invoices.find(x=>x.id===id);showDD(b,[...(v.status==='draft'?[{label:'סימון כנשלחה',icon:'send',fn:()=>{v.status='sent';v.due=isoD(addD(7));render();toast('החשבונית סומנה כנשלחה')}}]:[]),...(v.status!=='paid'?[{label:'סימון כשולם',icon:'check',fn:()=>{v.status='paid';mark('invPaid');render();toast('התשלום נרשם 🎉')}}]:[]),{label:'שכפול',icon:'note',fn:()=>{invoices.push({...v,id:Date.now(),no:nextNo(),status:'draft',date:isoD(TODAY),due:isoD(addD(7))});render();toast('נוצר עותק כטיוטה')}},{label:'מחיקה',icon:'trash',fn:()=>{invoices.splice(invoices.indexOf(v),1);render();toast('החשבונית נמחקה')}}])}
@@ -1307,7 +1393,7 @@ function vAds(){const t=S.sub.ads||'camp',q=(S.adQ||'').toLowerCase(),f=S.adF||'
  return `<div class="subbar" style="background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;height:52px;gap:4px"><b style="font-size:17px;margin-inline-end:14px">מנהל מודעות</b>${[['camp','קמפיינים'],['stats','נתונים'],['set','הגדרות']].map(([k,l])=>`<a class="ptab ${t===k?'on':''}" style="height:100%" onclick="sub('ads','${k}')">${l}</a>`).join('')}<span class="sp"></span><button class="btn pri" id="adNew" onclick="adModal(1)">${ic('plus',15)} צור קמפיין</button></div>`+(t!=='camp'?soon():`<div class="page nx"><div class="card" style="padding:14px"><div class="row" style="margin-bottom:12px"><span class="tag" style="padding:6px 12px"><b style="color:#0866ff">∞</b> Meta</span><button class="btn" style="border-radius:999px" onclick="showDD(this,[['all','הכול'],['draft','טיוטה'],['review','בבדיקה']].map(([k,l])=>({label:l,fn:()=>{S.adF=k;render()}})))">סטטוס: ${{all:'הכול',draft:'טיוטה',review:'בבדיקה'}[f]} ${ic('down',14)}</button><span class="sp"></span><input class="inp" id="adQ" style="width:210px" placeholder="חיפוש קמפיין" value="${esc(S.adQ||'')}" oninput="S.adQ=this.value;render();const e=$('#adQ');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></div>
  <div style="overflow:auto"><table class="tbl"><tr><th>שם הקמפיין</th><th>מטרת הקמפיין</th><th>תקציב</th><th>סטטוס</th><th>נוצר בתאריך</th><th>עודכן בתאריך</th><th></th></tr>${L.map(c=>`<tr class="click" data-ad="${c.id}" onclick="adOpen(${c.id})"><td><b style="color:#0866ff">∞</b> <b>${esc(c.name)}</b></td><td><span class="tag">${c.goal}</span></td><td><b>$${adBud(c)}</b> <span class="mut">ליום</span></td><td><span class="status ${c.status==='draft'?'draft':'sch'}">${c.status==='draft'?'טיוטה':'בבדיקה'}</span></td><td>${c.created}</td><td>${c.upd}</td><td onclick="event.stopPropagation()"><button class="btn icon" title="פעולות" onclick="showDD(this,[{label:'עריכה',icon:'edit',fn:()=>adOpen(${c.id})},{label:'מחיקה',icon:'trash',fn:()=>{campaigns.splice(campaigns.findIndex(x=>x.id===${c.id}),1);render();toast('הקמפיין נמחק')}}])">${ic('dots',15)}</button></td></tr>`).join('')||'<tr><td colspan="7" class="center mut">לא נמצאו קמפיינים</td></tr>'}</table></div></div></div>`)}
 function adModal(step){S.adStart=S.adStart||'blank';const f=(b,n)=>`<div class="m-f">${b}<button class="btn pri" id="adNext" onclick="${n}">הבא</button></div>`;
- if(step===1)openModal(mHead('צור קמפיין','בחרו פלטפורמה לקמפיין הפרסום שלכם')+`<div class="m-b nx">${[['Meta','∞','#0866ff'],['טיקטוק','♪','#101828'],['Google','G','#ea8600'],['OpenAI','◎','#475467'],['לינקדאין','in','#0a66c2']].map(([l,i,c],n)=>`<div class="plt ${n?'off':'on'}" ${n?`onclick="toast('הפלטפורמה לא מחוברת בחשבון הזה')"`:''}><b style="color:${c}">${i}</b> ${l}<span class="sp"></span><i></i></div>`).join('')}</div>`+f(`<button class="btn" onclick="closeModal()">ביטול</button>`,'adModal(2)'),400);
+ if(step===1)openModal(mHead('צור קמפיין','בחרו פלטפורמה לקמפיין הפרסום שלכם')+`<div class="m-b nx">${[['Meta','∞','#0866ff'],['טיקטוק','♪','#231d36'],['Google','G','#ea8600'],['OpenAI','◎','#524a69'],['לינקדאין','in','#0a66c2']].map(([l,i,c],n)=>`<div class="plt ${n?'off':'on'}" ${n?`onclick="toast('הפלטפורמה לא מחוברת בחשבון הזה')"`:''}><b style="color:${c}">${i}</b> ${l}<span class="sp"></span><i></i></div>`).join('')}</div>`+f(`<button class="btn" onclick="closeModal()">ביטול</button>`,'adModal(2)'),400);
  else openModal(mHead('צור קמפיין','בחרו איך להתחיל ליצור את הקמפיין')+`<div class="m-b nx"><div class="row" id="fopts" style="align-items:stretch">${[['blank','התחל מאפס','💻','קמפיין ריק'],['tpl','תבניות מנהל המודעות','📋','קמפיין לידים עם טקסט מוכן']].map(([k,l,e,d])=>`<div class="fopt ${S.adStart===k?'on':''}" style="text-align:center" onclick="S.adStart='${k}';adModal(2)"><div style="font-size:44px;padding:14px">${e}</div><b>${l}</b><p style="text-align:center">${d}</p></div>`).join('')}</div></div>`+f(`<button class="btn" onclick="adModal(1)">חזור</button>`,'adCreate()'),460)}
 function adCreate(){closeModal();const c={id:Date.now(),name:'קמפיין חדש '+nowS(),goal:'',mode:'set',budget:10,status:'draft',created:nowS(),upd:nowS(),sets:[mkSet(1)],fresh:true};
  if(S.adStart==='tpl'){c.goal=GOALS[0];Object.assign(c.sets[0].ads[0],{title:'קבלו ייעוץ חינם',text:'השאירו פרטים ונחזור אליכם עוד היום.',cta:ADCTA[1]})}
@@ -1315,30 +1401,30 @@ function adCreate(){closeModal();const c={id:Date.now(),name:'קמפיין חד�
 function adOpen(id){S.ad=JSON.parse(JSON.stringify(campaigns.find(c=>c.id===id)));S.adSel=[null,null];renderAd()}
 function adSet(k,v,re){const [s,a]=S.adSel;const o=s===null?S.ad:a===null?S.ad.sets[s]:S.ad.sets[s].ads[a];o[k]=v;if(re)renderAd();else{const p=$('#adPv');if(p)p.innerHTML=adPv(o)}}
 const adOkSet=s=>+s.budget>0&&+s.a1>=18&&+s.a2>=+s.a1,adOkAd=a=>!!(a.title.trim()&&a.text.trim());
-function adPv(a){return `<div class="row" style="padding:10px"><span class="av" style="background:#eff4ff;color:#155eef">F</span><div><b>${BRAND.account}</b><br><small class="mut">ממומן</small></div></div><p style="padding:0 10px;unicode-bidi:plaintext;text-align:start">${esc(a.text)||'<span class="mut">הטקסט הראשי יופיע כאן</span>'}</p><div style="height:150px;background:linear-gradient(135deg,#7c5cfc,#38bdf8)"></div><div class="row" style="padding:10px;background:#f2f4f7"><b>${esc(a.title)||'כותרת המודעה'}</b><span class="sp"></span><span class="tag" style="background:#d0d5dd">${a.cta}</span></div>`}
+function adPv(a){return `<div class="row" style="padding:10px"><span class="av" style="background:#f1eef8;color:#62528f">F</span><div><b>${BRAND.account}</b><br><small class="mut">ממומן</small></div></div><p style="padding:0 10px;unicode-bidi:plaintext;text-align:start">${esc(a.text)||'<span class="mut">הטקסט הראשי יופיע כאן</span>'}</p><div style="height:150px;background:linear-gradient(135deg,#62528f,#38bdf8)"></div><div class="row" style="padding:10px;background:#f1eef8"><b>${esc(a.title)||'כותרת המודעה'}</b><span class="sp"></span><span class="tag" style="background:#d3cce3">${a.cta}</span></div>`}
 function renderAd(){const c=S.ad;if(!c)return;const [si,ai]=S.adSel;const dot=ok=>`<i class="dt" title="${ok?'מוכן':'חסרים פרטים'}" style="background:${ok?'#12b76a':'#98a2b3'}"></i>`;let form;const L=(t,h='')=>`<label class="lb">${t}</label>${h?`<p class="mut" style="margin:-2px 0 6px">${h}</p>`:''}`;
  if(si===null)form=L('מטרת הקמפיין <span style="color:var(--red)">*</span>','בחרו את מטרת הקמפיין')+`<select class="inp" id="adGoal" style="max-width:340px" onchange="adSet('goal',this.value,1)"><option value="">בחירה</option>${GOALS.map(g=>`<option ${c.goal===g?'selected':''}>${g}</option>`).join('')}</select><hr>${L('קטגוריית מודעות מיוחדת','נדרש רק למודעות בנושאי אשראי, דיור, תעסוקה או פוליטיקה')}<select class="inp" style="max-width:340px"><option>לא רלוונטי</option><option>דיור</option><option>תעסוקה</option><option>אשראי</option></select><hr>${L('תקציב','איפה תרצו לשלוט בתקציב של הקמפיין?')}<div class="g2">${[['camp','תקציב לקמפיין','תקציב אחד לכל הקמפיין. Meta מחלקת אותו בין הקבוצות.'],['set','תקציב לקבוצת מודעות','תקציב נפרד לכל קבוצת מודעות.']].map(([k,t,d])=>`<div class="fopt ${c.mode===k?'on':''}" onclick="adSet('mode','${k}',1)"><b>${t}</b><p>${d}</p></div>`).join('')}</div>${c.mode==='camp'?`<div style="margin-top:12px">${L('תקציב יומי ($)')}<input type="number" min="1" class="inp" style="width:140px" value="${c.budget}" onchange="adSet('budget',Math.max(1,+this.value||1),1)"></div>`:`<label class="row" style="margin-top:14px"><input type="checkbox" ${c.share?'checked':''} onchange="S.ad.share=this.checked"> לאפשר שיתוף של עד 20% מהתקציב בין קבוצות המודעות</label>`}`;
  else if(ai===null){const s=c.sets[si];form=L('שם הקבוצה')+`<input class="inp" style="max-width:340px" value="${esc(s.name)}" onchange="adSet('name',this.value,1)"><hr>${c.mode==='set'?L('תקציב יומי ($)')+`<input type="number" min="1" class="inp" id="adBud" style="width:140px" value="${s.budget}" onchange="adSet('budget',Math.max(1,+this.value||1),1)"><hr>`:''}${L('מיקום')}<select class="inp" style="max-width:340px" onchange="adSet('loc',this.value)">${['ישראל','תל אביב והמרכז','ירושלים והסביבה','חיפה והצפון','באר שבע והדרום'].map(x=>`<option ${s.loc===x?'selected':''}>${x}</option>`).join('')}</select><hr>${L('טווח גילאים')}<div class="row"><input type="number" min="18" max="65" class="inp" style="width:80px" value="${s.a1}" onchange="adSet('a1',+this.value,1)"> עד <input type="number" min="18" max="65" class="inp" style="width:80px" value="${s.a2}" onchange="adSet('a2',+this.value,1)"></div>${adOkSet(s)?'':'<p style="color:var(--red)">הגיל המינימלי הוא 18, והגיל העליון צריך להיות גבוה ממנו.</p>'}`}
  else{const a=c.sets[si].ads[ai];form=`<div class="g2"><div>${L('טקסט ראשי <span style="color:var(--red)">*</span>')}<textarea class="inp" id="adTx" style="unicode-bidi:plaintext" oninput="adSet('text',this.value)" onchange="renderAd()">${esc(a.text)}</textarea>${L('כותרת <span style="color:var(--red)">*</span>')}<input class="inp" id="adTi" maxlength="40" value="${esc(a.title)}" oninput="adSet('title',this.value)" onchange="renderAd()"><div style="height:12px"></div>${L('כפתור פעולה')}<select class="inp" onchange="adSet('cta',this.value)">${ADCTA.map(x=>`<option ${a.cta===x?'selected':''}>${x}</option>`).join('')}</select></div><div>${L('תצוגה מקדימה')}<div class="card" id="adPv" style="overflow:hidden">${adPv(a)}</div></div></div>`}
  $('#overlay').innerHTML=`<div class="fs nx"><div class="fs-h"><a title="חזרה" onclick="closeFs()">${ic('back',18)}</a><input class="inp" style="border-color:transparent;font-size:16px;font-weight:600;max-width:380px" value="${esc(c.name)}" onchange="S.ad.name=this.value.trim()||'קמפיין';renderAd()"><span class="sp"></span><button class="btn" onclick="adSave('draft')">${ic('download',15)} שמור</button><button class="btn pri" id="adRev" onclick="adReview()">${ic('eye',15)} סקירה</button></div>
- <div class="fs-b" style="background:#f2f4f7;gap:16px;padding:16px"><div class="ad-t"><a class="${si===null?'on':''}" onclick="S.adSel=[null,null];renderAd()">${ic('mega',15)} <span class="el">${esc(c.name)}</span>${dot(!!c.goal)}</a><button class="btn pri" style="justify-content:center;margin:8px 0" onclick="S.ad.sets.push(mkSet(S.ad.sets.length+1));S.adSel=[S.ad.sets.length-1,null];renderAd()">${ic('plus',15)} קבוצת מודעות חדשה</button>
+ <div class="fs-b" style="background:#f1eef8;gap:16px;padding:16px"><div class="ad-t"><a class="${si===null?'on':''}" onclick="S.adSel=[null,null];renderAd()">${ic('mega',15)} <span class="el">${esc(c.name)}</span>${dot(!!c.goal)}</a><button class="btn pri" style="justify-content:center;margin:8px 0" onclick="S.ad.sets.push(mkSet(S.ad.sets.length+1));S.adSel=[S.ad.sets.length-1,null];renderAd()">${ic('plus',15)} קבוצת מודעות חדשה</button>
  ${c.sets.map((s,i)=>`<a class="${si===i&&ai===null?'on':''}" data-set="${i}" onclick="S.adSel=[${i},null];renderAd()">${ic('folder',15)} <span class="el">${esc(s.name)}</span>${dot(adOkSet(s))}</a>${s.ads.map((a,j)=>`<a class="sub ${si===i&&ai===j?'on':''}" data-adi="${i}-${j}" onclick="S.adSel=[${i},${j}];renderAd()">${ic('image',14)} ${a.name}${dot(adOkAd(a))}</a>`).join('')}<a class="sub lnk" onclick="S.ad.sets[${i}].ads.push(mkAd(S.ad.sets[${i}].ads.length+1));S.adSel=[${i},S.ad.sets[${i}].ads.length-1];renderAd()">+ הוספת מודעה</a>`).join('')}</div><div class="card ad-f">${form}</div></div></div>`}
 function adSave(st){const c=S.ad;c.status=st;c.upd=nowS();delete c.fresh;const i=campaigns.findIndex(x=>x.id===c.id);if(i<0)campaigns.unshift(c);else campaigns[i]=c;S.sub.mkt='ads';S.sub.ads='camp';S.adF='all';S.adQ='';closeFs();toast(st==='draft'?'הקמפיין נשמר כטיוטה':'הקמפיין נשלח לבדיקה (דמה)')}
 function adReview(){const c=S.ad,miss=[];if(!c.goal)miss.push('מטרת הקמפיין');c.sets.forEach(s=>{if(!adOkSet(s))miss.push(`${esc(s.name)}: תקציב או גילאים`);s.ads.forEach(a=>{if(!adOkAd(a))miss.push(`${esc(s.name)} ← ${a.name}: טקסט וכותרת`)})});
  openModal(mHead('סקירת הקמפיין',esc(c.name))+`<div class="m-b nx">${miss.length?`<p><b>לפני הפרסום צריך להשלים:</b></p>${miss.map(m=>`<p>⚠️ ${m}</p>`).join('')}`:`<div class="tot"><span>מטרה</span><b>${c.goal}</b></div><div class="tot"><span>קבוצות מודעות</span><b>${c.sets.length}</b></div><div class="tot"><span>מודעות</span><b>${c.sets.reduce((a,s)=>a+s.ads.length,0)}</b></div><div class="tot"><span>תקציב יומי</span><b>$${adBud(c)}</b></div><div class="tot"><span>עלות משוערת ל־30 יום</span><b>$${adBud(c)*30}</b></div><p class="mut">בסימולטור לא יוצאת מודעה ולא נגבה כסף.</p>`}</div><div class="m-f"><button class="btn" onclick="closeModal()">חזרה לעריכה</button>${miss.length?'':`<button class="btn pri" id="adPub" onclick="closeModal();adSave('review');mark('adPub')">פרסום</button>`}</div>`,440)}
 
 /* ================= אחסון מדיה ================= */
-const MART=[['#1d2939','☕'],['#7c3aed','💎'],['#0ea5e9','🌍'],['#f97316','🍝'],['#16a34a','🌿'],['#db2777','✂️'],['#475467','🏗️'],['#eab308','🍰'],['#0f766e','🧘'],['#1e40af','📈']];
+const MART=[['#1d2939','☕'],['#7664a6','💎'],['#0ea5e9','🌍'],['#f97316','🍝'],['#16a34a','🌿'],['#db2777','✂️'],['#524a69','🏗️'],['#eab308','🍰'],['#0f766e','🧘'],['#1e40af','📈']];
 const media=['לוגו בית קפה.png','לוגו תכשיטים.png','באנר נסיעות.jpg','תפריט מסעדה.png','פוסט אביב.png','לוגו מספרה.png','שלט משרד.jpg','עוגת יום הולדת.jpg','סטודיו יוגה.png','גרף מכירות.png'].map((n,i)=>({id:i+1,n,art:i,kb:180+i*137,dir:i===2||i===4?'קמפיינים':i<2||i===5?'לוגואים':'',d:i}));
 media.push({id:11,n:'סרטון הדרכה.mp4',art:9,kb:24500,dir:'',d:10,vid:1});
 const mDirs=['לוגואים','קמפיינים'];const MD0=media.length;
 const mSize=k=>k>1e6?(k/1e6).toFixed(2)+' GB':k>1e3?(k/1e3).toFixed(1)+' MB':k+' KB';
-const mBg=m=>m.url?`background:#f2f4f7 url('${m.url}') center/cover`:`background:linear-gradient(140deg,${MART[m.art][0]},${MART[m.art][0]}99)`;
+const mBg=m=>m.url?`background:#f1eef8 url('${m.url}') center/cover`:`background:linear-gradient(140deg,${MART[m.art][0]},${MART[m.art][0]}99)`;
 function vMedia(){const q=(S.mdQ||'').toLowerCase(),ty=S.mdT||'all',so=S.mdS||'new',dir=S.mdD||'';
  const L=media.filter(m=>(q||!dir||m.dir===dir)&&(ty==='all'||(ty==='vid')===!!m.vid)&&(!q||m.n.toLowerCase().includes(q))).sort((a,b)=>so==='new'?a.d-b.d:so==='old'?b.d-a.d:a.n.localeCompare(b.n,'he'));
  const op=(v,a)=>a.map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${l}</option>`).join('');
  return head('אחסון מדיה')+`<div class="page nx"><div class="nw"><div class="row" style="margin-bottom:14px"><h2 class="pgt">${dir?`<a class="lnk" onclick="S.mdD='';render()">המדיה שלי</a> / ${esc(dir)}`:'אחסון מדיה'}</h2><span class="sp"></span><span class="tag" style="padding:7px 12px">${mSize(media.reduce((a,m)=>a+m.kb,0))} בשימוש</span><button class="btn ai" id="mdAi" onclick="mdAi()">${ic('spark',15)} תמונה עם AI</button><button class="btn" id="mdDir" onclick="mdDir()">${ic('folder',15)} תיקייה</button><button class="btn pri" id="mdUp" onclick="mdUp(this)">${ic('upload',15)} העלה</button></div>
- <div class="row" style="margin-bottom:14px"><input class="inp" id="mdQ" style="flex:1 1 200px" placeholder="חיפוש בספריית המדיה" value="${esc(S.mdQ||'')}" oninput="S.mdQ=this.value;if(this.value.length>1)mark('mdQ');render();const e=$('#mdQ');e.focus();e.setSelectionRange(e.value.length,e.value.length)"><select class="inp" style="width:165px" onchange="S.mdS=this.value;render()">${op(so,[['new','מהחדש לישן'],['old','מהישן לחדש'],['name','לפי שם']])}</select><select class="inp" style="width:120px" onchange="S.mdT=this.value;render()">${op(ty,[['all','הכול'],['img','תמונות'],['vid','סרטונים']])}</select><div class="grp"><button title="רשת" style="${S.mdL?'':'color:var(--blue);background:#eff4ff'}" onclick="S.mdL=0;render()">${ic('grid',16)}</button><button title="רשימה" style="${S.mdL?'color:var(--blue);background:#eff4ff':''}" onclick="S.mdL=1;render()">${ic('list',16)}</button></div></div>
+ <div class="row" style="margin-bottom:14px"><input class="inp" id="mdQ" style="flex:1 1 200px" placeholder="חיפוש בספריית המדיה" value="${esc(S.mdQ||'')}" oninput="S.mdQ=this.value;if(this.value.length>1)mark('mdQ');render();const e=$('#mdQ');e.focus();e.setSelectionRange(e.value.length,e.value.length)"><select class="inp" style="width:165px" onchange="S.mdS=this.value;render()">${op(so,[['new','מהחדש לישן'],['old','מהישן לחדש'],['name','לפי שם']])}</select><select class="inp" style="width:120px" onchange="S.mdT=this.value;render()">${op(ty,[['all','הכול'],['img','תמונות'],['vid','סרטונים']])}</select><div class="grp"><button title="רשת" style="${S.mdL?'':'color:var(--blue);background:#f1eef8'}" onclick="S.mdL=0;render()">${ic('grid',16)}</button><button title="רשימה" style="${S.mdL?'color:var(--blue);background:#f1eef8':''}" onclick="S.mdL=1;render()">${ic('list',16)}</button></div></div>
  ${dir||q?'':`<div class="lb">תיקיות</div><div class="row" style="margin-bottom:16px;flex-wrap:wrap">${mDirs.map((d,i)=>`<button class="btn" onclick="S.mdD=mDirs[${i}];render()">${ic('folder',16)} ${esc(d)} <span class="mut">${media.filter(m=>m.dir===d).length}</span></button>`).join('')}</div>`}<div class="lb">קבצים (${L.length})</div>
  ${!L.length?'<div class="ph-empty">אין כאן קבצים</div>':S.mdL?`<div class="card" style="overflow:auto"><table class="tbl"><tr><th>שם</th><th>גודל</th><th>תיקייה</th></tr>${L.map(m=>`<tr class="click" onclick="mdInfo(${m.id})"><td><b>${esc(m.n)}</b></td><td>${mSize(m.kb)}</td><td>${esc(m.dir)||'—'}</td></tr>`).join('')}</table></div>`:`<div class="mdg">${L.map(m=>`<div class="mdc" style="${mBg(m)}" onclick="mdInfo(${m.id})">${m.url?'':`<span>${m.vid?'▶️':MART[m.art][1]}</span>`}<b class="el">${esc(m.n)}</b></div>`).join('')}</div>`}</div></div>`}
 function mdAdd(o){media.forEach(m=>m.d++);media.unshift({id:Date.now()+Math.random(),dir:S.mdD||'',d:0,kb:420,art:media.length%MART.length,...o});media[0].id=Math.max(...media.slice(1).map(m=>m.id))+1;S.mdQ='';S.mdT='all';S.mdS='new'}
@@ -1351,15 +1437,15 @@ function mdInfo(id){const m=media.find(x=>x.id===id);openModal(mHead(esc(m.n),`$
 
 /* ================= קהילות: בונה אפליקציות וקורסים ================= */
 const APPW=['לקורסים','לאירועים','לחברי מועדון','לחוזים'];
-const apps=[{id:1,n:'מועדון כושר',c:'#4f46e5',st:'טיוטה'}];const courses=[];
+const apps=[{id:1,n:'מועדון כושר',c:'#62528f',st:'טיוטה'}];const courses=[];
 const APPT=[['אזור אישי ללקוחות','פרויקטים, קבצים וחשבוניות'],['אפליקציית תורים','קביעת תור ותזכורות'],['מועדון חברים','מערכת שעות ומעקב התקדמות']];
 function vCommunities(){const tabs=[['app','בונה אפליקציות'],['portal','פורטל לקוחות'],['courses','קורסים',1],['groups','קהילות'],['cert','תעודות והסמכות'],['gk','Gokollab Marketplace']];const k=S.sub.comm;
  return head('קהילות',tabs,'comm')+(k==='app'?vApps():k==='courses'?vCourses():soon())}
 const appMock=a=>`<div class="apm"><div><b class="el">${esc(a.n)}</b><p>ברוכים השבים!</p><u></u><u></u><i style="background:${a.c}"></i></div><div><b class="el">${esc(a.n)}</b><u></u><u></u><i style="background:${a.c}"></i></div></div>`;
 function vApps(){const t=S.apT||'mine';return `<div class="page nx" style="background:linear-gradient(#eef0f6,#fff 60%)"><div style="max-width:800px;margin:0 auto"><h1 class="aph" dir="rtl">בנו אפליקציות <span id="appTy">${APPW[0]}</span></h1><div class="row apf">${['מחובר ל־CRM','הרשאות לכל איש קשר','מאובטח כברירת מחדל'].map(x=>`<span>✓ ${x}</span>`).join('')}</div>
  <div class="apx"><textarea id="apIn" placeholder="אפליקציה שבה לקוחות קובעים פגישות, משלמים ומקבלים תזכורות" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();apMake()}"></textarea><div class="row"><span class="mut">הדמיה</span><span class="sp"></span><button class="ai-go" id="apGo" title="בנייה" onclick="apMake()">${ic('up',17)}</button></div></div>
- <div class="card" style="padding:16px;margin-top:26px"><div class="row" style="margin-bottom:12px"><div class="seg"><a class="${t==='mine'?'on':''}" onclick="S.apT='mine';render()">הפרויקטים שלי ${apps.length}</a><a class="${t==='tpl'?'on':''}" onclick="S.apT='tpl';render()">תבניות</a></div></div><div class="apg">${t==='tpl'?APPT.map(([n,d],i)=>`<div onclick="apMake(APPT[${i}][0])">${appMock({n,c:'#7c3aed'})}<b>${n}</b><small class="mut tx">${d}</small></div>`).join(''):apps.map(a=>`<div onclick="apOpen(${a.id})">${a.busy?'<div class="apm" style="place-items:center;display:grid"><span class="ring">בונה…</span></div>':appMock(a)}<b class="el">${esc(a.n)}</b><small class="mut">אפליקציית ווב · ${a.st}</small></div>`).join('')}</div></div></div></div>`}
-function apMake(n){const q=(n||$('#apIn').value).trim();if(!q){toast('תארו את האפליקציה');return}const a={id:Date.now(),n:q.split(/\s+/).slice(0,4).join(' '),c:['#4f46e5','#0ea5e9','#16a34a','#db2777'][apps.length%4],st:'טיוטה',busy:1};apps.unshift(a);S.apT='mine';render();setTimeout(()=>{a.busy=0;mark('apMake');if(S.route==='communities'&&S.sub.comm==='app')render();toast('האפליקציה מוכנה')},1800)}
+ <div class="card" style="padding:16px;margin-top:26px"><div class="row" style="margin-bottom:12px"><div class="seg"><a class="${t==='mine'?'on':''}" onclick="S.apT='mine';render()">הפרויקטים שלי ${apps.length}</a><a class="${t==='tpl'?'on':''}" onclick="S.apT='tpl';render()">תבניות</a></div></div><div class="apg">${t==='tpl'?APPT.map(([n,d],i)=>`<div onclick="apMake(APPT[${i}][0])">${appMock({n,c:'#7664a6'})}<b>${n}</b><small class="mut tx">${d}</small></div>`).join(''):apps.map(a=>`<div onclick="apOpen(${a.id})">${a.busy?'<div class="apm" style="place-items:center;display:grid"><span class="ring">בונה…</span></div>':appMock(a)}<b class="el">${esc(a.n)}</b><small class="mut">אפליקציית ווב · ${a.st}</small></div>`).join('')}</div></div></div></div>`}
+function apMake(n){const q=(n||$('#apIn').value).trim();if(!q){toast('תארו את האפליקציה');return}const a={id:Date.now(),n:q.split(/\s+/).slice(0,4).join(' '),c:['#62528f','#0ea5e9','#16a34a','#db2777'][apps.length%4],st:'טיוטה',busy:1};apps.unshift(a);S.apT='mine';render();setTimeout(()=>{a.busy=0;mark('apMake');if(S.route==='communities'&&S.sub.comm==='app')render();toast('האפליקציה מוכנה')},1800)}
 function apOpen(id){const a=apps.find(x=>x.id===id);if(a.busy)return;openModal(mHead(esc(a.n),'אפליקציית ווב · '+a.st)+`<div class="m-b"><div style="transform:none">${appMock(a)}</div></div><div class="m-f"><button class="btn" style="color:var(--red)" onclick="apps.splice(apps.findIndex(x=>x.id===${id}),1);closeModal();render()">מחיקה</button><button class="btn pri" onclick="apps.find(x=>x.id===${id}).st='פורסם';closeModal();render();toast('האפליקציה פורסמה (דמה)')">פרסום</button></div>`,480)}
 const crPrice=c=>c.mode==='free'?'חינם':money(c.price,0)+(c.mode==='sub'?' לחודש':'');
 const crCard=c=>`<div class="crc"><div style="${c.img?`background:url('${c.img}') center/cover`:c.art!=null?`background:linear-gradient(140deg,${MART[c.art][0]},${MART[c.art][0]}88)`:'background:linear-gradient(140deg,#a5e0f3,#b7b5f5)'}">${c.img?'':`<span>${c.art!=null?MART[c.art][1]:'📘'}</span>`}<em>${crPrice(c)}</em></div><b class="tx">${esc(c.title)||'כותרת הקורס'}</b><p class="mut">${esc(c.desc)||'תיאור הקורס'}</p></div>`;
@@ -1368,8 +1454,8 @@ function vCourses(){if(S.crs)return vWizard();const v=S.sub.comm_courses||'dash'
  if(v!=='dash')return soon();
  const st=(t,rows)=>`<div class="card" style="padding:16px"><div class="row"><span>${t}</span><span class="sp"></span><small class="mut">לעומת החודש הקודם</small></div><div class="row"><b style="font-size:20px">₪0</b><span class="sp"></span><span class="status">▲ 0%</span></div>${rows.map(r=>`<div class="tot"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>`;
  return `<div class="page nx"><div class="nw"><div class="row" style="margin-bottom:14px"><h2 class="pgt">ברוכים השבים!</h2><span class="sp"></span><small class="mut tx">30 הימים האחרונים · עודכן עכשיו</small></div>
- <div class="g2">${['השוואת הרשמות','השוואת השלמות'].map(t=>`<div class="card center" style="padding:22px"><span class="rki" style="width:40px;height:40px;background:#f2f4f7">${ic('trend',18)}</span><div style="margin:8px 0 4px"><b>${t}: עדיין אין נתונים</b></div><p class="mut" style="text-align:center">רשמו תלמידים לשני קורסים לפחות כדי לראות את ההשוואה.</p></div>`).join('')}${st('הכנסות שנוצרו',[['סה"כ רכישות',0],['המרות שדרוג מכירה',0]])}${st('ערך הזמנה ממוצע',[['ערך הזמנה ממוצע למשתמש','₪0'],['ערך ההזמנה הגבוה ביותר','₪0']])}</div>
- <div class="card" style="padding:16px;margin-top:14px"><b class="h16">משפך התקדמות בקורס</b>${['נרשמו','התחילו','השלימו'].map(l=>`<div class="fun-row"><span style="width:60px">${l}</span><div style="flex:1;height:32px;background:#f2f4f7;border-radius:4px"></div><div class="pct">0%</div></div>`).join('')}</div>
+ <div class="g2">${['השוואת הרשמות','השוואת השלמות'].map(t=>`<div class="card center" style="padding:22px"><span class="rki" style="width:40px;height:40px;background:#f1eef8">${ic('trend',18)}</span><div style="margin:8px 0 4px"><b>${t}: עדיין אין נתונים</b></div><p class="mut" style="text-align:center">רשמו תלמידים לשני קורסים לפחות כדי לראות את ההשוואה.</p></div>`).join('')}${st('הכנסות שנוצרו',[['סה"כ רכישות',0],['המרות שדרוג מכירה',0]])}${st('ערך הזמנה ממוצע',[['ערך הזמנה ממוצע למשתמש','₪0'],['ערך ההזמנה הגבוה ביותר','₪0']])}</div>
+ <div class="card" style="padding:16px;margin-top:14px"><b class="h16">משפך התקדמות בקורס</b>${['נרשמו','התחילו','השלימו'].map(l=>`<div class="fun-row"><span style="width:60px">${l}</span><div style="flex:1;height:32px;background:#f1eef8;border-radius:4px"></div><div class="pct">0%</div></div>`).join('')}</div>
  <div class="g2" style="margin-top:14px"><div class="card row" style="padding:18px"><b>${courses.length?`${courses.length===1?'קורס אחד':courses.length+' קורסים'} בספרייה`:'הספרייה עדיין ריקה'}</b><span class="sp"></span><button class="btn" onclick="S.sub.comm_courses='products';render()">למוצרים</button></div><div class="row" style="padding:18px;background:#000;color:#fff;border-radius:10px"><b>התחילו ליצור קורס</b><span class="sp"></span><button class="btn" id="crNew" style="color:var(--blue)" onclick="crNew()">${ic('plus',15)} צור קורס</button></div></div></div></div>`}
 function crNew(){S.crs={step:1,title:'',desc:'',img:'',art:null,mode:'free',price:199};mark('crNew');render()}
 function crUp(){const c=S.crs;$('#crPv').innerHTML=crCard(c);$('#crN').textContent=c.title.length+' / 255';const b=$('#crNext');if(b)b.disabled=!c.title.trim()}
@@ -1386,7 +1472,7 @@ const st=(sel,t,d,pre)=>({sel,t,d,pre});
 const TCH=[
  ['dashboard','לוח בקרה',[st('#side','תפריט הצד','מכאן עוברים בין כל המסכים במערכת. נעבור עליהם אחד אחד.'),st('.top-r','הסרגל העליון','חייגן, עוזר AI, התראות ועזרה. הסרגל הזה זהה בכל המסכים.'),st('#helpBtn','כפתור העזרה','מכאן פותחים בכל רגע את המסלולים המודרכים ואת הסיור הזה.'),st('[onclick="aiSummary()"]','סיכום AI','לחיצה כאן נותנת סיכום של הנתונים והמלצות מה לעשות.'),st('.dgrid .card:nth-child(1)','יחס המרה','איזה אחוז מההזדמנויות נסגרו בהצלחה.'),st('.dgrid2 .card:nth-child(1)','משפך המכירות','כמה לידים יש בכל שלב, ומה אחוז המעבר משלב לשלב.')]],
  ['conversations','לוח שיחות',[st('.clist','תיבת השיחות','כל ההודעות מכל הערוצים במקום אחד: SMS, וואטסאפ, אינסטגרם, מסנג׳ר וטיקטוק.',()=>{S.mChat=0}),st('.ctabs','סינון','לא נקראו, הכול, אחרונים או מסומנים בכוכב.',()=>{S.mChat=0}),st('.composer .chbtn','בחירת ערוץ','בוחרים באיזה ערוץ לשלוח, או כותבים הערה פנימית שרק הצוות רואה.',()=>{S.mChat=1}),st('#msgIn','כתיבת הודעה','כותבים כאן ולוחצים Enter או על כפתור השליחה.',()=>{S.mChat=1}),st('#chatCall','חיוג ללקוח','פותח חייגן. השיחה נרשמת אוטומטית בהיסטוריה.',()=>{S.mChat=1})]],
- ['calendars','לוחות שנה',[st('#calNewBtn','פגישה חדשה','קביעת פגישה עם לקוח, או חסימת זמן ביומן.'),st('.cal-day.today','היום','היום מסומן בכחול. לחיצה על כל יום פותחת קביעת פגישה בתאריך הזה.'),st('.cal-side','תצוגה','מסננים מה רואים ביומן: הכול, פגישות או זמן תפוס.')]],
+ ['calendars','לוחות שנה',[st('#calNewBtn','פגישה חדשה','קביעת פגישה עם לקוח, או חסימת זמן ביומן.'),st('.cal-day.today','היום','היום מסומן בסגול. לחיצה על כל יום פותחת קביעת פגישה בתאריך הזה.'),st('.cal-side','תצוגה','מסננים מה רואים ביומן: הכול, פגישות או זמן תפוס.')]],
  ['contacts','אנשי קשר',[st('#cq','חיפוש','מחפשים לפי שם, טלפון או אימייל.'),st('#addContactBtn','הוספת איש קשר','מוסיפים לקוח או ליד ידנית.'),st('.tbl tr:nth-child(2)','כרטיס איש קשר','לחיצה על שורה פותחת את כל המידע: שיחות, פגישות והזדמנויות.')]],
  ['opportunities','הזדמנויות',[st('.col-h','שלבי המכירה','כל עמודה היא שלב בפייפליין, עם מספר העסקאות והשווי שלהן.',()=>{S.sub.opps='opps'}),st('.ocard','כרטיס עסקה','גוררים כרטיס לעמודה אחרת כדי לקדם את העסקה.',()=>{S.sub.opps='opps'}),st('#addOppBtn','הוספת הזדמנות','עסקה חדשה נכנסת לפייפליין.',()=>{S.sub.opps='opps'}),st('.kpis','תחזית','בלשונית "תחזית": כמה כסף צפוי להיכנס, לפי הסיכוי לסגור כל עסקה.',()=>{S.sub.opps='forecast'}),st('#fx_noD','נתונים חסרים','לחיצה כאן מציגה עסקאות בלי תאריך סגירה, ומאפשרת להשלים אותן.',()=>{S.sub.opps='forecast'})]],
  ['payments','תשלומים',[st('#invNew','חשבונית חדשה','חשבונית חד־פעמית, חשבונית חוזרת או ייבוא מקובץ.'),st('.kpis','מצב החשבוניות','טיוטות, ממתינות לתשלום, שולמו ובאיחור. לחיצה על כרטיס מסננת את הרשימה.'),st('.invt tr:nth-child(2) td:last-child','פעולות','שלוש הנקודות: סימון כשולם, שכפול או מחיקה.')]],
@@ -1461,18 +1547,18 @@ const GUIDE={
   hs:[['.ctabs','סינון השיחות: לא נקראו, הכול, אחרונים ומסומנים בכוכב.'],['.composer .chbtn','בחירת ערוץ השליחה: SMS, וואטסאפ, Instagram DM, Facebook Messenger, TikTok, או הערה פנימית שרק הצוות רואה.'],['#chatCall','חיוג ללקוח ישירות מהמערכת. השיחה נרשמת אוטומטית בהיסטוריה.'],['.composer .btn.icon','קטעים: טקסטים מוכנים שנכנסים בקליק.'],['.chat-h .acts span:nth-child(3)','סימון כלא נקרא, ומחיקת השיחה.']]},
  calendars:{t:'לוחות שנה',i:'כל הפגישות של הצוות. "תפוס" הוא זמן תפוס, והפגישות הסגולות נקבעו עם לקוחות.',
   tasks:[['appt','קבעו פגישה','לחצו "חדש" או על יום בלוח, בחרו איש קשר ושעה.',()=>events.length>E0],['ev','פתחו פגישה קיימת','לחצו על פגישה סגולה בלוח.',()=>F.evInfo],['cf','סננו להצגת פגישות בלבד','בפאנל "נהל תצוגה" בחרו "פגישות".',()=>S.calFilter!=='all'],['mon','עברו לחודש אחר','השתמשו בחיצים ליד שם החודש.',()=>S.calMonth.getMonth()!==11]],
-  hs:[['#calNewBtn','קביעת פגישה חדשה, או חסימת זמן ביומן.'],['.cal-day.today .dn','היום מסומן בכחול. לחיצה על כל יום פותחת קביעת פגישה בתאריך הזה.'],['.cal-side .radio','סינון התצוגה לפי סוג.']]},
+  hs:[['#calNewBtn','קביעת פגישה חדשה, או חסימת זמן ביומן.'],['.cal-day.today .dn','היום מסומן בסגול. לחיצה על כל יום פותחת קביעת פגישה בתאריך הזה.'],['.cal-side .radio','סינון התצוגה לפי סוג.']]},
  contacts:{t:'אנשי קשר',i:'מאגר הלקוחות והלידים. כל איש קשר מרכז את השיחות, הפגישות וההזדמנויות שלו.',
   tasks:[['c_add','הוסיפו איש קשר','האייקון עם הדמות והפלוס בסרגל העליון.',()=>contacts.length>C0],['c_q','חפשו איש קשר','הקלידו שם או טלפון בתיבת החיפוש.',()=>S.cQuery.length>1],['c_card','פתחו כרטיס איש קשר','לחצו על שורה בטבלה.',()=>F.drawer]],
   hs:[['#addContactBtn','הוספת איש קשר ידנית. אפשר גם לייבא קובץ CSV.'],['#cq','חיפוש לפי שם, טלפון או אימייל.'],['.chip','מספר אנשי הקשר ברשימה הנוכחית.'],['.tbl tr:nth-child(2) td:nth-child(2)','לחיצה על שורה פותחת את כרטיס איש הקשר.']]},
  opportunities:{t:'הזדמנויות',i:'הפייפליין: כל עסקה עוברת בין שלבים משמאל לימין, עד שהיא נסגרת.',
-  tasks:[['drag','גררו הזדמנות לשלב אחר','תפסו כרטיס בעכבר ושחררו בעמודה אחרת.',()=>F.drag],['o_add','הוסיפו הזדמנות','הכפתור הכחול "הוסף הזדמנות".',()=>opps.length>34],['o_list','עברו לתצוגת רשימה','האייקון עם הקווים ליד כפתור "ייבוא".',()=>S.oppView==='list'],['o_edit','ערכו ערך של עסקה','לחצו על כרטיס ושנו את הערך.',()=>F.oppEdit]],
+  tasks:[['drag','גררו הזדמנות לשלב אחר','תפסו כרטיס בעכבר ושחררו בעמודה אחרת.',()=>F.drag],['o_add','הוסיפו הזדמנות','הכפתור הסגול "הוסף הזדמנות".',()=>opps.length>34],['o_list','עברו לתצוגת רשימה','האייקון עם הקווים ליד כפתור "ייבוא".',()=>S.oppView==='list'],['o_edit','ערכו ערך של עסקה','לחצו על כרטיס ושנו את הערך.',()=>F.oppEdit]],
   hs:[['.col-h','כל עמודה היא שלב. רואים כמה הזדמנויות יש בו ומה השווי הכולל.'],['.ocard','גררו כרטיס לעמודה אחרת כדי לקדם את העסקה. לחיצה פותחת את הפרטים.'],['#addOppBtn','הוספת עסקה חדשה לפייפליין.']]},
  marketing:{t:'שיווק',i:'כל כלי השיווק: תזמון פוסטים לרשתות, קמפיינים באימייל ותבניות מוכנות.',
   tasks:[['post','תזמנו פוסט','במתכנן החברתי לחצו "פוסט חדש".',()=>posts.length>P0],['em','צפו בנתוני האימייל','לשונית דוא"ל ← נתונים.',()=>S.sub.mkt==='email'],['tpl','בחרו תבנית מהספרייה','דוא"ל ← תבניות ← חדש ← "תבניות שיווק באימייל" ← בחירה.',()=>F.tpl]],
   hs:[['.top .ptabs','כל כלי השיווק: רשתות, אימייל, קטעים ועוד.'],['[onclick="newPost()"]','כתיבה ותזמון של פוסט לכמה רשתות בבת אחת.']]},
  automation:{t:'אוטומציה',i:'תהליך עבודה הוא רצף אוטומטי: טריגר (מה מפעיל) ואחריו פעולות (מה קורה). כך המערכת עובדת בשבילכם.',
-  tasks:[['wfOpen','פתחו תהליך עבודה קיים','לחצו על שורה ברשימה.',()=>F.wfOpen],['addNode','הוסיפו פעולה','בעורך, לחצו על ה-+ הכחול.',()=>F.addNode],['wfTest','הריצו בדיקה','בעורך לחצו "בדיקת התהליך".',()=>F.wfTest]],
+  tasks:[['wfOpen','פתחו תהליך עבודה קיים','לחצו על שורה ברשימה.',()=>F.wfOpen],['addNode','הוסיפו פעולה','בעורך, לחצו על ה-+ הסגול.',()=>F.addNode],['wfTest','הריצו בדיקה','בעורך לחצו "בדיקת התהליך".',()=>F.wfTest]],
   hs:[['#newWfBtn','בניית אוטומציה חדשה מאפס.'],['.wf-list .tbl tr:nth-child(2) td:first-child','פתיחת תהליך עבודה בעורך. "פורסם" אומר שהוא פעיל.']]},
  sites:{t:'אתרים',i:'בניית משפכי מכירה, דפי נחיתה, טפסים וסקרים, בלי לכתוב קוד.',
   tasks:[['fun','צרו משפך חדש','"משפך חדש" ← "מתחיל מאפס" ← שם ← המשך.',()=>funnels.length>FU0],['aiFun','בנו משפך עם AI','כפתור "בנייה עם AI".',()=>F.aiFunnel],['tplLib','עיינו בספריית התבניות','"משפך חדש" ← "מתבניות" ← המשך.',()=>F.tplLib]],
@@ -1501,12 +1587,12 @@ const W=()=>workflows.find(w=>w.id===M.wid)||{trig:[],acts:[],pub:false};
 const MISSIONS={
  lead:{title:'יצירת ליד',icon:'👤',desc:'איש קשר ← הזדמנות בפייפליין ← הודעת ברוכים הבאים',init:()=>{M.n0=contacts.length;M.cid=null;M.name='';S.cQuery=''},steps:[
  {t:'פתחו את מסך "אנשי קשר"',h:'בתפריט הצד משמאל, לחצו על "אנשי קשר".',done:()=>S.route==='contacts'||contacts.length>M.n0,tg:()=>'[data-nav=contacts]'},
- {t:'לחצו על "הוספת איש קשר"',h:'זה האייקון עם הדמות והפלוס, ליד הכפתור הכחול "ייבוא".',done:()=>!!$('#acF')||contacts.length>M.n0,tg:()=>'#addContactBtn'},
+ {t:'לחצו על "הוספת איש קשר"',h:'זה האייקון עם הדמות והפלוס, ליד הכפתור הסגול "ייבוא".',done:()=>!!$('#acF')||contacts.length>M.n0,tg:()=>'#addContactBtn'},
  {t:'מלאו פרטים ושמרו',h:'כתבו שם פרטי וטלפון. אפשר גם לסמן תגית "ליד חדש". בסוף לחצו "שמירה".',done:()=>contacts.length>M.n0,
   tg:()=>!$('#acF')?(S.route==='contacts'?'#addContactBtn':'[data-nav=contacts]'):!$('#acF').value.trim()?'#acF':!$('#acP').value.trim()?'#acP':'#acSave',
   after:()=>{M.cid=contacts[0].id;M.name=contacts[0].name}},
  {t:'עברו למסך "הזדמנויות"',h:'הליד נשמר כאיש קשר. עכשיו נכניס אותו לפייפליין המכירות.',done:()=>S.route==='opportunities'||opps.some(o=>o.name===M.name),tg:()=>'[data-nav=opportunities]'},
- {t:'לחצו "הוסף הזדמנות"',h:'הכפתור הכחול בפינה הימנית העליונה.',done:()=>!!$('#aoC')||opps.some(o=>o.name===M.name),tg:()=>'#addOppBtn'},
+ {t:'לחצו "הוסף הזדמנות"',h:'הכפתור הסגול בפינה הימנית העליונה.',done:()=>!!$('#aoC')||opps.some(o=>o.name===M.name),tg:()=>'#addOppBtn'},
  {t:'צרו הזדמנות לליד',h:()=>`בחרו את "${M.name}" ברשימת אנשי הקשר, השאירו שלב "לידים חדשים", ולחצו "יצירה".`,done:()=>opps.some(o=>o.name===M.name),
   tg:()=>!$('#aoC')?'#addOppBtn':$('#aoC').value!=M.cid?'#aoC':$('#aoS').value!=='new'?'#aoS':'#aoSave'},
  {t:'שלחו לליד הודעת ברוכים הבאים',h:()=>S.route==='conversations'?'כתבו הודעה בתיבה למטה ולחצו על כפתור השליחה (או Enter).':$('#msgBtn')?'לחצו על "הודעה" בכרטיס איש הקשר.':S.route==='contacts'?`לחצו על השורה של "${M.name}" בטבלה.`:'חזרו ל"אנשי קשר" ולחצו על הליד שיצרתם.',
@@ -1515,7 +1601,7 @@ const MISSIONS={
  end:()=>`<p class="mut" style="line-height:1.8">✔ איש קשר חדש: <b>${esc(M.name)}</b><br>✔ הזדמנות בשלב "לידים חדשים" בפייפליין<br>✔ הודעת ברוכים הבאים נשלחה</p><p style="line-height:1.7">בעבודה האמיתית, אוטומציה יכולה לעשות את שלושת הצעדים האלה לבד ברגע שליד ממלא טופס. נסו את המסלול "בניית אוטומציה".</p>`},
  appt:{title:'קביעת פגישה',icon:'📅',desc:'פגישה ביומן ← שליחת תזכורת ללקוח',init:()=>{M.e0=events.length;M.ei=-1},steps:[
  {t:'פתחו את "לוחות שנה"',h:'בתפריט הצד, לחצו על "לוחות שנה".',done:()=>S.route==='calendars'||events.length>M.e0,tg:()=>'[data-nav=calendars]'},
- {t:'לחצו "חדש"',h:'הכפתור הכחול בפינה הימנית העליונה. אפשר גם ללחוץ על יום כלשהו בלוח.',done:()=>!!$('#bkC')||events.length>M.e0,tg:()=>'#calNewBtn'},
+ {t:'לחצו "חדש"',h:'הכפתור הסגול בפינה הימנית העליונה. אפשר גם ללחוץ על יום כלשהו בלוח.',done:()=>!!$('#bkC')||events.length>M.e0,tg:()=>'#calNewBtn'},
  {t:'בחרו איש קשר',h:'בתיבה "בחר איש קשר" בצד ימין של החלון.',done:()=>($('#bkC')&&!!$('#bkC').value)||events.length>M.e0,tg:()=>$('#bkC')?'#bkC':'#calNewBtn'},
  {t:'בחרו תאריך ושעה וקבעו',h:'בחרו תאריך ומשבצת זמן, ולחצו על "קביעת פגישה".',done:()=>events.length>M.e0,tg:()=>!$('#bkC')?'#calNewBtn':!$('#bkC').value?'#bkC':'#bkSave',after:()=>{M.ei=events.length-1}},
  {t:'פתחו את הפגישה ביומן',h:'הפגישה החדשה מופיעה בלוח בסגול. לחצו עליה.',done:()=>!!M.f.evInfo,tg:()=>`[data-ei="${M.ei}"]`},
@@ -1523,9 +1609,9 @@ const MISSIONS={
  end:()=>`<p class="mut" style="line-height:1.8">✔ פגישה נקבעה ביומן<br>✔ תזכורת נשלחה ללקוח</p><p style="line-height:1.7">בעבודה האמיתית, הלקוח יכול לקבוע לבד דרך קישור ליומן, והתזכורות נשלחות אוטומטית.</p>`},
  wf:{title:'בניית אוטומציה',icon:'⚡',desc:'טריגר ← SMS ← המתנה ← פרסום ← בדיקה',init:()=>{M.w0=workflows.length;M.wid=null},steps:[
  {t:'פתחו את "אוטומציה"',h:'בתפריט הצד, לחצו על "אוטומציה".',done:()=>S.route==='automation'||workflows.length>M.w0,tg:()=>'[data-nav=automation]'},
- {t:'לחצו "יצירת תהליך עבודה"',h:'הכפתור הכחול מימין למעלה.',done:()=>workflows.length>M.w0,tg:()=>'#newWfBtn',after:()=>{M.wid=workflows[0].id}},
+ {t:'לחצו "יצירת תהליך עבודה"',h:'הכפתור הסגול מימין למעלה.',done:()=>workflows.length>M.w0,tg:()=>'#newWfBtn',after:()=>{M.wid=workflows[0].id}},
  {t:'בחרו טריגר',h:'בפאנל "הוספת טריגר" בחרו למשל "תגית איש קשר": האוטומציה תתחיל כשמוסיפים תגית לאיש קשר.',done:()=>W().trig.length>0,tg:()=>!S.wf?`[data-wid="${M.wid}"]`:S.panel==='trigger'?'.panel .grpbox a':'.node.add'},
- {t:'הוסיפו פעולה: שליחת SMS',h:'לחצו על ה-+ הכחול ובחרו "שליחת SMS".',done:()=>W().acts.some(a=>a[0]==='שליחת SMS'),tg:()=>!S.wf?`[data-wid="${M.wid}"]`:S.panel==='action'?'.panel a[data-name="שליחת SMS"]':'.plusdot'},
+ {t:'הוסיפו פעולה: שליחת SMS',h:'לחצו על ה-+ הסגול ובחרו "שליחת SMS".',done:()=>W().acts.some(a=>a[0]==='שליחת SMS'),tg:()=>!S.wf?`[data-wid="${M.wid}"]`:S.panel==='action'?'.panel a[data-name="שליחת SMS"]':'.plusdot'},
  {t:'הוסיפו המתנה',h:'לחצו שוב על + ובחרו "המתן". כך ההודעה הבאה תישלח רק אחרי זמן מה.',done:()=>W().acts.some(a=>a[0]==='המתן'),tg:()=>!S.wf?`[data-wid="${M.wid}"]`:S.panel==='action'?'.panel a[data-name="המתן"]':'.plusdot'},
  {t:'פרסמו את האוטומציה',h:'הפעילו את המתג "פרסום" בסרגל העליון.',done:()=>W().pub,tg:()=>!S.wf?`[data-wid="${M.wid}"]`:'.wf-t .tgl'},
  {t:'הריצו בדיקה',h:'לחצו "בדיקת התהליך", בחרו איש קשר ולחצו "הרצה". צפו בשלבים מקבלים ✓.',done:()=>!!M.f.wfTest,tg:()=>$('#runBtn')?'#runBtn':!S.wf?`[data-wid="${M.wid}"]`:'#testBtn'}],
@@ -1593,7 +1679,7 @@ function guideRender(force){let g=$('#guide');if(!g){g=document.createElement('d
  const pct=Math.round(doneCount()/totalCount()*100);
  if(!ST.gOpen){g.innerHTML=`<button class="guide-pill" onclick="ST.gOpen=true;saveST();guideRender(true)">🎓 מדריך <span>${doneCount()}/${totalCount()}</span></button>`;return}
  const tasks=G?G.tasks:[];const firstOpen=tasks.find(t=>!ST.done.includes(t[0]));
- g.innerHTML=`<div class="guide"><div class="mission-h" style="background:linear-gradient(135deg,#0ea5e9,#155eef)">🎓 <b>מדריך: ${G?G.t:'סימולטור'}</b><button onclick="ST.gOpen=false;saveST();guideRender(true)">מזער</button></div>
+ g.innerHTML=`<div class="guide"><div class="mission-h" style="background:linear-gradient(135deg,#8470b6,#5a4a84)">🎓 <b>מדריך: ${G?G.t:'סימולטור'}</b><button onclick="ST.gOpen=false;saveST();guideRender(true)">מזער</button></div>
  <div class="mission-bar"><div style="width:${pct}%"></div></div>
  <div class="g-b">${G?`<p class="g-i">${G.i}</p>`:`<p class="g-i">המסך הזה עדיין לא בסימולטור. בחרו מסך אחר מהתפריט.</p>`}
  ${TOUR_ROUTES.includes(guideKey())&&!S.wf?`<button class="g-tour" onclick="startTour('${guideKey()}')">🔦 סיור חזותי במסך הזה</button>`:''}
